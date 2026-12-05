@@ -1,9 +1,10 @@
 /* UTOPIA · base comune degli strumenti.
-   Stile provvisorio preso dall'identità DGRM A2: nero pieno, un rosso solo, Archivo (stretto per titoli e cifre).
+   Identità UTOPIA: nero e grigi come base, oro solo come accento (pulsanti, titoli, evidenze), Archivo (stretto per
+   titoli e cifre). Il rosso resta solo per errori e avvisi gravi. Contrasti verificati WCAG AA, anche in modo chiaro.
    Tutto servito dal sito stesso: nessun font o script esterno. */
 @font-face{font-family:Archivo;src:url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:dark;--bg:#070707;--card:#111;--ink:#f5f5f5;--copy:#cfcfcf;--muted:#9a9a9a;--line:#262626;--red:#c01f16;--redt:#e73b32;--ok:#4cc27a}
-@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f4f2ee;--card:#fff;--ink:#111;--copy:#333;--muted:#5f5f5f;--line:#d8d4cc;--redt:#c01f16;--ok:#1f7a3a}}
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#151515;--ink:#f2f2f2;--copy:#c8c8c8;--muted:#9b9b9b;--line:#2b2b2b;--oro:#d4af37;--orot:#e0c060;--suoro:#0a0a0a;--err:#ff6b5e;--ok:#4cc27a}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f3f3f3;--card:#fff;--ink:#111;--copy:#333;--muted:#5c5c5c;--line:#d6d6d6;--oro:#c9a227;--orot:#6f5300;--suoro:#111;--err:#b3261e;--ok:#1f7a3a}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -20,12 +21,12 @@ p{margin:0 0 12px;color:var(--copy)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;font:700 15px Archivo,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none}
 .btn.vuoto{background:none;color:var(--ink)}
-.btn.rosso{background:var(--red);border-color:var(--red);color:#fff}
+.btn.oro{background:var(--oro);border-color:var(--oro);color:var(--suoro)}
 .fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
 label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
 input,select,textarea{font:16px Archivo,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 textarea{min-height:100px;resize:vertical}
-:focus-visible{outline:3px solid var(--redt);outline-offset:2px}
+:focus-visible{outline:3px solid var(--orot);outline-offset:2px}
 .piede{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .piede a{color:var(--muted)}
 .nascosto{display:none !important}

@@ -6,17 +6,17 @@
 .quadrante circle{fill:none;stroke-width:14}
 .quadrante .fondo{stroke:var(--line)}
 .quadrante .arco{stroke:var(--ink);stroke-dasharray:389.6;stroke-dashoffset:389.6}
-.quadrante .arco.oltre{stroke:var(--red)}
+.quadrante .arco.oltre{stroke:var(--oro)}
 .quadrante text{font:800 22px Archivo,sans-serif;fill:var(--ink)}
 @media (prefers-reduced-motion:no-preference){.quadrante .arco{transition:stroke-dashoffset .6s ease}}
 .etichetta{font-size:13px;color:var(--muted);font-weight:600}
 .cifra{font-size:clamp(40px,12vw,58px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;margin-bottom:8px}
-.cifra.rossa{color:var(--redt)}
+.cifra.rossa{color:var(--orot)}
 .timbri{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .timbro{font:700 17px Archivo,sans-serif;min-height:80px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px}
 .timbro small{font-weight:500;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.timbro.prossimo{border-color:var(--red);background:var(--red);color:#fff}
-.timbro.prossimo small{color:#ffe1de}
+.timbro.prossimo{border-color:var(--oro);background:var(--oro);color:var(--suoro)}
+.timbro.prossimo small{color:var(--suoro);opacity:.8}
 .timbro.fatto small{color:var(--ok)}
 .timbro:disabled{opacity:.45;cursor:default}
 .timbro.fatto:disabled{opacity:1}
@@ -30,17 +30,17 @@
 .elenco li{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px}
 .elenco .importo{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .elenco .riga2{grid-column:1/-1;font-size:13px;color:var(--muted)}
-.elenco button{font:600 13px Archivo,sans-serif;background:none;border:0;color:var(--redt);padding:6px 0;cursor:pointer;text-align:left}
+.elenco button{font:600 13px Archivo,sans-serif;background:none;border:0;color:var(--orot);padding:6px 0;cursor:pointer;text-align:left}
 .passi li{margin-bottom:8px;color:var(--copy)}
 .report table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
 .report th,.report td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
 .report td.num{text-align:right;font-variant-numeric:tabular-nums}
 .report code{font-size:11px;overflow-wrap:anywhere;color:var(--muted)}
 .integra{color:var(--ok);font-weight:700}
-.rotta{color:var(--redt);font-weight:700}
+.rotta{color:var(--err);font-weight:700}
 @media(max-width:440px){.quadrante{grid-template-columns:1fr;justify-items:center;text-align:center}.griglia{grid-template-columns:1fr}.totali b{font-size:20px}}
 @media print{
-  :root{--bg:#fff;--card:#fff;--ink:#000;--copy:#000;--muted:#444;--line:#bbb;--redt:#000}
+  :root{--bg:#fff;--card:#fff;--ink:#000;--copy:#000;--muted:#444;--line:#bbb;--orot:#000;--err:#000}
   body{font-size:12px}
   .wrap{max-width:none;padding:0}
   .schede,.testata span,.piede,section:not(#v-report){display:none !important}
