@@ -1,0 +1,20 @@
+/* Pagine prodotto (Mora, Georgica, Augia): stessa struttura, accento del prodotto. */
+.eroe{padding:28px 0 8px;display:grid;gap:14px}
+.eroe img{border-radius:22px}
+.eroe .occhiello{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orot);margin:0}
+.eroe h1{font-size:clamp(56px,16vw,96px);line-height:.9;margin:0;color:var(--ink)}
+.payoff{font-size:clamp(20px,4.5vw,26px);line-height:1.25;color:var(--ink);font-weight:600;margin:0;max-width:24ch}
+.eroe .fila{margin-top:4px}
+.grande{border-top:2px solid var(--oro);margin-top:28px;padding-top:12px}
+.grande strong{display:block;font-stretch:75%;font-weight:800;font-size:clamp(56px,14vw,88px);line-height:1;color:var(--orot)}
+.grande span{color:var(--copy)}
+.mito{border-left:3px solid var(--oro);padding:4px 0 4px 16px}
+.mito p{font-size:17px}
+.mito cite{display:block;font-style:normal;font-size:13px;color:var(--muted)}
+.elenco-punti{padding-left:20px;color:var(--copy)}
+.elenco-punti li{margin-bottom:6px}
+.garanzie-mini{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.garanzie-mini li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;color:var(--copy)}
+.garanzie-mini b{display:block;color:var(--ink);font-size:16px}
+.chiusura{margin-top:32px;background:var(--card);border:1px solid var(--oro);border-radius:16px;padding:20px}
+.chiusura h2{margin-top:0}

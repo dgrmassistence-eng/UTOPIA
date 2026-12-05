@@ -3,8 +3,8 @@
    titoli e cifre). Il rosso resta solo per errori e avvisi gravi. Contrasti verificati WCAG AA, anche in modo chiaro.
    Tutto servito dal sito stesso: nessun font o script esterno. */
 @font-face{font-family:Archivo;src:url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:dark;--bg:#0a0a0a;--card:#151515;--ink:#f2f2f2;--copy:#c8c8c8;--muted:#9b9b9b;--line:#2b2b2b;--oro:#d4af37;--orot:#e0c060;--suoro:#0a0a0a;--err:#ff6b5e;--ok:#4cc27a}
-@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f3f3f3;--card:#fff;--ink:#111;--copy:#333;--muted:#5c5c5c;--line:#d6d6d6;--oro:#c9a227;--orot:#6f5300;--suoro:#111;--err:#b3261e;--ok:#1f7a3a}}
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#151515;--ink:#f2f2f2;--copy:#c8c8c8;--muted:#9b9b9b;--line:#2b2b2b;--oro:#d4af37;--orot:#e0c060;--marchio:#e0c060;--suoro:#0a0a0a;--err:#ff6b5e;--ok:#4cc27a}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f3f3f3;--card:#fff;--ink:#111;--copy:#333;--muted:#5c5c5c;--line:#d6d6d6;--oro:#c9a227;--orot:#6f5300;--marchio:#6f5300;--suoro:#111;--err:#b3261e;--ok:#1f7a3a}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -12,12 +12,12 @@ a{color:var(--ink)}
 .wrap{max-width:600px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 64px}
 .stretto{font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 .testata{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px;border-bottom:1px solid var(--line)}
-.testata a{text-decoration:none;font-size:22px;color:var(--orot)}
+.testata a{text-decoration:none;font-size:22px;color:var(--marchio)}
 .marchio{display:inline-flex;align-items:center;gap:10px;min-height:44px}
 .marchio img{border-radius:8px;flex:none}
 .marchio b{font-weight:800;letter-spacing:.04em}
 .testata>span{color:var(--muted);font-size:13px;text-align:right}
-.prodotto-nome{color:var(--ink);font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:15px}
+.prodotto-nome{color:var(--orot);font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:15px}
 h1{font-size:clamp(30px,8vw,40px);line-height:1.05;margin:16px 0 8px;text-wrap:balance}
 h2{font-size:22px;line-height:1.15;margin:32px 0 12px;font-stretch:80%;font-weight:800}
 h2.stretto{font-size:26px}
@@ -31,6 +31,10 @@ p{margin:0 0 12px;color:var(--copy)}
 label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
 input,select,textarea{font:16px Archivo,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 textarea{min-height:100px;resize:vertical}
+/* Ogni prodotto ha il suo accento dentro la famiglia UTOPIA: rame per Mora, oro oliva per Georgica, argento d'acqua per
+   Augia. Contrasti verificati WCAG AA (testo almeno 7:1, riempimenti con testo scuro almeno 5,5:1). */
+.p-mora{--oro:#d98c4a;--orot:#eba46a}.p-georgica{--oro:#b8b14a;--orot:#d0c86a}.p-augia{--oro:#8fb8c2;--orot:#a8ccd4}
+@media (prefers-color-scheme:light){.p-mora{--oro:#c47a38;--orot:#7a3d0c}.p-georgica{--oro:#a59e38;--orot:#545010}.p-augia{--oro:#6f9faa;--orot:#2c5560}}
 :focus-visible{outline:3px solid var(--orot);outline-offset:2px}
 .piede{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .piede a{color:var(--muted)}

@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#0a0a0a"/>
-<g fill="none" stroke="#d4af37" stroke-width="32" stroke-linejoin="miter"><path d="M120 400C120 220 230 116 408 104C404 290 300 400 120 400Z"/><path d="M120 400L300 220"/></g>
-<rect x="88" y="420" width="336" height="24" fill="#d4af37"/>
+<path d="M256 440V96" stroke="#b8b14a" stroke-width="22"/>
+<g fill="#b8b14a">
+<ellipse cx="256" cy="92" rx="22" ry="44"/>
+<g id="c"><ellipse cx="0" cy="0" rx="20" ry="46" transform="translate(220 170) rotate(-30)"/><ellipse cx="0" cy="0" rx="20" ry="46" transform="translate(292 170) rotate(30)"/></g>
+<use href="#c" y="70"/><use href="#c" y="140"/><use href="#c" y="210"/>
+</g>
+<path d="M256 430C200 430 160 410 140 380M256 430C312 430 352 410 372 380" fill="none" stroke="#b8b14a" stroke-width="16"/>
 </svg>

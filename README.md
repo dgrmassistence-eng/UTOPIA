@@ -8,6 +8,17 @@ Un progetto di [DGRM Studio](https://dgrm.studio). Online su **utopia.dgrm.studi
 - `/` home a catalogo; `/idee/` proponi un'idea ed elenco delle proposte con il loro stato (da aggiornare a mano in `idee/index.html`); `/privacy/` privacy e note legali; `404.html`.
 - Simbolo in `assets/icona.svg`, icone degli strumenti in `assets/icone/`, anteprime social 1200×630 in `assets/social/`.
 
+## Identità dei prodotti
+
+Ogni strumento è un prodotto UTOPIA con nome classico, simbolo, accento di colore e tono di voce propri. Gli accenti sono
+nelle classi `.p-mora`, `.p-georgica`, `.p-augia` di `assets/base.css` (contrasti WCAG AA in modo chiaro e scuro).
+
+| Prodotto | Simbolo | Accento | Payoff | Tono di voce |
+| --- | --- | --- | --- | --- |
+| Mora (`/mora/`) | clessidra | rame #d98c4a | Il tuo tempo d'attesa ha un prezzo. Mora lo mette per iscritto. | Diretto e concreto, come un collega di strada: frasi brevi, numeri chiari, niente giri di parole. |
+| Georgica (`/georgica/`) | spiga di grano | oro oliva #b8b14a | Il quaderno di campagna, scritto in campo. | Calmo e preciso, con rispetto per chi lavora la terra: parole del mestiere, istruzioni chiare, nessuna fretta. |
+| Augia (`/augia/`) | arco della stalla con due fiumi | argento d'acqua #8fb8c2 | Rimetti ordine nei rifiuti, senza chiamare il consulente per ogni dubbio. | Rassicurante e ordinato: spiega le regole passo passo, in parole semplici, senza sigle non spiegate. |
+
 ## Strumenti
 
 | Strumento | Cartella | Stato |
