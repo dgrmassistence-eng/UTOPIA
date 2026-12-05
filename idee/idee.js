@@ -1,6 +1,6 @@
 /* Proponi un'idea: compone l'email (o la proposta su GitHub) con quello che hai scritto. Il sito non salva niente. */
 /* Indirizzo a cui arrivano le proposte: vuoto finché non è deciso quale pubblicare. */
-const INDIRIZZO = "";
+const INDIRIZZO = "idee@dgrm.studio";
 const modulo = document.getElementById("proposta");
 const errore = document.getElementById("errore");
 const github = document.getElementById("github");
@@ -37,4 +37,3 @@ modulo.addEventListener("submit", (e) => {
   }
 });
 aggiornaGithub();
-if (INDIRIZZO) document.getElementById("spiega").textContent = "Il pulsante apre la tua app di posta con il messaggio già scritto: controlli e invii tu. Il sito non salva e non riceve niente.";
