@@ -43,3 +43,7 @@ textarea{min-height:100px;resize:vertical}
 .piede p{font-size:13px;color:var(--muted)}
 .salta{position:absolute;left:-999px}.salta:focus{left:16px;top:8px;background:var(--oro);color:var(--suoro);padding:10px;z-index:9}
 .nascosto{display:none !important}
+details.altri>summary{cursor:pointer;font-weight:600;color:var(--orot);padding:10px 0;min-height:44px;display:flex;align-items:center}
+details.altri .griglia{margin-top:8px}
+.benvenuto{border-color:var(--oro)}
+.benvenuto b{font-size:18px;color:var(--ink)}

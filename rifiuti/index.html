@@ -33,13 +33,13 @@
 <a href="#rifiuti" data-v="rifiuti">I miei rifiuti</a>
 <a href="#registro" data-v="registro">Registro</a>
 <a href="#scadenze" data-v="scadenze">Scadenze</a>
-<a href="#info" data-v="info">Come funziona</a>
+<a href="#info" data-v="info">Aiuto</a>
 </nav>
 
 <!-- INIZIA -->
 <section id="v-inizia">
 <h1 class="stretto">Rifiuti in regola, in parole semplici</h1>
-<p>Il registro di carico e scarico e il formulario (FIR) ora si tengono in digitale su RENTRI. Questo assistente non li sostituisce: ti aiuta a capire cosa devi fare, a trovare il codice giusto e a preparare i dati da copiare su RENTRI, con le scadenze sotto controllo.</p>
+<p>Registro dei rifiuti e formulario (FIR) ora si tengono in digitale su RENTRI, il sistema dello Stato. Augia ti dice cosa devi fare, trova il codice giusto e prepara i dati da copiare su RENTRI. Rispondi a tre domande:</p>
 <h2>Sei obbligato?</h2>
 <form class="griglia" id="profilo">
 <label class="tutta">Che attività fai?<select name="attivita">
@@ -84,13 +84,17 @@
 <label>Codice EER<input name="codice" required placeholder="Es. 15 02 02" inputmode="numeric"></label>
 <label>Unità di misura<select name="unita"><option>kg</option><option>l</option></select></label>
 <div class="tutta" id="scheda-eer"></div>
-<label class="tutta">Descrizione (obbligatoria per i codici che finiscono in 99)<input name="descrizione" placeholder="Facoltativa negli altri casi"></label>
+<label class="tutta">Descrizione<input name="descrizione" placeholder="Serve solo se il codice finisce in 99"></label>
 <label>Stato fisico<select name="stato" id="stato"></select></label>
 <label>Provenienza<select name="provenienza" id="provenienza"></select></label>
 <fieldset class="tutta hp nascosto" id="hp"><legend>Caratteristiche di pericolo (HP)</legend><p class="nota">Le trovi nella scheda di sicurezza del prodotto da cui nasce il rifiuto o nell'analisi; se non le sai, chiedile all'impianto che lo ritira.</p><div id="hp-scelte"></div></fieldset>
+<details class="tutta altri"><summary>Chi lo ritira (facoltativo, lo puoi scrivere dopo)</summary>
+<div class="griglia">
 <label>Destinazione abituale<select name="destinazione" id="destinazione"><option value="">Non so</option></select></label>
 <label>Trasportatore abituale<input name="trasportatore" placeholder="Ragione sociale"></label>
 <label class="tutta">Impianto di destinazione abituale<input name="impianto" placeholder="Ragione sociale e comune"></label>
+</div>
+</details>
 <div class="fila tutta">
 <button class="btn" type="submit">Salva il rifiuto</button>
 <button class="btn vuoto nascosto" type="button" id="annulla-rifiuto">Annulla</button>
@@ -116,7 +120,7 @@
 <label><span id="etichetta-data">Data di produzione</span><input name="data" type="date" required></label>
 <label>Quantità<input name="quantita" type="text" inputmode="decimal" required placeholder="Anche stimata"></label>
 <label class="tutta solo-carico"><span class="check"><input type="checkbox" name="fuoriSede"> Prodotto fuori dalla sede (es. in un cantiere o da un cliente)</span></label>
-<label class="tutta solo-scarico nascosto">Carichi che escono (campo 5)<input name="riferimenti" placeholder="Es. 3/2026, 5/2026"></label>
+<label class="tutta solo-scarico nascosto">Numeri dei carichi che escono<input name="riferimenti" placeholder="Es. 3/2026, 5/2026"></label>
 <label class="solo-scarico nascosto">Numero FIR<input name="fir" placeholder="Dal formulario"></label>
 <label class="solo-scarico nascosto">Data inizio trasporto<input name="dataTrasporto" type="date"></label>
 <label class="solo-scarico nascosto">Destinazione (R o D)<select name="destinazione" id="mov-destinazione"><option value="">Dal rifiuto</option></select></label>
@@ -131,7 +135,7 @@
 <div class="fila"><label class="filtro">Anno<select id="anno"></select></label></div>
 <ul class="elenco" id="elenco-mov"></ul>
 <div class="fila">
-<button class="btn vuoto" type="button" id="scarica-csv">Scarica CSV</button>
+<button class="btn vuoto" type="button" id="scarica-csv">Scarica il registro (per Excel)</button>
 <button class="btn vuoto" type="button" id="backup">Copia di sicurezza</button>
 <label class="btn vuoto file">Ripristina<input type="file" id="ripristina" accept="application/json,.json"></label>
 </div>

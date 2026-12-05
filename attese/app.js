@@ -169,6 +169,8 @@ function disegna() {
     for (const el of f2.elements) if (el.name) el.value = v?.dati[el.name] ?? (el.name === "op" ? "Carico" : "");
   }
   $("richiesta").textContent = v ? richiesta(v) : "Timbra «Arrivato» per iniziare.";
+  $("blocco-richiesta").classList.toggle("nascosto", !v?.timbri?.arr);
+  $("benvenuto").classList.toggle("nascosto", Boolean(profilo().nome) || Boolean(db.benvenutoVisto));
   const p = profilo();
   $("email-nota").textContent = p.pec ? "" : "Aggiungi nome, impresa e PEC in «I tuoi dati» per firmare la richiesta.";
 }
@@ -219,6 +221,7 @@ $("viaggio").addEventListener("input", (ev) => {
   if (ev.target.name) v.dati[ev.target.name] = ev.target.value;
   salva(); disegna();
 });
+$("benvenuto-dopo").addEventListener("click", () => { db.benvenutoVisto = true; salva(); disegna(); });
 $("profilo").addEventListener("input", (ev) => { db.profilo = { ...profilo(), [ev.target.name]: ev.target.value }; salva(); });
 $("copia").addEventListener("click", () => copia($("richiesta").textContent));
 $("condividi").addEventListener("click", async () => {

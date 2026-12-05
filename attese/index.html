@@ -32,11 +32,16 @@
 <a href="#viaggio" data-v="viaggio">Viaggio</a>
 <a href="#storico" data-v="storico">Storico</a>
 <a href="#profilo" data-v="profilo">I tuoi dati</a>
-<a href="#info" data-v="info">Come funziona</a>
+<a href="#info" data-v="info">Aiuto</a>
 </nav>
 
 <!-- VIAGGIO IN CORSO -->
 <section id="v-viaggio">
+<div class="card benvenuto nascosto" id="benvenuto">
+<b>Benvenuto in Mora.</b>
+<p>Prima di partire scrivi il tuo nome e la targa: servono per firmare la richiesta di indennizzo. Basta una volta.</p>
+<div class="fila"><a class="btn oro" href="#profilo">Inserisci i miei dati</a><button class="btn vuoto" type="button" id="benvenuto-dopo">Lo faccio dopo</button></div>
+</div>
 <div class="quadrante" aria-live="polite">
 <svg viewBox="0 0 150 150" aria-hidden="true">
 <circle class="fondo" cx="75" cy="75" r="62"/>
@@ -58,15 +63,20 @@
 <h2>Dati del viaggio</h2>
 <form class="griglia" id="viaggio" autocomplete="on">
 <label class="tutta">Committente<input name="committente" required placeholder="Chi ti ha affidato il trasporto"></label>
-<label class="tutta">Caricatore o destinatario<input name="caricatore" placeholder="Chi carica o riceve la merce"></label>
-<label class="tutta">Luogo<input name="luogo" placeholder="Indirizzo del magazzino"></label>
 <label>Operazione<select name="op"><option>Carico</option><option>Scarico</option></select></label>
 <label>Appuntamento<input name="appuntamento" type="time"></label>
+<details class="tutta altri"><summary>Altri dettagli (facoltativi)</summary>
+<div class="griglia">
+<label class="tutta">Caricatore o destinatario<input name="caricatore" placeholder="Chi carica o riceve la merce"></label>
+<label class="tutta">Luogo<input name="luogo" placeholder="Indirizzo del magazzino"></label>
 <label>DDT o CMR<input name="ddt" placeholder="Numero documento"></label>
 <label>Minuti pattuiti per le operazioni<input name="pattuitiMin" type="number" min="0" inputmode="numeric" placeholder="Se scritti nel contratto"></label>
 <label class="tutta">Note<textarea name="note" placeholder="Es. coda di 12 camion, nessuna baia libera"></textarea></label>
+</div>
+</details>
 </form>
 
+<div id="blocco-richiesta">
 <h2>Richiesta di indennizzo</h2>
 <pre class="richiesta" id="richiesta"></pre>
 <div class="fila">
@@ -80,6 +90,7 @@
 <div class="fila">
 <button class="btn vuoto" type="button" id="nuovo">Chiudi e inizia un nuovo viaggio</button>
 </div>
+</div>
 </section>
 
 <!-- STORICO -->
@@ -88,11 +99,11 @@
 <div class="totali" id="totali"></div>
 <ul class="elenco" id="elenco"></ul>
 <div class="fila">
-<button class="btn vuoto" type="button" id="esporta">Copia i dati in CSV</button>
-<button class="btn vuoto" type="button" id="esporta-json">Copia backup JSON</button>
+<button class="btn vuoto" type="button" id="esporta">Copia la tabella (per Excel)</button>
+<button class="btn vuoto" type="button" id="esporta-json">Copia di sicurezza</button>
 </div>
-<details class="card"><summary>Ripristina da un backup</summary>
-<p class="nota">Incolla qui il testo copiato con «Copia backup JSON». I viaggi con lo stesso codice non vengono duplicati.</p>
+<details class="card"><summary>Ripristina una copia di sicurezza</summary>
+<p class="nota">Incolla qui il testo copiato con «Copia di sicurezza». I viaggi con lo stesso codice non vengono duplicati.</p>
 <textarea id="importa-testo"></textarea>
 <div class="fila"><button class="btn" type="button" id="importa">Ripristina</button><span class="nota" id="importa-esito" role="status"></span></div>
 </details>

@@ -33,11 +33,16 @@
 <a href="#registro" data-v="registro">Registro</a>
 <a href="#appezzamenti" data-v="appezzamenti">Appezzamenti</a>
 <a href="#azienda" data-v="azienda">Azienda</a>
-<a href="#info" data-v="info">Come funziona</a>
+<a href="#info" data-v="info">Aiuto</a>
 </nav>
 
 <!-- NUOVO TRATTAMENTO -->
 <section id="v-nuovo">
+<div class="card benvenuto nascosto" id="benvenuto">
+<b>Benvenuto in Georgica.</b>
+<p>Inserisci i tuoi appezzamenti una volta sola: poi in campo basta toccarli e il trattamento si registra in meno di un minuto.</p>
+<div class="fila"><a class="btn oro" href="#appezzamenti">Aggiungi i miei appezzamenti</a><button class="btn vuoto" type="button" id="benvenuto-dopo">Inizio subito</button></div>
+</div>
 <h1 class="stretto" id="titolo-form">Nuovo trattamento</h1>
 <p class="avviso nascosto" id="correzione-avviso"></p>
 
@@ -47,12 +52,16 @@
 <div class="scelte" id="scelta-appezzamento"></div>
 <div class="griglia">
 <label class="tutta">Appezzamento o luogo<input name="luogo" required placeholder="Es. Vigna sotto casa"></label>
-<label>Riferimento catastale o di fascicolo<input name="riferimento" placeholder="Es. Fg. 12 part. 345"></label>
-<label>Tipo di uso<select name="uso" id="uso"></select></label>
 <label class="per-superficie">Superficie trattata (ha)<input name="superficie" type="text" inputmode="decimal" placeholder="Es. 2,4"></label>
 <label class="per-seme nascosto">Seme o prodotto trattato (kg)<input name="seme" type="text" inputmode="decimal" placeholder="Es. 500"></label>
 <label>Coltura<input name="coltura" list="colture" placeholder="Es. Vite"></label>
-<label>Codice EPPO<input name="eppo" placeholder="Es. VITVI" autocapitalize="characters" maxlength="6"></label>
+<details class="tutta altri" id="altri-dove"><summary>Altri dati del luogo</summary>
+<div class="griglia">
+<label>Tipo di uso<select name="uso" id="uso"></select></label>
+<label>Codice EPPO<input name="eppo" placeholder="Si compila dalla coltura" autocapitalize="characters" maxlength="6"></label>
+<label class="tutta">Riferimento catastale o di fascicolo<input name="riferimento" placeholder="Es. Fg. 12 part. 345"></label>
+</div>
+</details>
 </div>
 <datalist id="colture"></datalist>
 </fieldset>
@@ -81,11 +90,15 @@
 <p class="totale tutta" id="totale"></p>
 <label>Data<input name="data" type="date" required></label>
 <label>Ora di inizio<input name="ora" type="time"></label>
-<label>Fase BBCH<input name="bbch" list="bbch" inputmode="numeric" maxlength="2" placeholder="Es. 65"></label>
-<label>Avversità<input name="avversita" placeholder="Es. peronospora"></label>
-<label>Carenza (giorni)<input name="carenza" type="number" min="0" inputmode="numeric" placeholder="Dall'etichetta"></label>
+<label>Contro cosa (avversità)<input name="avversita" placeholder="Es. peronospora"></label>
+<label>Giorni di carenza<input name="carenza" type="number" min="0" inputmode="numeric" placeholder="Dall'etichetta"></label>
+<details class="tutta altri" id="altri-dose"><summary>Altri dati (fase della coltura, operatore, note)</summary>
+<div class="griglia">
+<label>Fase della coltura (BBCH)<input name="bbch" list="bbch" inputmode="numeric" maxlength="2" placeholder="Es. 65"></label>
 <label>Operatore<input name="operatore" placeholder="Chi ha trattato"></label>
 <label class="tutta">Note<textarea name="note" placeholder="Es. trattamento fatto dal contoterzista Rossi, vento debole"></textarea></label>
+</div>
+</details>
 </div>
 <datalist id="bbch"></datalist>
 </fieldset>
@@ -115,11 +128,11 @@
 <ul class="elenco" id="elenco"></ul>
 <p id="integrita"></p>
 <h2>Per i controlli</h2>
-<p>Se l'autorità chiede il registro, va consegnato entro 10 giorni lavorativi. Il file CSV o JSON è il formato leggibile da macchina; il PDF serve per leggerlo.</p>
+<p>Se l'autorità chiede il registro, va consegnato entro 10 giorni lavorativi. Consegna il file del registro (è quello «leggibile da macchina» che chiede la legge) e, se vuoi, la versione stampata.</p>
 <div class="fila">
-<button class="btn" type="button" id="scarica-csv">Scarica CSV</button>
-<button class="btn vuoto" type="button" id="scarica-json">Scarica JSON</button>
+<button class="btn" type="button" id="scarica-csv">Scarica il registro (file CSV)</button>
 <button class="btn vuoto" type="button" id="stampa">Stampa o salva PDF</button>
+<button class="btn vuoto" type="button" id="scarica-json">Altro formato (JSON)</button>
 </div>
 <p class="nota" id="esporta-esito" role="status"></p>
 </section>

@@ -127,6 +127,7 @@ function disegnaForm() {
   $("avvisi").innerHTML = avvisi.map((a) => `<li>${esc(a)}</li>`).join("")
     + (manca.length ? `<li>Manca: ${esc(manca.join(", "))}.</li>` : `<li class="ok">Tutto pronto per la registrazione.</li>`);
 
+  $("benvenuto").classList.toggle("nascosto", db.appezzamenti.length > 0 || Boolean(db.benvenutoVisto) || db.trattamenti.length > 0);
   const correggendo = Boolean(db.modifica);
   $("titolo-form").textContent = correggendo ? "Correggi trattamento" : "Nuovo trattamento";
   $("registra").textContent = correggendo ? "Salva la correzione" : "Registra il trattamento";
@@ -158,7 +159,7 @@ async function registra(ev) {
   ev.preventDefault();
   const b = bozza();
   const manca = mancanti(b);
-  if (manca.length) { esito("Prima di registrare manca: " + manca.join(", ") + "."); return; }
+  if (manca.length) { for (const d of document.querySelectorAll("#tratt details.altri")) d.open = true; esito("Prima di registrare manca: " + manca.join(", ") + "."); return; }
   const c = calcolati(b);
   const dati = {
     uso: b.uso, luogo: b.luogo.trim(), riferimento: b.riferimento || "", appezzamento: b.appezzamento || "",
@@ -392,5 +393,6 @@ $("ripristina").addEventListener("change", async (ev) => {
 });
 
 addEventListener("hashchange", mostra);
+$("benvenuto-dopo").addEventListener("click", () => { db.benvenutoVisto = true; salva(); disegnaForm(); });
 mostra();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
