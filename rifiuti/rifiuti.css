@@ -1,6 +1,6 @@
 .schede{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
 .schede a{flex:none;font-weight:600;font-size:14px;text-decoration:none;color:var(--copy);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
-.schede a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.schede a[aria-current=page]{background:var(--oro);color:var(--suoro);border-color:var(--oro)}
 .griglia{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .griglia .tutta{grid-column:1/-1}
 .check{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);min-height:44px}

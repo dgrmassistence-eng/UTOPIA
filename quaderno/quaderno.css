@@ -1,6 +1,6 @@
 .schede{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
 .schede a{flex:none;font-weight:600;font-size:14px;text-decoration:none;color:var(--copy);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
-.schede a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.schede a[aria-current=page]{background:var(--oro);color:var(--suoro);border-color:var(--oro)}
 .passo{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 14px 16px;margin:0 0 14px}
 .passo legend{font-weight:800;font-size:17px;padding:0 6px;display:flex;align-items:center;gap:8px}
 .passo .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px}

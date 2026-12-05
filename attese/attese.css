@@ -1,6 +1,6 @@
 .schede{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
 .schede a{flex:none;font-weight:600;font-size:14px;text-decoration:none;color:var(--copy);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
-.schede a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.schede a[aria-current=page]{background:var(--oro);color:var(--suoro);border-color:var(--oro)}
 .quadrante{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:8px 0 14px}
 .quadrante svg{width:150px;height:150px}
 .quadrante circle{fill:none;stroke-width:14}
