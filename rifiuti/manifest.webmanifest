@@ -1,0 +1,17 @@
+{
+  "name": "UTOPIA · Assistente rifiuti RENTRI",
+  "short_name": "Rifiuti",
+  "description": "Registro di carico e scarico e scadenze RENTRI, in parole semplici.",
+  "lang": "it",
+  "id": "/rifiuti/",
+  "start_url": "/rifiuti/",
+  "scope": "/rifiuti/",
+  "display": "standalone",
+  "background_color": "#070707",
+  "theme_color": "#070707",
+  "icons": [
+    { "src": "/assets/icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icona.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

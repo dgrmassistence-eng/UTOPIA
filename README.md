@@ -9,7 +9,7 @@ Un progetto di [DGRM Studio](https://dgrm.studio). Online su **utopia.dgrm.studi
 | --- | --- | --- |
 | Cronometro attese per camionisti | `attese/` | Disponibile |
 | Quaderno di campagna digitale | `quaderno/` | Disponibile |
-| Assistente rifiuti RENTRI | — | In progettazione |
+| Assistente rifiuti RENTRI | `rifiuti/` | Disponibile (fase 1, senza collegamento a RENTRI) |
 
 ### Cronometro attese
 
@@ -47,6 +47,21 @@ L'elenco dei prodotti (`quaderno/prodotti.json`) viene dai dati aperti del Minis
 node strumenti/aggiorna-prodotti.mjs
 ```
 
+### Assistente rifiuti RENTRI
+
+Il registro di carico e scarico e il formulario (FIR) si tengono in digitale su RENTRI; dal 16 settembre 2026 gli
+iscritti usano solo il FIR digitale. Lo Stato offre già servizi gratuiti: l'assistente non li sostituisce e non invia
+dati, ma guida l'impresa (fase 1 della specifica):
+
+- dice se l'impresa è probabilmente obbligata al registro e all'iscrizione (art. 190 D.Lgs. 152/2006);
+- trova il codice EER descrivendo il rifiuto a parole, segnala i codici «a specchio» e i pericolosi;
+- numera carichi e scarichi come il registro ufficiale e calcola il termine di 10 giorni lavorativi per annotarli;
+- mostra campo per campo cosa scrivere su RENTRI (istruzioni del D.D. 210/2026);
+- tiene il conto del deposito temporaneo (art. 185-bis) e prepara le scadenze per il calendario del telefono.
+
+La logica è in `rifiuti/norme.js`, con i test in `tests/`. L'elenco europeo dei rifiuti (`rifiuti/eer.json`) si
+rigenera dai testi ufficiali dell'UE con `node strumenti/aggiorna-eer.mjs`.
+
 ## Principi
 
 - **Gratis**, senza pubblicità.
@@ -58,7 +73,7 @@ node strumenti/aggiorna-prodotti.mjs
 Non serve installare niente. Per provare in locale:
 
 ```bash
-python3 -m http.server 8765   # poi apri http://localhost:8765/attese/ o /quaderno/
+python3 -m http.server 8765   # poi apri http://localhost:8765/attese/, /quaderno/ o /rifiuti/
 npm test                      # test (Node 20 o successivo)
 ```
 

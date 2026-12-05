@@ -1,15 +1,17 @@
 /* UTOPIA · service worker: tiene in memoria i file degli strumenti per usarli senza rete.
    Cambia VERSIONE a ogni rilascio, così i telefoni scaricano i file nuovi. */
-const VERSIONE = "utopia-2026-12-05-2";
+const VERSIONE = "utopia-2026-12-05-3";
 const FILE = [
   "/", "/index.html", "/home.css", "/registra-sw.js", "/manifest.webmanifest",
   "/assets/base.css", "/assets/fonts/archivo.woff2", "/assets/icona.svg", "/assets/icona-192.png",
   "/attese/", "/attese/index.html", "/attese/attese.css", "/attese/app.js", "/attese/calcolo.js",
   "/quaderno/", "/quaderno/index.html", "/quaderno/quaderno.css", "/quaderno/app.js", "/quaderno/registro.js",
-  "/quaderno/prodotti.json", "/quaderno/manifest.webmanifest"
+  "/quaderno/prodotti.json", "/quaderno/manifest.webmanifest",
+  "/rifiuti/", "/rifiuti/index.html", "/rifiuti/rifiuti.css", "/rifiuti/app.js", "/rifiuti/norme.js",
+  "/rifiuti/eer.json", "/rifiuti/manifest.webmanifest"
 ];
 /* Senza rete, una pagina non salvata ricade sulla pagina principale del suo strumento. */
-const STRUMENTI = ["/attese/", "/quaderno/"];
+const STRUMENTI = ["/attese/", "/quaderno/", "/rifiuti/"];
 const ripiego = (url) => STRUMENTI.find((s) => new URL(url).pathname.startsWith(s)) || "/";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSIONE).then((c) => c.addAll(FILE)).then(() => self.skipWaiting()));

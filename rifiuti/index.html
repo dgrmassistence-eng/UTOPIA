@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Assistente rifiuti RENTRI · UTOPIA</title>
+<meta name="description" content="Registro di carico e scarico dei rifiuti spiegato in parole semplici: trova il codice EER descrivendo il rifiuto, prepara i dati da inserire su RENTRI, ricorda le scadenze. Gratis e open source.">
+<meta name="theme-color" content="#070707">
+<link rel="manifest" href="/rifiuti/manifest.webmanifest">
+<link rel="icon" href="/assets/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icona-192.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/rifiuti/rifiuti.css">
+</head>
+<body>
+<div class="wrap">
+<header class="testata"><a href="/" class="stretto">UTOPIA</a><span>Assistente rifiuti RENTRI<br>i dati restano su questo dispositivo</span></header>
+
+<nav class="schede" aria-label="Sezioni">
+<a href="#inizia" data-v="inizia">Inizia</a>
+<a href="#rifiuti" data-v="rifiuti">I miei rifiuti</a>
+<a href="#registro" data-v="registro">Registro</a>
+<a href="#scadenze" data-v="scadenze">Scadenze</a>
+<a href="#info" data-v="info">Come funziona</a>
+</nav>
+
+<!-- INIZIA -->
+<section id="v-inizia">
+<h1 class="stretto">Rifiuti in regola, in parole semplici</h1>
+<p>Il registro di carico e scarico e il formulario (FIR) ora si tengono in digitale su RENTRI. Questo assistente non li sostituisce: ti aiuta a capire cosa devi fare, a trovare il codice giusto e a preparare i dati da copiare su RENTRI, con le scadenze sotto controllo.</p>
+<h2>Sei obbligato?</h2>
+<form class="griglia" id="profilo">
+<label class="tutta">Che attività fai?<select name="attivita">
+<option value="artigianale">Artigiano (officina, falegnameria, parrucchiere, impianti…)</option>
+<option value="industriale">Industria o produzione</option>
+<option value="edilizia">Edilizia, costruzioni, demolizioni</option>
+<option value="commerciale">Commercio</option>
+<option value="servizi">Servizi, uffici, ristorazione</option>
+<option value="sanitaria">Studio medico, dentistico o veterinario</option>
+<option value="agricola">Agricoltura</option>
+<option value="rifiuti">Trasporto, recupero o smaltimento di rifiuti</option>
+</select></label>
+<label>Dipendenti<input name="dipendenti" type="number" min="0" inputmode="numeric" placeholder="Es. 4"></label>
+<label>Produci rifiuti pericolosi?<select name="pericolosi"><option value="">Non lo so</option><option value="si">Sì</option><option value="no">No</option></select></label>
+<label class="tutta per-agricola nascosto"><span class="check"><input type="checkbox" name="agricoloPiccolo"> Volume d'affari annuo fino a 8.000 €</span></label>
+<label class="tutta"><span class="check"><input type="checkbox" name="iscritto"> Sono già iscritto al RENTRI</span></label>
+</form>
+<p class="nota">Esempi di rifiuti pericolosi: olio motore usato, batterie, stracci sporchi d'olio, vernici e solventi, neon, contenitori sporchi di sostanze pericolose. Nell'elenco ufficiale hanno l'asterisco (*).</p>
+<div class="card" id="esito-obblighi" aria-live="polite"></div>
+
+<h2>Cosa fare, passo per passo</h2>
+<ol class="passi">
+<li><b>Iscriviti al RENTRI</b> se sei obbligato, sul portale ufficiale con SPID, CIE o CNS: costa 10 € una tantum più un contributo annuo da pagare entro il 30 aprile.</li>
+<li><b>Descrivi qui i tuoi rifiuti</b>, una volta sola: l'assistente propone il codice EER, lo stato fisico e ti dice se serve sapere le caratteristiche di pericolo.</li>
+<li><b>Annota ogni produzione e ogni uscita</b> nel registro dell'assistente: ti dice entro quando riportarla su RENTRI (10 giorni lavorativi) e cosa scrivere in ogni campo.</li>
+<li><b>Per l'uscita usa il FIR digitale</b>: dal 16 settembre 2026 è l'unico ammesso per gli iscritti. Il numero del FIR va nel registro.</li>
+</ol>
+<div class="fila"><a class="btn rosso" href="#rifiuti">Descrivi il primo rifiuto</a><a class="btn vuoto" href="https://www.rentri.gov.it/" rel="noopener">Portale RENTRI ufficiale</a></div>
+</section>
+
+<!-- RIFIUTI -->
+<section id="v-rifiuti" class="nascosto">
+<h1 class="stretto">I miei rifiuti</h1>
+<ul class="elenco" id="elenco-rifiuti"></ul>
+
+<h2 id="titolo-rifiuto">Descrivi un rifiuto</h2>
+<label>Cos'è, in parole tue<input id="cerca-eer" type="search" placeholder="Es. stracci sporchi d'olio, cartone, 15 01 01" autocomplete="off" enterkeyhint="search"></label>
+<ul class="risultati" id="risultati-eer" aria-live="polite"></ul>
+<form class="griglia" id="rifiuto" autocomplete="off">
+<input type="hidden" name="id">
+<label class="tutta">Nome che usi tu<input name="nome" required placeholder="Es. Stracci dell'officina"></label>
+<label>Codice EER<input name="codice" required placeholder="Es. 15 02 02" inputmode="numeric"></label>
+<label>Unità di misura<select name="unita"><option>kg</option><option>l</option></select></label>
+<div class="tutta" id="scheda-eer"></div>
+<label class="tutta">Descrizione (obbligatoria per i codici che finiscono in 99)<input name="descrizione" placeholder="Facoltativa negli altri casi"></label>
+<label>Stato fisico<select name="stato" id="stato"></select></label>
+<label>Provenienza<select name="provenienza" id="provenienza"></select></label>
+<fieldset class="tutta hp nascosto" id="hp"><legend>Caratteristiche di pericolo (HP)</legend><p class="nota">Le trovi nella scheda di sicurezza del prodotto da cui nasce il rifiuto o nell'analisi; se non le sai, chiedile all'impianto che lo ritira.</p><div id="hp-scelte"></div></fieldset>
+<label>Destinazione abituale<select name="destinazione" id="destinazione"><option value="">Non so</option></select></label>
+<label>Trasportatore abituale<input name="trasportatore" placeholder="Ragione sociale"></label>
+<label class="tutta">Impianto di destinazione abituale<input name="impianto" placeholder="Ragione sociale e comune"></label>
+<div class="fila tutta">
+<button class="btn" type="submit">Salva il rifiuto</button>
+<button class="btn vuoto nascosto" type="button" id="annulla-rifiuto">Annulla</button>
+<span class="nota" id="rifiuto-esito" role="status"></span>
+</div>
+</form>
+<p class="nota">Il codice lo scegli tu, che conosci il processo da cui nasce il rifiuto. L'assistente propone, ma la responsabilità della classificazione resta del produttore.</p>
+</section>
+
+<!-- REGISTRO -->
+<section id="v-registro" class="nascosto">
+<h1 class="stretto">Registro</h1>
+<p>Annota qui quando un rifiuto si produce (carico) e quando esce (scarico). Poi riporta i dati su RENTRI entro 10 giorni lavorativi.</p>
+<div class="totali" id="giacenze"></div>
+
+<div class="schede piccole" role="tablist">
+<button type="button" class="scelta" data-tipo="carico" aria-pressed="true">Nuovo carico</button>
+<button type="button" class="scelta" data-tipo="scarico" aria-pressed="false">Nuovo scarico</button>
+</div>
+<form class="griglia card" id="movimento" autocomplete="off">
+<input type="hidden" name="tipo" value="carico">
+<label class="tutta">Rifiuto<select name="rifiuto" id="mov-rifiuto" required></select></label>
+<label><span id="etichetta-data">Data di produzione</span><input name="data" type="date" required></label>
+<label>Quantità<input name="quantita" type="text" inputmode="decimal" required placeholder="Anche stimata"></label>
+<label class="tutta solo-carico"><span class="check"><input type="checkbox" name="fuoriSede"> Prodotto fuori dalla sede (es. in un cantiere o da un cliente)</span></label>
+<label class="tutta solo-scarico nascosto">Carichi che escono (campo 5)<input name="riferimenti" placeholder="Es. 3/2026, 5/2026"></label>
+<label class="solo-scarico nascosto">Numero FIR<input name="fir" placeholder="Dal formulario"></label>
+<label class="solo-scarico nascosto">Data inizio trasporto<input name="dataTrasporto" type="date"></label>
+<label class="solo-scarico nascosto">Destinazione (R o D)<select name="destinazione" id="mov-destinazione"><option value="">Dal rifiuto</option></select></label>
+<label class="solo-scarico nascosto">Trasportatore<input name="trasportatore"></label>
+<label class="tutta solo-scarico nascosto">Impianto<input name="impianto"></label>
+<div class="fila tutta">
+<button class="btn rosso" type="submit" id="salva-mov">Annota il carico</button>
+<span class="nota" id="mov-esito" role="status"></span>
+</div>
+</form>
+
+<div class="fila"><label class="filtro">Anno<select id="anno"></select></label></div>
+<ul class="elenco" id="elenco-mov"></ul>
+<div class="fila">
+<button class="btn vuoto" type="button" id="scarica-csv">Scarica CSV</button>
+<button class="btn vuoto" type="button" id="backup">Copia di sicurezza</button>
+<label class="btn vuoto file">Ripristina<input type="file" id="ripristina" accept="application/json,.json"></label>
+</div>
+<p class="nota" id="registro-esito" role="status"></p>
+</section>
+
+<!-- SCADENZE -->
+<section id="v-scadenze" class="nascosto">
+<h1 class="stretto">Scadenze</h1>
+<label>Come gestisci il deposito temporaneo?<select id="criterio"><option value="temporale">Faccio uscire i rifiuti almeno ogni 3 mesi</option><option value="quantitativo">Li faccio uscire a 30 m³ (10 m³ pericolosi), comunque entro un anno</option></select></label>
+<ul class="scadenze" id="elenco-scadenze"></ul>
+<div class="fila"><button class="btn" type="button" id="calendario">Aggiungi al calendario del telefono</button></div>
+<p class="nota">Scarica un file da aprire con il calendario: le scadenze restano lì con il promemoria, anche se non apri l'app. Le festività considerate sono quelle nazionali: il santo patrono del tuo comune non è compreso.</p>
+</section>
+
+<!-- INFO -->
+<section id="v-info" class="nascosto">
+<h1 class="stretto">Come funziona</h1>
+<p>RENTRI è il registro elettronico nazionale per la tracciabilità dei rifiuti. Lo Stato offre già servizi gratuiti per tenere il registro e il FIR digitale: questo assistente non li sostituisce e non manda dati a nessuno. Serve a fare bene e in tempo quello che va fatto lì.</p>
+<h2>Cosa fa</h2>
+<ul class="punti">
+<li>Ti dice se sei probabilmente obbligato al registro e all'iscrizione.</li>
+<li>Trova il codice EER descrivendo il rifiuto a parole, e avvisa quando il codice è «a specchio» (pericoloso o no secondo la composizione).</li>
+<li>Numera i movimenti come il registro ufficiale e calcola entro quando annotarli.</li>
+<li>Mostra campo per campo cosa scrivere su RENTRI, da copiare.</li>
+<li>Tiene il conto di quanto hai in deposito e ti avvisa prima che scada il deposito temporaneo.</li>
+</ul>
+<h2>Le regole principali</h2>
+<ul class="punti">
+<li><b>Annotazioni</b>: entro 10 giorni lavorativi dalla produzione del rifiuto e dalla sua uscita (art. 190, c. 3, D.Lgs. 152/2006).</li>
+<li><b>Chi tiene il registro</b>: chi produce rifiuti pericolosi; chi produce rifiuti non pericolosi da lavorazioni industriali o artigianali con più di 10 dipendenti; chi trasporta, recupera o smaltisce rifiuti (art. 190, c. 1 e 5).</li>
+<li><b>Deposito temporaneo</b>: i rifiuti escono almeno ogni tre mesi, oppure quando arrivano a 30 m³ (di cui al massimo 10 m³ pericolosi) e comunque entro un anno (art. 185-bis).</li>
+<li><b>FIR</b>: dal 16 settembre 2026 gli iscritti a RENTRI usano solo il formulario digitale (D.L. 200/2025, L. 26/2026); dalla stessa data valgono le sanzioni per la trasmissione mancata o incompleta dei dati.</li>
+<li><b>Costi</b>: 10 € di diritti di iscrizione e un contributo annuo, che dipende dalla categoria e dal numero di dipendenti, da pagare entro il 30 aprile.</li>
+<li><b>Correzioni</b>: su RENTRI non si cancella, si fa una rettifica che resta tracciata.</li>
+</ul>
+<h2>Fonti</h2>
+<p class="nota">D.Lgs. 152/2006, artt. 185-bis, 188-bis, 190, 193 e 258; D.M. 4 aprile 2023, n. 59; istruzioni di compilazione del registro approvate con D.D. 31 luglio 2026, n. 210; D.L. 31 dicembre 2025, n. 200, convertito dalla L. 26/2026. Elenco europeo dei rifiuti: Decisione 2000/532/CE, sostituita dalla 2014/955/UE e aggiornata per le batterie dalla Decisione delegata (UE) 2025/934. Fasce di iscrizione: oltre 50 dipendenti entro il 13/02/2025, da 11 a 50 entro il 14/08/2025, tutti gli altri obbligati entro il 13/02/2026.</p>
+<p class="nota">Questo strumento aiuta a capire e preparare i dati, ma non sostituisce il consulente ambientale. In caso di dubbio sulla classificazione chiedi all'impianto di destinazione o a un tecnico.</p>
+</section>
+
+<footer class="piede">UTOPIA è un progetto di <a href="https://dgrm.studio">DGRM Studio</a>. Gratis e open source, licenza EUPL 1.2. <a href="/">Tutti gli strumenti</a></footer>
+</div>
+<script type="module" src="/rifiuti/app.js"></script>
+</body>
+</html>
