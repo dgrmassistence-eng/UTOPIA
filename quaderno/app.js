@@ -1,8 +1,9 @@
-/* UTOPIA · Georgica (quaderno di campagna) — l'app. Dati solo nel browser (localStorage), nessun server. */
+/* UTOPIA · Georgica (quaderno di campagna) — l'app. Dati nel browser (localStorage); la copia automatica, se attivata, li salva cifrati. */
 import {
   FORMATO, USI, UNITA, COLTURE, BBCH, quantitaTotale, dataMinimaRaccolta, mancanti, cercaProdotti, avvisiProdotto,
-  itData, contenuto, aggiungiEvento, verificaCatena, esportaCSV, esportaJSON, ordina, nuoviDaBackup
+  itData, contenuto, aggiungiEvento, verificaCatena, esportaCSV, esportaJSON, ordina, nuoviDaBackup, unisciRemoto
 } from "./registro.js";
+import { creaSincro, montaConto } from "../assets/conto.js";
 
 const CHIAVE = "utopia.quaderno.v1";
 const $ = (id) => document.getElementById(id);
@@ -17,8 +18,9 @@ const nomeUso = (c) => (USI.find(([k]) => k === c) || [, c || ""])[1];
 /* ---------- archivio ---------- */
 let db = { azienda: {}, appezzamenti: [], trattamenti: [], catena: [], bozza: null, modifica: null, recenti: [], carenze: {} };
 try { db = { ...db, ...JSON.parse(localStorage.getItem(CHIAVE) || "{}") }; } catch { /* archivio nuovo */ }
+let sincro = null;
 function salva() {
-  try { localStorage.setItem(CHIAVE, JSON.stringify(db)); return true; }
+  try { localStorage.setItem(CHIAVE, JSON.stringify(db)); sincro?.pianifica(); return true; }
   catch { esito("Memoria del browser piena o bloccata: i dati NON sono stati salvati."); return false; }
 }
 if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
@@ -391,6 +393,19 @@ $("ripristina").addEventListener("change", async (ev) => {
   } catch { $("backup-esito").textContent = "Il file non è una copia di sicurezza del quaderno."; }
   ev.target.value = "";
 });
+
+/* copia automatica cifrata (facoltativa) */
+sincro = creaSincro({
+  app: "georgica",
+  esporta: () => { const { bozza: _b, modifica: _m, ...resto } = db; return { ...resto, formato: FORMATO + ".backup" }; },
+  unisci: async (remoto) => {
+    const r = await unisciRemoto(db, remoto);
+    salva();
+    if (r.nuovi || r.aggiornati || r.appezzamenti) mostra();
+  }
+});
+montaConto($("conto"), sincro);
+sincro.sincronizza();
 
 addEventListener("hashchange", mostra);
 $("benvenuto-dopo").addEventListener("click", () => { db.benvenutoVisto = true; salva(); disegnaForm(); });

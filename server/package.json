@@ -1,0 +1,11 @@
+{
+  "name": "utopia-conto",
+  "private": true,
+  "type": "module",
+  "license": "EUPL-1.2",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "schema": "wrangler d1 execute utopia-conto --remote --file=schema.sql"
+  },
+  "devDependencies": { "wrangler": "^4" }
+}

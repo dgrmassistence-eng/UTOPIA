@@ -272,3 +272,52 @@ export function nuoviDaBackup(db, testo) {
     azienda: dati.azienda
   };
 }
+
+/* ---------- copia automatica fra dispositivi ---------- */
+
+/** Ultimo momento in cui un trattamento è cambiato (registrazione, correzione o eliminazione). */
+export const ultimaModifica = (t) => Math.max(t.creato || 0, t.registrato || 0, t.eliminato?.t || 0, ...(t.storia || []).map((s) => s.t || 0));
+
+/**
+ * Unisce nel quaderno locale l'archivio arrivato da un altro dispositivo.
+ * Un telefono vuoto prende tutto, catena compresa. Altrimenti si aggiungono i trattamenti che mancano
+ * e si accettano le correzioni più recenti; ogni cambiamento entra nella catena locale come «importazione»
+ * (o «eliminazione»), così l'integrità del registro resta verificabile.
+ */
+export async function unisciRemoto(db, remoto, adesso = Date.now()) {
+  if (!remoto || !Array.isArray(remoto.trattamenti)) throw new Error("formato");
+  const pieni = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v !== "" && v != null));
+  db.azienda = { ...pieni(remoto.azienda), ...pieni(db.azienda) };
+  db.carenze = { ...(remoto.carenze || {}), ...(db.carenze || {}) };
+  if (!db.recenti?.length) db.recenti = remoto.recenti || [];
+  const notiA = new Set(db.appezzamenti.map((a) => a.id));
+  const nuoviA = (remoto.appezzamenti || []).filter((a) => a?.id && !notiA.has(a.id));
+  db.appezzamenti.push(...nuoviA);
+
+  if (!db.trattamenti.length && !db.catena.length) {
+    db.trattamenti = remoto.trattamenti.filter((t) => t?.id);
+    db.catena = Array.isArray(remoto.catena) ? remoto.catena : [];
+    return { nuovi: db.trattamenti.filter((t) => t.stato === "registrato").length, aggiornati: 0, appezzamenti: nuoviA.length };
+  }
+
+  const motivo = "copia automatica da un altro dispositivo";
+  const posto = new Map(db.trattamenti.map((t, i) => [t.id, i]));
+  let nuovi = 0, aggiornati = 0;
+  for (const r of remoto.trattamenti) {
+    if (!r?.id) continue;
+    const i = posto.get(r.id);
+    const l = i === undefined ? null : db.trattamenti[i];
+    if (l && ultimaModifica(r) <= ultimaModifica(l)) continue;
+    const cambia = !l || l.stato !== r.stato || contenuto(l) !== contenuto(r);
+    if (l) db.trattamenti[i] = r; else { posto.set(r.id, db.trattamenti.length); db.trattamenti.push(r); }
+    if (!cambia) continue;
+    if (r.stato === "registrato") {
+      await aggiungiEvento(db.catena, { tipo: "importazione", id: r.id, t: adesso, dati: contenuto(r), motivo });
+      l ? aggiornati++ : nuovi++;
+    } else if (l?.stato === "registrato") {
+      await aggiungiEvento(db.catena, { tipo: "eliminazione", id: r.id, t: adesso, motivo: `${r.eliminato?.motivo || "eliminato"} (${motivo})` });
+      aggiornati++;
+    }
+  }
+  return { nuovi, aggiornati, appezzamenti: nuoviA.length };
+}

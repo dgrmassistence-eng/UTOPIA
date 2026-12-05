@@ -1,0 +1,19 @@
+# UTOPIA · conto — Cloudflare Worker + D1 (database creato con --jurisdiction=eu).
+name = "utopia-conto"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "utopia-conto"
+database_id = "DA_IMPOSTARE"
+
+[triggers]
+crons = ["17 3 * * *"]
+
+[vars]
+MITTENTE = "UTOPIA <accesso@dgrm.studio>"
+EMAIL_AL_GIORNO = "90"
+
+# Segreti (wrangler secret put): RESEND_API_KEY, PEPE
