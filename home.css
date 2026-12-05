@@ -1,0 +1,8 @@
+.strumento{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;color:var(--copy);text-decoration:none}
+.strumento b{color:var(--ink);font-size:19px}
+.strumento .stato{font-size:12px;font-weight:700;color:var(--muted)}
+.strumento.pronto{border-color:var(--red)}
+.strumento.pronto .stato{color:var(--redt)}
+.strumento.pronto:hover b{text-decoration:underline}
+.punti{padding-left:20px;color:var(--copy)}
+.punti li{margin-bottom:6px}

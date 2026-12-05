@@ -1,0 +1,16 @@
+{
+  "name": "UTOPIA · Cronometro attese",
+  "short_name": "Attese",
+  "description": "Registra le attese al carico e allo scarico e calcola l'indennizzo.",
+  "lang": "it",
+  "start_url": "/attese/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070707",
+  "theme_color": "#070707",
+  "icons": [
+    { "src": "/assets/icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icona.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

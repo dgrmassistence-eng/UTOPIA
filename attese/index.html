@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cronometro attese · UTOPIA</title>
+<meta name="description" content="Registra arrivo, carico e partenza con ora e posizione. Calcola l'indennizzo di 100 € l'ora oltre i 90 minuti di attesa e prepara la richiesta. Gratis e open source.">
+<meta name="theme-color" content="#070707">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icona-192.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/attese/attese.css">
+</head>
+<body>
+<div class="wrap">
+<header class="testata"><a href="/" class="stretto">UTOPIA</a><span>Cronometro attese<br>i dati restano su questo telefono</span></header>
+
+<nav class="schede" aria-label="Sezioni">
+<a href="#viaggio" data-v="viaggio">Viaggio</a>
+<a href="#storico" data-v="storico">Storico</a>
+<a href="#profilo" data-v="profilo">I tuoi dati</a>
+<a href="#info" data-v="info">Come funziona</a>
+</nav>
+
+<!-- VIAGGIO IN CORSO -->
+<section id="v-viaggio">
+<div class="quadrante" aria-live="polite">
+<svg viewBox="0 0 150 150" aria-hidden="true">
+<circle class="fondo" cx="75" cy="75" r="62"/>
+<circle class="arco" id="arco" cx="75" cy="75" r="62" transform="rotate(-90 75 75)"/>
+<text id="quadrante-testo" x="75" y="83" text-anchor="middle">90′</text>
+</svg>
+<div>
+<div class="etichetta" id="fase">Tocca «Arrivato» quando arrivi al cancello</div>
+<div class="cifra stretto" id="attesa">0 min</div>
+<div class="etichetta">Indennizzo maturato</div>
+<div class="cifra stretto rossa" id="euro">0 €</div>
+</div>
+</div>
+
+<div class="timbri" id="timbri"></div>
+<p class="nota" id="gps-stato"></p>
+<p class="nota">Orario sbagliato? Tieni premuto il timbro per correggerlo: la correzione resta scritta nel registro.</p>
+
+<h2>Dati del viaggio</h2>
+<form class="griglia" id="viaggio" autocomplete="on">
+<label class="tutta">Committente<input name="committente" required placeholder="Chi ti ha affidato il trasporto"></label>
+<label class="tutta">Caricatore o destinatario<input name="caricatore" placeholder="Chi carica o riceve la merce"></label>
+<label class="tutta">Luogo<input name="luogo" placeholder="Indirizzo del magazzino"></label>
+<label>Operazione<select name="op"><option>Carico</option><option>Scarico</option></select></label>
+<label>Appuntamento<input name="appuntamento" type="time"></label>
+<label>DDT o CMR<input name="ddt" placeholder="Numero documento"></label>
+<label>Minuti pattuiti per le operazioni<input name="pattuitiMin" type="number" min="0" inputmode="numeric" placeholder="Se scritti nel contratto"></label>
+<label class="tutta">Note<textarea name="note" placeholder="Es. coda di 12 camion, nessuna baia libera"></textarea></label>
+</form>
+
+<h2>Richiesta di indennizzo</h2>
+<pre class="richiesta" id="richiesta"></pre>
+<div class="fila">
+<button class="btn" type="button" id="copia">Copia il testo</button>
+<button class="btn vuoto" type="button" id="condividi">Condividi</button>
+<a class="btn vuoto" id="stampa" href="#">Stampa o salva PDF</a>
+<span class="nota" id="esito" role="status"></span>
+</div>
+<p class="nota" id="email-nota"></p>
+
+<div class="fila">
+<button class="btn vuoto" type="button" id="nuovo">Chiudi e inizia un nuovo viaggio</button>
+</div>
+</section>
+
+<!-- STORICO -->
+<section id="v-storico" class="nascosto">
+<h1 class="stretto">Storico</h1>
+<div class="totali" id="totali"></div>
+<ul class="elenco" id="elenco"></ul>
+<div class="fila">
+<button class="btn vuoto" type="button" id="esporta">Copia i dati in CSV</button>
+<button class="btn vuoto" type="button" id="esporta-json">Copia backup JSON</button>
+</div>
+<details class="card"><summary>Ripristina da un backup</summary>
+<p class="nota">Incolla qui il testo copiato con «Copia backup JSON». I viaggi con lo stesso codice non vengono duplicati.</p>
+<textarea id="importa-testo"></textarea>
+<div class="fila"><button class="btn" type="button" id="importa">Ripristina</button><span class="nota" id="importa-esito" role="status"></span></div>
+</details>
+</section>
+
+<!-- PROFILO -->
+<section id="v-profilo" class="nascosto">
+<h1 class="stretto">I tuoi dati</h1>
+<p>Servono per firmare la richiesta. Restano solo su questo telefono.</p>
+<form class="griglia" id="profilo">
+<label class="tutta">Nome e cognome<input name="nome" autocomplete="name"></label>
+<label class="tutta">Impresa di trasporto<input name="impresa" autocomplete="organization"></label>
+<label>Partita IVA<input name="piva"></label>
+<label>Targa<input name="targa"></label>
+<label class="tutta">PEC o email<input name="pec" type="email" autocomplete="email"></label>
+<label>Tariffa oraria (€)<input name="tariffa" type="number" step="0.01" min="0" inputmode="decimal" placeholder="100"></label>
+<label>Franchigia (minuti)<input name="franchigia" type="number" min="0" inputmode="numeric" placeholder="90"></label>
+</form>
+<p class="nota">La tariffa di legge è 100 € ed è rivalutata ogni anno con l'indice Istat FOI: aggiornala quando esce la rivalutazione.</p>
+</section>
+
+<!-- INFO -->
+<section id="v-info" class="nascosto">
+<h1 class="stretto">Come funziona</h1>
+<p>Dal 2025 chi aspetta più di 90 minuti al carico o allo scarico ha diritto a 100 € per ogni ora o frazione in più. Pagano committente e caricatore insieme. Non è dovuto se il ritardo dipende dal vettore.</p>
+<ol class="passi">
+<li>Al cancello tocca <b>Arrivato</b>: l'app salva ora e posizione.</li>
+<li>Tocca <b>Inizio operazioni</b> quando cominciano a caricare o scaricare.</li>
+<li>Poi <b>Fine operazioni</b> e <b>Partito</b>.</li>
+<li>Se hai superato i 90 minuti, la richiesta è già scritta: copiala, mandala per PEC o stampala.</li>
+</ol>
+<h2>Perché è una prova seria</h2>
+<p>Ogni timbro porta un'impronta digitale (SHA-256) calcolata anche sul timbro precedente. Se qualcuno cambia un orario dopo, la catena non torna e l'app lo segnala. Le correzioni si possono fare, ma restano scritte.</p>
+<h2>Riferimenti</h2>
+<p class="nota">Art. 6-bis del D.Lgs. 286/2005, modificato dall'art. 4 del D.L. 73/2025 convertito dalla L. 105/2025; nota del Ministero delle infrastrutture e dei trasporti del 4 novembre 2025. Il conteggio dall'orario di appuntamento in caso di arrivo anticipato è un'interpretazione: verifica con la tua associazione di categoria.</p>
+<p class="nota">Questo strumento aiuta a documentare e calcolare, ma non è una consulenza legale.</p>
+</section>
+
+<!-- REPORT STAMPABILE -->
+<section id="v-report" class="nascosto report"></section>
+
+<footer class="piede">UTOPIA è un progetto di <a href="https://dgrm.studio">DGRM Studio</a>. Gratis e open source, licenza EUPL 1.2. <a href="/">Tutti gli strumenti</a></footer>
+</div>
+<script type="module" src="/attese/app.js"></script>
+</body>
+</html>
