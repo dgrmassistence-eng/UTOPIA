@@ -3,6 +3,11 @@
 Strumenti digitali gratuiti e open source per chi deve rispettare un obbligo di legge o far valere un diritto.
 Un progetto di [DGRM Studio](https://dgrm.studio). Online su **utopia.dgrm.studio**.
 
+## Pagine del sito
+
+- `/` home a catalogo; `/idee/` proponi un'idea ed elenco delle proposte con il loro stato (da aggiornare a mano in `idee/index.html`); `/privacy/` privacy e note legali; `404.html`.
+- Simbolo in `assets/icona.svg`, icone degli strumenti in `assets/icone/`, anteprime social 1200×630 in `assets/social/`.
+
 ## Strumenti
 
 | Strumento | Cartella | Stato |

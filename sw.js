@@ -1,6 +1,6 @@
 /* UTOPIA · service worker: tiene in memoria i file degli strumenti per usarli senza rete.
    Cambia VERSIONE a ogni rilascio, così i telefoni scaricano i file nuovi. */
-const VERSIONE = "utopia-2026-12-05-6";
+const VERSIONE = "utopia-2026-12-05-7";
 const FILE = [
   "/", "/index.html", "/home.css", "/registra-sw.js", "/manifest.webmanifest", "/app.webmanifest",
   "/idee/", "/idee/index.html", "/idee/idee.css", "/idee/idee.js", "/privacy/", "/privacy/index.html",
