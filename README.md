@@ -8,7 +8,7 @@ Un progetto di [DGRM Studio](https://dgrm.studio). Online su **utopia.dgrm.studi
 | Strumento | Cartella | Stato |
 | --- | --- | --- |
 | Cronometro attese per camionisti | `attese/` | Disponibile |
-| Quaderno di campagna digitale | — | In costruzione |
+| Quaderno di campagna digitale | `quaderno/` | Disponibile |
 | Assistente rifiuti RENTRI | — | In progettazione |
 
 ### Cronometro attese
@@ -25,6 +25,28 @@ Dal 2025 chi aspetta più di 90 minuti al carico o allo scarico ha diritto a 100
 Il calcolo è in `attese/calcolo.js`, con i test in `tests/`. Il conteggio dall'orario di appuntamento in caso di arrivo
 anticipato è un'interpretazione da verificare.
 
+### Quaderno di campagna digitale
+
+Dal 1° gennaio 2027 il registro dei trattamenti fitosanitari va tenuto in formato elettronico leggibile da macchina
+(Reg. UE 1107/2009 art. 67, Reg. di esecuzione UE 2023/564, proroga del Reg. UE 2025/2203). L'app:
+
+- registra un trattamento in quattro passi (dove, prodotto, dose, conferma), anche senza rete;
+- cerca il prodotto nella banca dati del Ministero della Salute inclusa nell'app e avvisa se è revocato o scaduto;
+- calcola la quantità totale e la data minima di raccolta dal tempo di carenza;
+- salva gli appezzamenti una volta sola, con coltura e codice EPPO;
+- tiene traccia di correzioni ed eliminazioni con una catena di impronte SHA-256;
+- esporta il registro in CSV e JSON e lo stampa in PDF; copia di sicurezza su file.
+
+La logica è in `quaderno/registro.js`, con i test in `tests/`. Le linee guida italiane sul formato non sono ancora
+uscite: l'export segue i campi del regolamento UE e andrà adeguato.
+
+L'elenco dei prodotti (`quaderno/prodotti.json`) viene dai dati aperti del Ministero della Salute
+(Italian Open Data Licence v2.0). Per aggiornarlo:
+
+```bash
+node strumenti/aggiorna-prodotti.mjs
+```
+
 ## Principi
 
 - **Gratis**, senza pubblicità.
@@ -36,15 +58,15 @@ anticipato è un'interpretazione da verificare.
 Non serve installare niente. Per provare in locale:
 
 ```bash
-python3 -m http.server 8765   # poi apri http://localhost:8765/attese/
-npm test                      # test del calcolo (Node 20 o successivo)
+python3 -m http.server 8765   # poi apri http://localhost:8765/attese/ o /quaderno/
+npm test                      # test (Node 20 o successivo)
 ```
 
 Il GPS e il funzionamento offline richiedono HTTPS oppure `localhost`.
 
 ## Pubblicazione
 
-Il sito è statico e si pubblica su Vercel collegando questo repository: ogni push su `main` va online.
+Il sito è statico e si pubblica sul progetto Vercel `utopia` con la CLI (`vercel --prod`) dalla copia aggiornata di `main`.
 Le regole di sicurezza sono in `vercel.json` (GPS permesso solo a questo sito, nessuno script esterno).
 A ogni rilascio aggiorna `VERSIONE` in `sw.js`, così i telefoni scaricano i file nuovi.
 

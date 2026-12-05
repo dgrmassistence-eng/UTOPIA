@@ -1,11 +1,16 @@
 /* UTOPIA · service worker: tiene in memoria i file degli strumenti per usarli senza rete.
    Cambia VERSIONE a ogni rilascio, così i telefoni scaricano i file nuovi. */
-const VERSIONE = "utopia-2026-12-05-1";
+const VERSIONE = "utopia-2026-12-05-2";
 const FILE = [
   "/", "/index.html", "/home.css", "/registra-sw.js", "/manifest.webmanifest",
   "/assets/base.css", "/assets/fonts/archivo.woff2", "/assets/icona.svg", "/assets/icona-192.png",
-  "/attese/", "/attese/index.html", "/attese/attese.css", "/attese/app.js", "/attese/calcolo.js"
+  "/attese/", "/attese/index.html", "/attese/attese.css", "/attese/app.js", "/attese/calcolo.js",
+  "/quaderno/", "/quaderno/index.html", "/quaderno/quaderno.css", "/quaderno/app.js", "/quaderno/registro.js",
+  "/quaderno/prodotti.json", "/quaderno/manifest.webmanifest"
 ];
+/* Senza rete, una pagina non salvata ricade sulla pagina principale del suo strumento. */
+const STRUMENTI = ["/attese/", "/quaderno/"];
+const ripiego = (url) => STRUMENTI.find((s) => new URL(url).pathname.startsWith(s)) || "/";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSIONE).then((c) => c.addAll(FILE)).then(() => self.skipWaiting()));
 });
@@ -19,6 +24,6 @@ self.addEventListener("fetch", (e) => {
     fetch(e.request).then((r) => {
       if (r.ok) { const copia = r.clone(); caches.open(VERSIONE).then((c) => c.put(e.request, copia)); }
       return r;
-    }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match("/attese/")))
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match(ripiego(e.request.url))))
   );
 });

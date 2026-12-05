@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quaderno di campagna digitale · UTOPIA</title>
+<meta name="description" content="Registra i trattamenti fitosanitari dal campo, anche senza rete. Registro elettronico come chiede il Reg. (UE) 2023/564, obbligatorio dal 1° gennaio 2027. Export CSV, JSON e PDF. Gratis e open source.">
+<meta name="theme-color" content="#070707">
+<link rel="manifest" href="/quaderno/manifest.webmanifest">
+<link rel="icon" href="/assets/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icona-192.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/quaderno/quaderno.css">
+</head>
+<body>
+<div class="wrap">
+<header class="testata"><a href="/" class="stretto">UTOPIA</a><span>Quaderno di campagna<br>i dati restano su questo telefono</span></header>
+
+<nav class="schede" aria-label="Sezioni">
+<a href="#nuovo" data-v="nuovo">Nuovo</a>
+<a href="#registro" data-v="registro">Registro</a>
+<a href="#appezzamenti" data-v="appezzamenti">Appezzamenti</a>
+<a href="#azienda" data-v="azienda">Azienda</a>
+<a href="#info" data-v="info">Come funziona</a>
+</nav>
+
+<!-- NUOVO TRATTAMENTO -->
+<section id="v-nuovo">
+<h1 class="stretto" id="titolo-form">Nuovo trattamento</h1>
+<p class="avviso nascosto" id="correzione-avviso"></p>
+
+<form id="tratt" autocomplete="off" novalidate>
+<fieldset class="passo">
+<legend><span class="num">1</span> Dove</legend>
+<div class="scelte" id="scelta-appezzamento"></div>
+<div class="griglia">
+<label class="tutta">Appezzamento o luogo<input name="luogo" required placeholder="Es. Vigna sotto casa"></label>
+<label>Riferimento catastale o di fascicolo<input name="riferimento" placeholder="Es. Fg. 12 part. 345"></label>
+<label>Tipo di uso<select name="uso" id="uso"></select></label>
+<label class="per-superficie">Superficie trattata (ha)<input name="superficie" type="text" inputmode="decimal" placeholder="Es. 2,4"></label>
+<label class="per-seme nascosto">Seme o prodotto trattato (kg)<input name="seme" type="text" inputmode="decimal" placeholder="Es. 500"></label>
+<label>Coltura<input name="coltura" list="colture" placeholder="Es. Vite"></label>
+<label>Codice EPPO<input name="eppo" placeholder="Es. VITVI" autocapitalize="characters" maxlength="6"></label>
+</div>
+<datalist id="colture"></datalist>
+</fieldset>
+
+<fieldset class="passo">
+<legend><span class="num">2</span> Prodotto</legend>
+<div class="scelte" id="recenti"></div>
+<label>Cerca per nome, numero di registrazione o sostanza attiva<input id="cerca" type="search" placeholder="Es. Ridomil, 012345, rame" autocomplete="off" enterkeyhint="search"></label>
+<ul class="risultati" id="risultati" aria-live="polite"></ul>
+<div class="scelto nascosto" id="prodotto-scelto"></div>
+<details class="card" id="manuale"><summary>Il prodotto non è nell'elenco</summary>
+<div class="griglia">
+<label class="tutta">Nome commerciale<input name="pnome"></label>
+<label class="tutta">Numero di registrazione<input name="preg" inputmode="numeric"></label>
+</div>
+</details>
+<p class="nota" id="banca-dati"></p>
+</fieldset>
+
+<fieldset class="passo">
+<legend><span class="num">3</span> Dose e momento</legend>
+<div class="griglia">
+<label>Dose<input name="dose" type="text" inputmode="decimal" required placeholder="Es. 2,5"></label>
+<label>Unità<select name="unita" id="unita"></select></label>
+<label class="per-acqua nascosto tutta">Volume di miscela (litri per ettaro)<input name="acqua" type="text" inputmode="decimal" placeholder="Es. 1000"></label>
+<p class="totale tutta" id="totale"></p>
+<label>Data<input name="data" type="date" required></label>
+<label>Ora di inizio<input name="ora" type="time"></label>
+<label>Fase BBCH<input name="bbch" list="bbch" inputmode="numeric" maxlength="2" placeholder="Es. 65"></label>
+<label>Avversità<input name="avversita" placeholder="Es. peronospora"></label>
+<label>Carenza (giorni)<input name="carenza" type="number" min="0" inputmode="numeric" placeholder="Dall'etichetta"></label>
+<label>Operatore<input name="operatore" placeholder="Chi ha trattato"></label>
+<label class="tutta">Note<textarea name="note" placeholder="Es. trattamento fatto dal contoterzista Rossi, vento debole"></textarea></label>
+</div>
+<datalist id="bbch"></datalist>
+</fieldset>
+
+<fieldset class="passo">
+<legend><span class="num">4</span> Conferma</legend>
+<div id="riepilogo" class="riepilogo"></div>
+<ul class="avvisi" id="avvisi"></ul>
+<div class="fila">
+<button class="btn rosso grande" type="submit" id="registra">Registra il trattamento</button>
+<button class="btn vuoto" type="button" id="annulla">Svuota</button>
+</div>
+<p class="nota" id="esito" role="status"></p>
+</fieldset>
+</form>
+</section>
+
+<!-- REGISTRO -->
+<section id="v-registro" class="nascosto">
+<h1 class="stretto">Registro</h1>
+<p class="avviso nascosto" id="bozza-avviso"><a href="#nuovo">Hai un trattamento non finito: completalo.</a></p>
+<div class="totali" id="totali"></div>
+<div class="fila">
+<label class="filtro">Anno<select id="anno"></select></label>
+<label class="filtro">Appezzamento<select id="filtro-luogo"></select></label>
+</div>
+<ul class="elenco" id="elenco"></ul>
+<p id="integrita"></p>
+<h2>Per i controlli</h2>
+<p>Se l'autorità chiede il registro, va consegnato entro 10 giorni lavorativi. Il file CSV o JSON è il formato leggibile da macchina; il PDF serve per leggerlo.</p>
+<div class="fila">
+<button class="btn" type="button" id="scarica-csv">Scarica CSV</button>
+<button class="btn vuoto" type="button" id="scarica-json">Scarica JSON</button>
+<button class="btn vuoto" type="button" id="stampa">Stampa o salva PDF</button>
+</div>
+<p class="nota" id="esporta-esito" role="status"></p>
+</section>
+
+<!-- APPEZZAMENTI -->
+<section id="v-appezzamenti" class="nascosto">
+<h1 class="stretto">Appezzamenti</h1>
+<p>Inseriscili una volta sola: poi in campo basta toccarli.</p>
+<ul class="elenco" id="elenco-app"></ul>
+<h2 id="titolo-app">Nuovo appezzamento</h2>
+<form class="griglia" id="appezzamento" autocomplete="off">
+<input type="hidden" name="id">
+<label class="tutta">Nome<input name="nome" required placeholder="Es. Vigna sotto casa"></label>
+<label>Superficie (ha)<input name="superficie" type="text" inputmode="decimal" placeholder="Es. 2,4"></label>
+<label>Coltura<input name="coltura" list="colture" placeholder="Es. Vite"></label>
+<label class="tutta">Riferimento catastale o di fascicolo<input name="riferimento" placeholder="Es. Comune, foglio 12, particella 345"></label>
+<label>Codice EPPO<input name="eppo" maxlength="6" autocapitalize="characters" placeholder="Es. VITVI"></label>
+<label>Uso abituale<select name="uso" id="uso-app"></select></label>
+<div class="fila tutta">
+<button class="btn" type="submit">Salva appezzamento</button>
+<button class="btn vuoto nascosto" type="button" id="annulla-app">Annulla</button>
+<span class="nota" id="app-esito" role="status"></span>
+</div>
+</form>
+</section>
+
+<!-- AZIENDA -->
+<section id="v-azienda" class="nascosto">
+<h1 class="stretto">Azienda</h1>
+<p>Compaiono in testa al registro stampato e nei file esportati. Restano solo su questo telefono.</p>
+<form class="griglia" id="azienda">
+<label class="tutta">Ragione sociale o nome<input name="nome" autocomplete="organization"></label>
+<label>CUAA o codice fiscale<input name="cuaa" autocapitalize="characters"></label>
+<label>Partita IVA<input name="piva" inputmode="numeric"></label>
+<label class="tutta">Sede (comune e provincia)<input name="sede"></label>
+<label>Operatore abituale<input name="operatore" autocomplete="name"></label>
+<label>N. certificato di abilitazione<input name="patentino" placeholder="Il «patentino»"></label>
+</form>
+<h2>Copia di sicurezza</h2>
+<p>I dati stanno solo in questo browser. Ogni tanto scarica una copia e tienila al sicuro (email, chiavetta, cloud): se perdi il telefono la ripristini su quello nuovo.</p>
+<div class="fila">
+<button class="btn" type="button" id="backup">Scarica copia di sicurezza</button>
+<label class="btn vuoto file">Ripristina da file<input type="file" id="ripristina" accept="application/json,.json"></label>
+</div>
+<p class="nota" id="backup-esito" role="status"></p>
+</section>
+
+<!-- INFO -->
+<section id="v-info" class="nascosto">
+<h1 class="stretto">Come funziona</h1>
+<p>Dal 1° gennaio 2027 chi usa prodotti fitosanitari per lavoro deve tenere il registro dei trattamenti in formato elettronico, leggibile da una macchina. Ogni trattamento va registrato senza ritardo; un registro tenuto su carta va trasferito in digitale entro 30 giorni.</p>
+<ol class="passi">
+<li>Una volta sola: inserisci gli <b>appezzamenti</b> e i dati dell'<b>azienda</b>.</li>
+<li>In campo tocca <b>Nuovo</b>: scegli l'appezzamento, cerca il prodotto, scrivi la dose. L'app calcola la quantità totale e la data da cui puoi raccogliere.</li>
+<li>Tocca <b>Registra</b>. Funziona anche senza rete: tutto resta sul telefono.</li>
+<li>Al controllo, dal <b>Registro</b> scarica il file CSV o JSON e stampa il PDF.</li>
+</ol>
+<h2>Cosa registra</h2>
+<p>I campi del Regolamento di esecuzione (UE) 2023/564: prodotto e numero di registrazione, data e ora di inizio, dose, luogo e superficie trattata, coltura con codice EPPO e fase BBCH. In più avversità, carenza e operatore, che le regole italiane chiedono già.</p>
+<h2>Correzioni tracciate</h2>
+<p>Un trattamento registrato si può correggere o eliminare, ma serve un motivo e la modifica resta scritta. Ogni registrazione porta un'impronta digitale (SHA-256) legata alla precedente: se qualcuno cambia i dati fuori dall'app, la catena non torna e il registro lo segnala.</p>
+<h2>Prodotti</h2>
+<p class="nota" id="info-prodotti">L'elenco dei prodotti viene dalla banca dati del Ministero della Salute (dati aperti, licenza IODL 2.0) ed è incluso nell'app, così la ricerca funziona anche senza rete. Controlla sempre l'etichetta: dosi, colture ammesse e tempi di carenza sono lì.</p>
+<h2>Riferimenti</h2>
+<p class="nota">Regolamento (UE) 1107/2009, art. 67; Regolamento di esecuzione (UE) 2023/564; Regolamento di esecuzione (UE) 2025/2203 e decreto Masaf del 30 dicembre 2025 (obbligo digitale dal 1° gennaio 2027). Le linee guida italiane sulle modalità di tenuta non sono ancora pubblicate: quando escono, l'export verrà adeguato. La conservazione per almeno 3 anni è prevista dalle regole italiane già in vigore.</p>
+<p class="nota">Questo strumento aiuta a tenere il registro, ma non sostituisce il tecnico o il consulente.</p>
+</section>
+
+<!-- REPORT STAMPABILE -->
+<section id="v-report" class="nascosto report"></section>
+
+<footer class="piede">UTOPIA è un progetto di <a href="https://dgrm.studio">DGRM Studio</a>. Gratis e open source, licenza EUPL 1.2. <a href="/">Tutti gli strumenti</a></footer>
+</div>
+<script type="module" src="/quaderno/app.js"></script>
+</body>
+</html>
