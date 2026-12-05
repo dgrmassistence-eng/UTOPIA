@@ -1,9 +1,12 @@
 /* UTOPIA · service worker: tiene in memoria i file degli strumenti per usarli senza rete.
    Cambia VERSIONE a ogni rilascio, così i telefoni scaricano i file nuovi. */
-const VERSIONE = "utopia-2026-12-05-5";
+const VERSIONE = "utopia-2026-12-05-6";
 const FILE = [
-  "/", "/index.html", "/home.css", "/registra-sw.js", "/manifest.webmanifest",
+  "/", "/index.html", "/home.css", "/registra-sw.js", "/manifest.webmanifest", "/app.webmanifest",
+  "/idee/", "/idee/index.html", "/idee/idee.css", "/idee/idee.js", "/privacy/", "/privacy/index.html",
   "/assets/base.css", "/assets/fonts/archivo.woff2", "/assets/icona.svg", "/assets/icona-192.png",
+  "/assets/icone/attese.svg", "/assets/icone/quaderno.svg", "/assets/icone/rifiuti.svg",
+  "/assets/icone/attese-192.png", "/assets/icone/quaderno-192.png", "/assets/icone/rifiuti-192.png",
   "/attese/", "/attese/index.html", "/attese/attese.css", "/attese/app.js", "/attese/calcolo.js",
   "/quaderno/", "/quaderno/index.html", "/quaderno/quaderno.css", "/quaderno/app.js", "/quaderno/registro.js",
   "/quaderno/prodotti.json", "/quaderno/manifest.webmanifest",

@@ -4,9 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>UTOPIA · Strumenti gratuiti per chi lavora</title>
-<meta name="description" content="UTOPIA costruisce strumenti digitali gratuiti e open source per chi deve rispettare un obbligo o far valere un diritto. Un progetto di DGRM Studio.">
-<meta name="theme-color" content="#070707">
-<link rel="manifest" href="/manifest.webmanifest">
+<meta name="description" content="UTOPIA costruisce strumenti digitali gratuiti e open source per chi deve rispettare un obbligo o far valere un diritto: attese dei camionisti, quaderno di campagna, rifiuti e RENTRI. Un progetto di DGRM Studio.">
+<link rel="canonical" href="https://utopia.dgrm.studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UTOPIA">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://utopia.dgrm.studio/">
+<meta property="og:title" content="UTOPIA · Strumenti gratuiti per chi lavora">
+<meta property="og:description" content="Gli strumenti digitali che lo Stato non ti dà: gratis, senza account, i dati restano sul tuo telefono.">
+<meta property="og:image" content="https://utopia.dgrm.studio/assets/social/utopia.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="/app.webmanifest">
 <link rel="icon" href="/assets/icona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icona-192.png">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,41 +25,62 @@
 <link rel="stylesheet" href="/home.css">
 </head>
 <body>
-<div class="wrap">
-<header class="testata"><a href="/" class="stretto">UTOPIA</a><span>un progetto di DGRM Studio</span></header>
+<div class="wrap largo">
+<header class="testata"><a href="/" class="marchio" aria-label="UTOPIA, pagina principale"><img src="/assets/icona.svg" alt="" width="32" height="32"><b class="stretto">UTOPIA</b></a><nav class="menu" aria-label="Sezioni"><a href="#strumenti">Strumenti</a><a href="/idee/">Proponi un'idea</a></nav></header>
 
+<main>
+<section class="apertura">
+<p class="occhiello">Un progetto di DGRM Studio</p>
 <h1 class="stretto">Strumenti gratuiti per chi lavora</h1>
-<p>Lo Stato impone obblighi e riconosce diritti, ma spesso lascia soli quelli che li devono rispettare o far valere. UTOPIA costruisce gli strumenti digitali che mancano: gratis, aperti a tutti, senza schierarsi.</p>
+<p class="lead">Lo Stato impone obblighi e riconosce diritti, ma spesso lascia soli quelli che li devono rispettare o far valere. UTOPIA costruisce gli strumenti digitali che mancano: gratis, aperti a tutti, senza schierarsi.</p>
+<ul class="garanzie">
+<li><b>0 €</b><span>niente abbonamenti né pubblicità</span></li>
+<li><b>0 account</b><span>apri e usi, senza registrarti</span></li>
+<li><b>Offline</b><span>i dati restano sul tuo telefono</span></li>
+</ul>
+</section>
 
-<h2>Gli strumenti</h2>
-<a class="strumento pronto" href="/attese/">
-<span class="stato">Disponibile</span>
-<b>Cronometro attese per camionisti</b>
-<span>Oltre 90 minuti di attesa al carico o allo scarico spettano 100 € l'ora. Timbra arrivo e partenza con ora e posizione: l'app calcola e scrive la richiesta.</span>
+<h2 id="strumenti" class="stretto">Gli strumenti</h2>
+<div class="catalogo">
+<a class="prodotto" href="/attese/">
+<span class="capo"><img src="/assets/icone/attese.svg" alt="" width="56" height="56"><span><span class="stato">Disponibile · per camionisti</span><b>Cronometro attese</b></span></span>
+<span class="dato"><strong>100 €</strong><small>per ogni ora oltre i 90 minuti di attesa al carico o allo scarico</small></span>
+<span class="testo">Timbra arrivo e partenza con ora e posizione: l'app calcola l'indennizzo e scrive la richiesta al committente.</span>
+<span class="apri">Apri il cronometro</span>
 </a>
-<a class="strumento pronto" href="/quaderno/">
-<span class="stato">Disponibile</span>
-<b>Quaderno di campagna digitale</b>
-<span>Dal 1° gennaio 2027 il registro dei trattamenti fitosanitari va tenuto in digitale. Un trattamento registrato dal campo in meno di un minuto, anche senza rete.</span>
+<a class="prodotto" href="/quaderno/">
+<span class="capo"><img src="/assets/icone/quaderno.svg" alt="" width="56" height="56"><span><span class="stato">Disponibile · per agricoltori</span><b>Quaderno di campagna</b></span></span>
+<span class="dato"><strong>1·1·2027</strong><small>da questa data il registro dei trattamenti si tiene solo in digitale</small></span>
+<span class="testo">Un trattamento registrato dal campo in meno di un minuto, anche senza rete, con i prodotti del Ministero della Salute già dentro.</span>
+<span class="apri">Apri il quaderno</span>
 </a>
-<a class="strumento pronto" href="/rifiuti/">
-<span class="stato">Disponibile</span>
-<b>Assistente rifiuti RENTRI</b>
-<span>Registro di carico e scarico e formulario digitale spiegati in parole semplici: trovi il codice EER descrivendo il rifiuto, sai cosa scrivere su RENTRI e quando.</span>
+<a class="prodotto" href="/rifiuti/">
+<span class="capo"><img src="/assets/icone/rifiuti.svg" alt="" width="56" height="56"><span><span class="stato">Disponibile · per imprese e artigiani</span><b>Assistente rifiuti RENTRI</b></span></span>
+<span class="dato"><strong>10 giorni</strong><small>lavorativi per annotare ogni carico e scarico nel registro</small></span>
+<span class="testo">Trovi il codice EER descrivendo il rifiuto a parole e sai campo per campo cosa scrivere su RENTRI, e entro quando.</span>
+<span class="apri">Apri l'assistente</span>
 </a>
+</div>
 
-<h2>È solo l'inizio</h2>
-<p>Se c'è un obbligo, una pratica o un lavoro che ti fa perdere tempo e nessuno l'ha ancora reso semplice, raccontalo. Lo costruiamo in digitale, gratis e aperto a tutti.</p>
-<p class="nota">Il modulo per proporre un'idea arriva presto su <a href="https://dgrm.studio">dgrm.studio</a>.</p>
-
-<h2>Come funziona</h2>
-<ul class="punti">
-<li><b>Gratis.</b> Nessun abbonamento, nessuna pubblicità.</li>
-<li><b>I tuoi dati restano tuoi.</b> Gli strumenti salvano sul tuo telefono e funzionano anche senza rete.</li>
-<li><b>Codice aperto.</b> Chiunque può controllarlo, copiarlo e migliorarlo (licenza EUPL 1.2).</li>
+<h2 class="stretto">Come lavoriamo</h2>
+<ul class="principi">
+<li><b>Gratis per sempre.</b> Gli strumenti non hanno piani a pagamento e non mostrano pubblicità.</li>
+<li><b>I tuoi dati restano tuoi.</b> Tutto si salva sul tuo dispositivo: noi non riceviamo e non vediamo niente.</li>
+<li><b>Funziona anche senza rete.</b> Si installa sul telefono come un'app e si usa nel campo, in cantiere o in coda al magazzino.</li>
+<li><b>Codice aperto.</b> Chiunque può controllarlo, copiarlo e migliorarlo, con licenza EUPL 1.2.</li>
 </ul>
 
-<footer class="piede">UTOPIA è un progetto di <a href="https://dgrm.studio">DGRM Studio</a>. Gli strumenti aiutano a documentare e calcolare, ma non sostituiscono un consulente.</footer>
+<section class="invito">
+<h2 class="stretto">Il prossimo strumento lo scegli tu</h2>
+<p>C'è un obbligo, una pratica o un diritto che ti fa perdere tempo e nessuno l'ha ancora reso semplice? Raccontalo in due righe: le proposte si vedono tutte, con il loro stato.</p>
+<a class="btn oro" href="/idee/">Proponi un'idea</a>
+</section>
+</main>
+
+<footer class="piede">
+<nav aria-label="Link utili"><a href="/idee/">Proponi un'idea</a><a href="/privacy/">Privacy e note legali</a><a href="https://github.com/dgrmassistence-eng/UTOPIA">Codice sorgente</a><a href="https://dgrm.studio">DGRM Studio</a></nav>
+<p>UTOPIA è un progetto di DGRM Studio. Gli strumenti aiutano a documentare e calcolare, ma non sostituiscono un consulente.</p>
+</footer>
 </div>
 <script src="/registra-sw.js"></script>
 </body>

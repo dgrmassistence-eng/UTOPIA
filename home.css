@@ -1,8 +1,35 @@
-.strumento{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;color:var(--copy);text-decoration:none}
-.strumento b{color:var(--ink);font-size:19px}
-.strumento .stato{font-size:12px;font-weight:700;color:var(--muted)}
-.strumento.pronto{border-color:var(--oro)}
-.strumento.pronto .stato{color:var(--orot)}
-.strumento.pronto:hover b{text-decoration:underline}
-.punti{padding-left:20px;color:var(--copy)}
-.punti li{margin-bottom:6px}
+/* Home di UTOPIA: catalogo degli strumenti. */
+.wrap.largo{max-width:1040px}
+.menu{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.menu a{font-weight:600;font-size:14px;text-decoration:none;color:var(--copy);padding:10px;min-height:44px;display:inline-flex;align-items:center}
+.menu a:hover{color:var(--orot)}
+.apertura{padding:28px 0 8px}
+.occhiello{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orot);margin-bottom:6px}
+.apertura h1{font-size:clamp(40px,9vw,76px);line-height:.95;max-width:12ch}
+.lead{font-size:clamp(17px,2.2vw,20px);max-width:60ch}
+.garanzie{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.garanzie li{border-top:2px solid var(--oro);padding-top:8px;display:flex;flex-direction:column}
+.garanzie b{font-stretch:75%;font-weight:800;font-size:clamp(22px,4vw,32px);line-height:1.1;color:var(--ink);text-transform:uppercase}
+.garanzie span{font-size:13px;color:var(--muted)}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.prodotto{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--copy);text-decoration:none;transition:border-color .15s}
+.prodotto:hover{border-color:var(--oro)}
+.capo{display:flex;gap:12px;align-items:center}
+.capo img{border-radius:14px;flex:none}
+.capo>span{display:flex;flex-direction:column}
+.prodotto .stato{font-size:12px;font-weight:700;color:var(--orot)}
+.prodotto b{color:var(--ink);font-size:20px;line-height:1.2}
+.dato{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:12px}
+.dato strong{font-stretch:75%;font-weight:800;font-size:clamp(44px,7vw,56px);line-height:1;color:var(--orot);letter-spacing:-.01em}
+.dato small{font-size:14px;color:var(--copy);margin-top:4px}
+.testo{font-size:15px;flex:1}
+.apri{font-weight:700;color:var(--ink)}
+.apri::after{content:" →";color:var(--orot)}
+.prodotto:hover .apri{text-decoration:underline}
+.principi{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.principi li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--copy);font-size:15px}
+.principi b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.invito{margin-top:36px;border:1px solid var(--oro);border-radius:16px;padding:22px}
+.invito h2{margin-top:0}
+.invito p{max-width:60ch}
+@media (max-width:520px){.garanzie{grid-template-columns:1fr}.garanzie li{flex-direction:row;align-items:baseline;gap:10px}}

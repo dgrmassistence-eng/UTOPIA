@@ -6,11 +6,23 @@
   "start_url": "/attese/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#070707",
-  "theme_color": "#070707",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
   "icons": [
-    { "src": "/assets/icona-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/assets/icona-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/assets/icona.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "/assets/icone/attese-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icone/attese-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icone/attese.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

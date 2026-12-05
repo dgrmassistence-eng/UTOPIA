@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Proponi un'idea · UTOPIA</title>
+<meta name="description" content="Racconta l'obbligo, la pratica o il diritto che ti fa perdere tempo: UTOPIA sceglie da qui il prossimo strumento gratuito. Tutte le proposte con il loro stato.">
+<link rel="canonical" href="https://utopia.dgrm.studio/idee/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UTOPIA">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://utopia.dgrm.studio/idee/">
+<meta property="og:title" content="Proponi un'idea · UTOPIA">
+<meta property="og:description" content="Il prossimo strumento gratuito lo scegli tu: raccontaci cosa ti fa perdere tempo.">
+<meta property="og:image" content="https://utopia.dgrm.studio/assets/social/utopia.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="icon" href="/assets/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icona-192.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/idee/idee.css">
+</head>
+<body>
+<div class="wrap">
+<header class="testata"><a href="/" class="marchio" aria-label="UTOPIA, tutti gli strumenti"><img src="/assets/icona.svg" alt="" width="32" height="32"><b class="stretto">UTOPIA</b></a><span>Proponi un'idea</span></header>
+
+<main>
+<h1 class="stretto">Il prossimo strumento lo scegli tu</h1>
+<p>C'è un obbligo, una pratica o un diritto che ti fa perdere tempo e che nessuno ha ancora reso semplice? Raccontalo in poche righe. Ogni proposta viene letta e compare in questa pagina con il suo stato, senza il tuo nome.</p>
+
+<form id="proposta" class="card" novalidate>
+<label>Che lavoro fai?<input name="lavoro" autocomplete="organization-title" placeholder="Es. idraulico, autotrasportatore, viticoltore" required></label>
+<label>Cosa ti fa perdere tempo?<textarea name="problema" placeholder="Es. ogni mese devo compilare a mano lo stesso modulo per…" required></textarea></label>
+<label>Come ti piacerebbe che funzionasse? <span class="facoltativo">(facoltativo)</span><textarea name="soluzione" placeholder="Es. un'app che mi ricorda la scadenza e prepara il modulo"></textarea></label>
+<p class="errore nascosto" id="errore" role="alert">Scrivi almeno il tuo lavoro e cosa ti fa perdere tempo.</p>
+<div class="fila">
+<button class="btn oro" type="submit" id="invia">Invia la proposta</button>
+<a class="btn vuoto" id="github" href="https://github.com/dgrmassistence-eng/UTOPIA/issues/new">Oppure su GitHub</a>
+</div>
+<p class="nota" id="spiega">Il pulsante apre il menu di condivisione del telefono con il messaggio già scritto: scegli tu come mandarlo e lo controlli prima di inviare. Il sito non salva e non riceve niente.</p>
+</form>
+
+<h2 class="stretto">Le proposte e il loro stato</h2>
+<ol class="stati" aria-label="Cosa vuol dire ogni stato">
+<li><span class="bollo ricevuta">Ricevuta</span> letta, in attesa di valutazione</li>
+<li><span class="bollo valutazione">In valutazione</span> stiamo studiando norme e utenti</li>
+<li><span class="bollo costruzione">In costruzione</span> lo strumento è in lavorazione</li>
+<li><span class="bollo pubblicata">Pubblicata</span> lo strumento è online e gratuito</li>
+</ol>
+
+<ul class="idee">
+<li><span class="bollo pubblicata">Pubblicata</span><b>Calcolare l'indennizzo per le attese al carico e allo scarico</b><span>Autotrasporto · dicembre 2026</span><a href="/attese/">Apri il cronometro attese</a></li>
+<li><span class="bollo pubblicata">Pubblicata</span><b>Tenere il quaderno di campagna in digitale dal 2027</b><span>Agricoltura · dicembre 2026</span><a href="/quaderno/">Apri il quaderno di campagna</a></li>
+<li><span class="bollo pubblicata">Pubblicata</span><b>Capire registro rifiuti, FIR e RENTRI senza consulente</b><span>Imprese e artigiani · dicembre 2026</span><a href="/rifiuti/">Apri l'assistente rifiuti</a></li>
+</ul>
+<p class="nota">Le nuove proposte compaiono qui dopo una prima lettura. Pubblichiamo solo il tema, mai il nome o l'indirizzo di chi scrive.</p>
+</main>
+
+<footer class="piede">
+<nav aria-label="Link utili"><a href="/">Tutti gli strumenti</a><a href="/privacy/">Privacy e note legali</a><a href="https://github.com/dgrmassistence-eng/UTOPIA">Codice sorgente</a></nav>
+<p>UTOPIA è un progetto di <a href="https://dgrm.studio">DGRM Studio</a>.</p>
+</footer>
+</div>
+<script type="module" src="/idee/idee.js"></script>
+<script src="/registra-sw.js"></script>
+</body>
+</html>

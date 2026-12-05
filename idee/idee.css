@@ -1,0 +1,12 @@
+.facoltativo{font-weight:400}
+.errore{color:var(--err);font-weight:700;margin-top:10px}
+#proposta label{margin-bottom:12px}
+.stati{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px;font-size:14px;color:var(--copy)}
+.idee{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.idee li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;color:var(--muted);font-size:14px}
+.idee b{color:var(--ink);font-size:17px;line-height:1.3}
+.idee a{color:var(--orot);font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.bollo{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--copy);margin-right:6px}
+.bollo.valutazione{border-color:var(--muted);color:var(--ink)}
+.bollo.costruzione{border-color:var(--oro);color:var(--orot)}
+.bollo.pubblicata{background:var(--oro);border-color:var(--oro);color:var(--suoro)}
