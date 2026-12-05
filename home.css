@@ -18,7 +18,8 @@
 .capo img{border-radius:14px;flex:none}
 .capo>span{display:flex;flex-direction:column}
 .prodotto .stato{font-size:12px;font-weight:700;color:var(--orot)}
-.prodotto b{color:var(--ink);font-size:20px;line-height:1.2}
+.prodotto b{color:var(--ink);font-size:26px;line-height:1.05;font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.prodotto .tipo{font-size:14px;color:var(--copy)}
 .dato{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:12px}
 .dato strong{font-stretch:75%;font-weight:800;font-size:clamp(44px,7vw,56px);line-height:1;color:var(--orot);letter-spacing:-.01em}
 .dato small{font-size:14px;color:var(--copy);margin-top:4px}

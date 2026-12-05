@@ -12,11 +12,11 @@ Un progetto di [DGRM Studio](https://dgrm.studio). Online su **utopia.dgrm.studi
 
 | Strumento | Cartella | Stato |
 | --- | --- | --- |
-| Cronometro attese per camionisti | `attese/` | Disponibile |
-| Quaderno di campagna digitale | `quaderno/` | Disponibile |
-| Assistente rifiuti RENTRI | `rifiuti/` | Disponibile (fase 1, senza collegamento a RENTRI) |
+| Mora, cronometro attese per camionisti | `attese/` | Disponibile |
+| Georgica, quaderno di campagna digitale | `quaderno/` | Disponibile |
+| Augia, assistente rifiuti RENTRI | `rifiuti/` | Disponibile (fase 1, senza collegamento a RENTRI) |
 
-### Cronometro attese
+### Mora · cronometro attese
 
 Dal 2025 chi aspetta più di 90 minuti al carico o allo scarico ha diritto a 100 € per ogni ora o frazione
 (art. 6-bis D.Lgs. 286/2005, modificato dall'art. 4 D.L. 73/2025, L. 105/2025). L'app:
@@ -30,7 +30,7 @@ Dal 2025 chi aspetta più di 90 minuti al carico o allo scarico ha diritto a 100
 Il calcolo è in `attese/calcolo.js`, con i test in `tests/`. Il conteggio dall'orario di appuntamento in caso di arrivo
 anticipato è un'interpretazione da verificare.
 
-### Quaderno di campagna digitale
+### Georgica · quaderno di campagna digitale
 
 Dal 1° gennaio 2027 il registro dei trattamenti fitosanitari va tenuto in formato elettronico leggibile da macchina
 (Reg. UE 1107/2009 art. 67, Reg. di esecuzione UE 2023/564, proroga del Reg. UE 2025/2203). L'app:
@@ -52,7 +52,7 @@ L'elenco dei prodotti (`quaderno/prodotti.json`) viene dai dati aperti del Minis
 node strumenti/aggiorna-prodotti.mjs
 ```
 
-### Assistente rifiuti RENTRI
+### Augia · assistente rifiuti RENTRI
 
 Il registro di carico e scarico e il formulario (FIR) si tengono in digitale su RENTRI; dal 16 settembre 2026 gli
 iscritti usano solo il FIR digitale. Lo Stato offre già servizi gratuiti: l'assistente non li sostituisce e non invia

@@ -1,4 +1,4 @@
-/* UTOPIA · Cronometro attese — l'app. Dati solo nel browser (localStorage), nessun server. */
+/* UTOPIA · Mora (cronometro attese) — l'app. Dati solo nel browser (localStorage), nessun server. */
 import { calcola, orarioNelGiorno, durata, FRANCHIGIA_MIN, TARIFFA_EURO } from "./calcolo.js";
 
 const CHIAVE = "utopia.attese.v1";
@@ -140,7 +140,7 @@ async function report(v) {
   </tbody></table>
   <p class="${ok ? "integra" : "rotta"}">${ok ? "Catena delle impronte integra: nessun timbro modificato dopo la registrazione." : "Attenzione: la catena delle impronte non torna, un timbro è stato modificato."}</p>
   <h2>Richiesta</h2><pre class="richiesta">${esc(richiesta(v))}</pre>
-  <p class="nota">Generato con UTOPIA · Cronometro attese (utopia.dgrm.studio). Le impronte SHA-256 si possono ricalcolare con il codice pubblico dello strumento.</p>`;
+  <p class="nota">Generato con Mora, un'app UTOPIA (utopia.dgrm.studio). Le impronte SHA-256 si possono ricalcolare con il codice pubblico dello strumento.</p>`;
 }
 
 /* ---------- disegno ---------- */

@@ -1,4 +1,4 @@
-/* UTOPIA · Quaderno di campagna — l'app. Dati solo nel browser (localStorage), nessun server. */
+/* UTOPIA · Georgica (quaderno di campagna) — l'app. Dati solo nel browser (localStorage), nessun server. */
 import {
   FORMATO, USI, UNITA, COLTURE, BBCH, quantitaTotale, dataMinimaRaccolta, mancanti, cercaProdotti, avvisiProdotto,
   itData, contenuto, aggiungiEvento, verificaCatena, esportaCSV, esportaJSON, ordina, nuoviDaBackup
@@ -264,7 +264,7 @@ async function report() {
   ${lista.map((t) => `<tr><td>${itData(t.data)} ${esc(t.ora)}</td><td>${esc(nomeUso(t.uso))}</td><td>${esc(t.luogo)}${t.riferimento ? "<br>" + esc(t.riferimento) : ""}</td><td>${t.uso === "sementi" ? esc(t.seme) + " kg" : esc(t.superficie) + " ha"}</td><td>${esc(t.coltura)} ${t.eppo ? "(" + esc(t.eppo) + ")" : ""}${t.bbch ? " · " + esc(t.bbch) : ""}</td><td>${esc(t.prodotto.nome)} · ${esc(t.prodotto.registrazione)}</td><td>${esc(t.dose)} ${esc(t.unita)}${t.acqua ? "<br>" + esc(t.acqua) + " l/ha" : ""}</td><td>${t.quantita ? fmt(num(t.quantita)) + " " + esc(t.misura) : ""}</td><td>${esc(t.avversita)}</td><td>${t.carenza !== "" ? esc(t.carenza) + " gg · " + itData(t.raccoltaDal) : ""}</td><td>${esc(t.operatore)}${t.storia?.length ? "<br><i>corretto: " + t.storia.map((s) => esc(s.motivo)).join("; ") + "</i>" : ""}${t.note ? "<br>" + esc(t.note) : ""}</td></tr>`).join("")}
   </tbody></table>
   <p class="${ok ? "integra" : "rotta"}">${ok ? "Catena delle impronte integra: nessuna modifica fuori dall'app." : "Attenzione: la catena delle impronte non torna."}${db.catena.length ? ` Ultima impronta: <code>${esc(db.catena[db.catena.length - 1].h)}</code>` : ""}</p>
-  <p class="nota">Registro tenuto con UTOPIA · Quaderno di campagna (utopia.dgrm.studio), secondo il Reg. (UE) 1107/2009 art. 67 e il Reg. di esecuzione (UE) 2023/564. Il formato leggibile da macchina è il file CSV o JSON esportato dall'app.</p>`;
+  <p class="nota">Registro tenuto con Georgica, un'app UTOPIA (utopia.dgrm.studio), secondo il Reg. (UE) 1107/2009 art. 67 e il Reg. di esecuzione (UE) 2023/564. Il formato leggibile da macchina è il file CSV o JSON esportato dall'app.</p>`;
 }
 
 /* ---------- appezzamenti ---------- */

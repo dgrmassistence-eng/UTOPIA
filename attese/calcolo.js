@@ -1,4 +1,4 @@
-/* UTOPIA · Cronometro attese — il calcolo dell'indennizzo, senza dipendenze.
+/* UTOPIA · Mora (cronometro attese) — il calcolo dell'indennizzo, senza dipendenze.
 
    Norma: art. 6-bis del D.Lgs. 286/2005, come modificato dall'art. 4 del D.L. 73/2025 (L. 105/2025),
    e nota del Ministero delle infrastrutture e dei trasporti del 4 novembre 2025.

@@ -17,6 +17,7 @@ a{color:var(--ink)}
 .marchio img{border-radius:8px;flex:none}
 .marchio b{font-weight:800;letter-spacing:.04em}
 .testata>span{color:var(--muted);font-size:13px;text-align:right}
+.prodotto-nome{color:var(--ink);font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:15px}
 h1{font-size:clamp(30px,8vw,40px);line-height:1.05;margin:16px 0 8px;text-wrap:balance}
 h2{font-size:22px;line-height:1.15;margin:32px 0 12px;font-stretch:80%;font-weight:800}
 h2.stretto{font-size:26px}

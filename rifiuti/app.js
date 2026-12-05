@@ -1,4 +1,4 @@
-/* UTOPIA · Assistente rifiuti RENTRI — l'app. Dati solo nel browser (localStorage), nessun server, nessun invio a RENTRI. */
+/* UTOPIA · Augia (assistente rifiuti RENTRI) — l'app. Dati solo nel browser (localStorage), nessun server, nessun invio a RENTRI. */
 import {
   FORMATO, STATI, HP, PROVENIENZE, DESTINAZIONI, cercaEER, voceSpecchio, capitolo, normalizzaCodice, indice,
   scadenzaAnnotazione, giorniTra, prossimoNumero, giacenze, carichiAperti, scadenzaDeposito, obblighi, campiRegistro, itData, esportaCSV
@@ -193,7 +193,7 @@ function calendario() {
   const d = (x) => x.replace(/-/g, "");
   const testo = (x) => x.replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
   const adesso = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-  const righe = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//UTOPIA//Assistente rifiuti//IT", "CALSCALE:GREGORIAN"];
+  const righe = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//UTOPIA//Augia//IT", "CALSCALE:GREGORIAN"];
   s.forEach((x, i) => {
     const fine = new Date(x.data + "T12:00:00"); fine.setDate(fine.getDate() + 1);
     righe.push("BEGIN:VEVENT", `UID:utopia-rifiuti-${d(x.data)}-${i}-${(x.id || x.titolo).replace(/\W/g, "").slice(0, 24)}@utopia.dgrm.studio`, `DTSTAMP:${adesso}`,

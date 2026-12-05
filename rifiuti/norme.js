@@ -1,4 +1,4 @@
-/* UTOPIA · Assistente rifiuti RENTRI — regole e calcoli, senza dipendenze (usati dall'app e dai test).
+/* UTOPIA · Augia (assistente rifiuti RENTRI) — regole e calcoli, senza dipendenze (usati dall'app e dai test).
 
    Norme di riferimento (verificate a dicembre 2026):
    - D.Lgs. 152/2006, art. 190: chi tiene il registro cronologico di carico e scarico e i tempi delle annotazioni

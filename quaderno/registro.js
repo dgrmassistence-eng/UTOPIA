@@ -1,4 +1,4 @@
-/* UTOPIA · Quaderno di campagna — la logica del registro, senza dipendenze (usata dall'app e dai test).
+/* UTOPIA · Georgica (quaderno di campagna) — la logica del registro, senza dipendenze (usata dall'app e dai test).
 
    Norma: Regolamento (UE) 1107/2009, art. 67, e Regolamento di esecuzione (UE) 2023/564, che fissa
    contenuto e formato del registro elettronico dei trattamenti. In Italia il formato elettronico è obbligatorio

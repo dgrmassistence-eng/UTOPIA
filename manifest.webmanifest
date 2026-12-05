@@ -1,6 +1,6 @@
 {
-  "name": "UTOPIA · Cronometro attese",
-  "short_name": "Attese",
+  "name": "Mora · UTOPIA",
+  "short_name": "Mora",
   "description": "Registra le attese al carico e allo scarico e calcola l'indennizzo.",
   "lang": "it",
   "start_url": "/attese/",
