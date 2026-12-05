@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#0a0a0a"/>
-<path d="M112 432V232A144 144 0 0 1 400 232V432" fill="none" stroke="#8fb8c2" stroke-width="30"/>
-<rect x="80" y="420" width="352" height="26" fill="#8fb8c2"/>
-<g fill="none" stroke="#8fb8c2" stroke-width="22" stroke-linecap="round">
-<path d="M150 300C180 280 210 280 236 300S292 320 320 300S362 284 362 284"/>
-<path d="M150 362C180 342 210 342 236 362S292 382 320 362S362 346 362 346"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>Augia</title><rect width="512" height="512" fill="#0A0A0A"/>
+<path d="M128 392V240A128 128 0 0 1 384 240V392" fill="none" stroke="#92BBC5" stroke-width="32"/>
+<rect x="96" y="392" width="320" height="24" fill="#92BBC5"/>
+<g fill="none" stroke="#92BBC5" stroke-width="24" stroke-linecap="round"><path d="M176 288C200 272 224 272 248 288S296 304 320 288S344 280 344 280"/><path d="M176 344C200 328 224 328 248 344S296 360 320 344S344 336 344 336"/></g>
 </svg>

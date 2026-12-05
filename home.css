@@ -1,36 +1,36 @@
-/* Home di UTOPIA: catalogo degli strumenti. */
+/* Home di UTOPIA: catalogo degli strumenti · design system v1 */
 .wrap.largo{max-width:1040px}
 .menu{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-.menu a{font-weight:600;font-size:14px;text-decoration:none;color:var(--copy);padding:10px;min-height:44px;display:inline-flex;align-items:center}
+.menu a{font-weight:600;font-size:15px;text-decoration:none;color:var(--copy);padding:10px;min-height:var(--tocco);display:inline-flex;align-items:center}
 .menu a:hover{color:var(--orot)}
-.apertura{padding:28px 0 8px}
-.occhiello{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orot);margin-bottom:6px}
-.apertura h1{font-size:clamp(40px,9vw,76px);line-height:.95;max-width:12ch}
-.lead{font-size:clamp(17px,2.2vw,20px);max-width:60ch}
-.garanzie{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.garanzie li{border-top:2px solid var(--oro);padding-top:8px;display:flex;flex-direction:column}
-.garanzie b{font-stretch:75%;font-weight:800;font-size:clamp(22px,4vw,32px);line-height:1.1;color:var(--ink);text-transform:uppercase}
-.garanzie span{font-size:13px;color:var(--muted)}
-.catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.prodotto{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--copy);text-decoration:none;transition:border-color .15s}
-.prodotto:hover{border-color:var(--oro)}
-.capo{display:flex;gap:12px;align-items:center}
-.capo img{border-radius:14px;flex:none}
+.apertura{padding:var(--s6) 0 var(--s2)}
+.occhiello{font-size:var(--t-etichetta);font-weight:700;color:var(--orot);margin-bottom:var(--s2)}
+.apertura h1{font-size:clamp(44px,8vw,88px);line-height:.92;max-width:none}
+.lead{font-size:clamp(18px,2.2vw,20px);max-width:58ch}
+.garanzie{list-style:none;padding:0;margin:var(--s5) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.garanzie li{border-top:2px solid var(--oro);padding-top:var(--s2);display:flex;flex-direction:column}
+.garanzie b{font-stretch:75%;font-weight:800;font-size:clamp(24px,4vw,32px);line-height:1.1;color:var(--ink);text-transform:uppercase}
+.garanzie span{font-size:var(--t-etichetta);color:var(--muted)}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:var(--s4)}
+.prodotto{display:flex;flex-direction:column;gap:var(--s3);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--oro);border-radius:var(--r);padding:var(--s4) var(--s4) var(--s5);color:var(--copy);text-decoration:none}
+.prodotto:hover{border-color:var(--edge);border-top-color:var(--oro)}
+.capo{display:flex;gap:var(--s3);align-items:center}
+.capo img{border-radius:var(--r-icona);flex:none}
 .capo>span{display:flex;flex-direction:column}
-.prodotto .stato{font-size:12px;font-weight:700;color:var(--orot)}
-.prodotto b{color:var(--ink);font-size:26px;line-height:1.05;font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
-.prodotto .tipo{font-size:14px;color:var(--copy)}
-.dato{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:12px}
-.dato strong{font-stretch:75%;font-weight:800;font-size:clamp(44px,7vw,56px);line-height:1;color:var(--orot);letter-spacing:-.01em}
-.dato small{font-size:14px;color:var(--copy);margin-top:4px}
-.testo{font-size:15px;flex:1}
+.prodotto .stato{font-size:13px;font-weight:700;color:var(--orot)}
+.prodotto b{color:var(--ink);font-size:30px;line-height:1;font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.prodotto .tipo{font-size:15px;color:var(--copy)}
+.dato{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:var(--s3)}
+.dato strong{font-stretch:75%;font-weight:800;font-size:clamp(48px,7vw,60px);line-height:.95;color:var(--orot);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.dato small{font-size:15px;color:var(--copy);margin-top:var(--s1)}
+.testo{font-size:16px;flex:1}
 .apri{font-weight:700;color:var(--ink)}
 .apri::after{content:" →";color:var(--orot)}
 .prodotto:hover .apri{text-decoration:underline}
-.principi{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.principi li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--copy);font-size:15px}
-.principi b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
-.invito{margin-top:36px;border:1px solid var(--oro);border-radius:16px;padding:22px}
+.principi{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--s3)}
+.principi li{border-top:1px solid var(--line);padding-top:var(--s3);color:var(--copy);font-size:16px}
+.principi b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.invito{margin-top:var(--s7);border:2px solid var(--bordo-oro);border-radius:var(--r);padding:var(--s5)}
 .invito h2{margin-top:0}
-.invito p{max-width:60ch}
 @media (max-width:520px){.garanzie{grid-template-columns:1fr}.garanzie li{flex-direction:row;align-items:baseline;gap:10px}}
+@media (max-width:420px){.menu a[href="#strumenti"]{display:none}}

@@ -16,7 +16,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <link rel="manifest" href="/rifiuti/manifest.webmanifest">
 <link rel="icon" href="/assets/icone/rifiuti.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icone/rifiuti-192.png">
@@ -26,14 +27,14 @@
 </head>
 <body class="p-augia">
 <div class="wrap">
-<header class="testata"><a href="/" class="marchio" aria-label="UTOPIA, tutti gli strumenti"><img src="/assets/icona.svg" alt="" width="32" height="32"><b class="stretto">UTOPIA</b></a><span><b class="prodotto-nome">Augia</b> · assistente rifiuti RENTRI<br>i dati restano su questo dispositivo</span></header>
+<header class="testata"><a href="/" class="marchio" aria-label="UTOPIA, tutti gli strumenti"><img src="/assets/icona.svg" alt="" width="32" height="32"><b class="stretto">UTOPIA</b></a><span><b class="prodotto-nome">Augia</b></span></header>
 
 <nav class="schede" aria-label="Sezioni">
-<a href="#inizia" data-v="inizia">Inizia</a>
-<a href="#rifiuti" data-v="rifiuti">I miei rifiuti</a>
-<a href="#registro" data-v="registro">Registro</a>
-<a href="#scadenze" data-v="scadenze">Scadenze</a>
-<a href="#info" data-v="info">Aiuto</a>
+<a href="#inizia" data-v="inizia"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 21V3M5 4h13l-3 4.5L18 13H5"/></svg><span>Inizia</span></a>
+<a href="#rifiuti" data-v="rifiuti"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V3h6v4"/></svg><span>I miei rifiuti</span></a>
+<a href="#registro" data-v="registro"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg><span>Registro</span></a>
+<a href="#scadenze" data-v="scadenze"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Scadenze</span></a>
+<a href="#info" data-v="info"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/></svg><span>Aiuto</span></a>
 </nav>
 
 <!-- INIZIA -->
@@ -110,7 +111,7 @@
 <p>Annota qui quando un rifiuto si produce (carico) e quando esce (scarico). Poi riporta i dati su RENTRI entro 10 giorni lavorativi.</p>
 <div class="totali" id="giacenze"></div>
 
-<div class="schede piccole" role="tablist">
+<div class="coppia" role="group" aria-label="Tipo di movimento">
 <button type="button" class="scelta" data-tipo="carico" aria-pressed="true">Nuovo carico</button>
 <button type="button" class="scelta" data-tipo="scarico" aria-pressed="false">Nuovo scarico</button>
 </div>
@@ -179,9 +180,10 @@
 
 <footer class="piede">
 <nav aria-label="Link utili"><a href="/">Tutti gli strumenti</a><a href="/idee/">Proponi un'idea</a><a href="/privacy/">Privacy e note legali</a><a href="https://github.com/dgrmassistence-eng/UTOPIA">Codice sorgente</a></nav>
-<p>UTOPIA è un progetto di <a href="https://dgrm.studio">DGRM Studio</a>. Gratis e open source, licenza EUPL 1.2. Lo strumento aiuta a documentare e calcolare, ma non sostituisce un consulente.</p>
+<p>I dati restano su questo dispositivo. UTOPIA è un progetto di <a href="https://dgrm.studio">DGRM Studio</a>. Gratis e open source, licenza EUPL 1.2. Lo strumento aiuta a documentare e calcolare, ma non sostituisce un consulente.</p>
 </footer>
 </div>
 <script type="module" src="/rifiuti/app.js"></script>
+<script src="/assets/tema.js" defer></script>
 </body>
 </html>

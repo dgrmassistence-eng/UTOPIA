@@ -1,6 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#0a0a0a"/>
-<g fill="#d4af37"><rect x="112" y="96" width="64" height="336"/><rect x="336" y="96" width="64" height="336"/>
-<rect x="56" y="372" width="400" height="28"/></g>
-<path d="M144 104C144 336 368 336 368 104" fill="none" stroke="#d4af37" stroke-width="30"/>
-<path d="M216 268V372M296 268V372" stroke="#d4af37" stroke-width="12"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>UTOPIA</title><rect width="512" height="512" fill="#0A0A0A"/>
+<path d="M160 96V232A96 96 0 0 0 352 232V96" fill="none" stroke="#D4AF37" stroke-width="64"/>
+<g fill="#D4AF37"><rect x="104" y="96" width="112" height="24"/><rect x="296" y="96" width="112" height="24"/><rect x="64" y="392" width="384" height="24"/></g>
 </svg>

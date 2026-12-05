@@ -16,7 +16,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/icone/attese.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icone/attese-192.png">
@@ -26,20 +27,20 @@
 </head>
 <body class="p-mora">
 <div class="wrap">
-<header class="testata"><a href="/" class="marchio" aria-label="UTOPIA, tutti gli strumenti"><img src="/assets/icona.svg" alt="" width="32" height="32"><b class="stretto">UTOPIA</b></a><span><b class="prodotto-nome">Mora</b> · cronometro attese<br>i dati restano su questo telefono</span></header>
+<header class="testata"><a href="/" class="marchio" aria-label="UTOPIA, tutti gli strumenti"><img src="/assets/icona.svg" alt="" width="32" height="32"><b class="stretto">UTOPIA</b></a><span><b class="prodotto-nome">Mora</b></span></header>
 
 <nav class="schede" aria-label="Sezioni">
-<a href="#viaggio" data-v="viaggio">Viaggio</a>
-<a href="#storico" data-v="storico">Storico</a>
-<a href="#profilo" data-v="profilo">I tuoi dati</a>
-<a href="#info" data-v="info">Aiuto</a>
+<a href="#viaggio" data-v="viaggio"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Viaggio</span></a>
+<a href="#storico" data-v="storico"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg><span>Storico</span></a>
+<a href="#profilo" data-v="profilo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>I tuoi dati</span></a>
+<a href="#info" data-v="info"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/></svg><span>Aiuto</span></a>
 </nav>
 
 <!-- VIAGGIO IN CORSO -->
 <section id="v-viaggio">
 <div class="card benvenuto nascosto" id="benvenuto">
 <b>Benvenuto in Mora.</b>
-<p>Prima di partire scrivi il tuo nome e la targa: servono per firmare la richiesta di indennizzo. Basta una volta.</p>
+<p>Prima di partire scrivi il tuo nome e la targa: servono per firmare la richiesta di indennizzo. Basta una volta. I dati restano su questo telefono.</p>
 <div class="fila"><a class="btn oro" href="#profilo">Inserisci i miei dati</a><button class="btn vuoto" type="button" id="benvenuto-dopo">Lo faccio dopo</button></div>
 </div>
 <div class="quadrante" aria-live="polite">
@@ -147,9 +148,10 @@
 
 <footer class="piede">
 <nav aria-label="Link utili"><a href="/">Tutti gli strumenti</a><a href="/idee/">Proponi un'idea</a><a href="/privacy/">Privacy e note legali</a><a href="https://github.com/dgrmassistence-eng/UTOPIA">Codice sorgente</a></nav>
-<p>UTOPIA è un progetto di <a href="https://dgrm.studio">DGRM Studio</a>. Gratis e open source, licenza EUPL 1.2. Lo strumento aiuta a documentare e calcolare, ma non sostituisce un consulente.</p>
+<p>I dati restano su questo telefono. UTOPIA è un progetto di <a href="https://dgrm.studio">DGRM Studio</a>. Gratis e open source, licenza EUPL 1.2. Lo strumento aiuta a documentare e calcolare, ma non sostituisce un consulente.</p>
 </footer>
 </div>
 <script type="module" src="/attese/app.js"></script>
+<script src="/assets/tema.js" defer></script>
 </body>
 </html>

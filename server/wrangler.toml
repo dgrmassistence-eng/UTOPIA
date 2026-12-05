@@ -3,11 +3,12 @@ name = "utopia-conto"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+preview_urls = false
 
 [[d1_databases]]
 binding = "DB"
 database_name = "utopia-conto"
-database_id = "DA_IMPOSTARE"
+database_id = "9a3c52a3-c4b0-4424-b345-4e6ccac8d651"
 
 [triggers]
 crons = ["17 3 * * *"]

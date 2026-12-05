@@ -1,6 +1,3 @@
-.schede{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
-.schede a{flex:none;font-weight:600;font-size:14px;text-decoration:none;color:var(--copy);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
-.schede a[aria-current=page]{background:var(--oro);color:var(--suoro);border-color:var(--oro)}
 .griglia{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .griglia .tutta{grid-column:1/-1}
 .check{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);min-height:44px}
@@ -12,18 +9,18 @@
 .risultati b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .risultati small{display:block;color:var(--muted);font-size:13px}
 .periglio{color:var(--err);font-weight:700}
-.avviso{border-left:4px solid var(--oro);padding:8px 12px;background:var(--card);border-radius:0 10px 10px 0;margin:0;font-size:14px;color:var(--copy)}
+.avviso{border:1px solid var(--line);border-left:4px solid var(--oro);padding:8px 12px;background:var(--card);border-radius:var(--r);margin:0;font-size:14px;color:var(--copy)}
 .avviso.ok{border-color:var(--ok)}
-.hp{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hp{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
 .hp legend{font-weight:700;font-size:14px;padding:0 4px}
 #hp-scelte{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
 #hp-scelte .check{font-size:13px;font-weight:500;min-height:36px}
-.schede.piccole{padding:16px 0 0}
-.scelta{font:700 15px Archivo,sans-serif;min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:1}
+.coppia{display:flex;gap:var(--s2);padding:16px 0 0}
+.scelta{font:700 15px Archivo,sans-serif;min-height:48px;padding:10px 16px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:1}
 .scelta[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .filtro{flex:1 1 140px}
 .totali{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 6px}
-.totali div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.totali div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
 .totali b{display:block;font-size:22px;font-stretch:75%;font-weight:800;font-variant-numeric:tabular-nums}
 .totali small{display:block;font-size:12px;color:var(--muted)}
 .totali .rossa{color:var(--err)}
@@ -35,13 +32,13 @@
 .elenco .annullato{text-decoration:line-through;opacity:.6}
 .elenco .fatto{color:var(--ok);font-weight:700}
 .elenco .ritardo{color:var(--err);font-weight:700}
-.campi{grid-column:1/-1;margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.campi{grid-column:1/-1;margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
 .campi table{width:100%;border-collapse:collapse;font-size:14px}
 .campi th,.campi td{text-align:left;vertical-align:top;padding:5px 4px;border-bottom:1px solid var(--line)}
 .campi th{color:var(--muted);font-weight:600;width:45%}
 .campi td button{color:var(--ink);text-decoration:underline;padding:0;font-size:14px;font-weight:500;text-align:left}
 .scadenze{list-style:none;padding:0;margin:0}
-.scadenze li{border-left:4px solid var(--line);background:var(--card);border-radius:0 10px 10px 0;padding:10px 12px;margin:8px 0}
+.scadenze li{border-left:4px solid var(--line);background:var(--card);border-radius:var(--r);padding:10px 12px;margin:8px 0}
 .scadenze li.urgente{border-color:var(--oro)}
 .scadenze li.ok{border-color:var(--ok)}
 .scadenze b{display:block}

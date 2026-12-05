@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#0a0a0a"/>
-<g fill="#d98c4a"><rect x="128" y="80" width="256" height="32"/><rect x="128" y="400" width="256" height="32"/></g>
-<path d="M164 112V150C164 210 236 236 236 256C236 276 164 302 164 362V400M348 112V150C348 210 276 236 276 256C276 276 348 302 348 362V400" fill="none" stroke="#d98c4a" stroke-width="26"/>
-<path d="M196 400C196 356 236 338 256 338C276 338 316 356 316 400Z" fill="#d98c4a"/>
-<path d="M210 172H302C290 200 262 214 256 230C250 214 222 200 210 172Z" fill="#d98c4a"/>
-<rect x="250" y="250" width="12" height="80" fill="#d98c4a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>Mora</title><rect width="512" height="512" fill="#0A0A0A"/>
+<g fill="#DD8F4E"><rect x="128" y="96" width="256" height="32"/><rect x="128" y="384" width="256" height="32"/>
+<path d="M208 176H304L256 240Z"/><path d="M192 384C192 344 224 320 256 320C288 320 320 344 320 384Z"/><rect x="248" y="240" width="16" height="64"/></g>
+<path d="M168 128V160C168 216 232 232 232 256C232 280 168 296 168 352V384M344 128V160C344 216 280 232 280 256C280 280 344 296 344 352V384" fill="none" stroke="#DD8F4E" stroke-width="32"/>
 </svg>
