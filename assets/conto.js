@@ -259,10 +259,10 @@ export function montaConto(el, sincro, { cosa = "Il quaderno", frase = "" } = {}
         <p class="nota"><button type="button" class="link" data-azione="esci">Esci</button></p>${msg}`;
     } else if (!sincro) {
       // Pagina dell'account: nessuno strumento aperto, si mostra lo stato di tutti.
-      const NOMI = [["mora", "Mora", "/attese/"], ["georgica", "Georgica", "/quaderno/"], ["augia", "Augia", "/rifiuti/"]];
+      const NOMI = [["mora", "Mora", "/attese/", "attese"], ["georgica", "Georgica", "/quaderno/", "quaderno"], ["augia", "Augia", "/rifiuti/", "rifiuti"]];
       el.innerHTML = `<p class="conto-attivo"><span class="pallino" aria-hidden="true"></span><span>Sei dentro come <b>${esc(c.email)}</b></span></p>
         <p>La copia automatica è attiva in tutti gli strumenti: parte da sola ogni volta che li apri e quando salvi qualcosa.</p>
-        <ul class="conto-app">${NOMI.map(([k, n, u]) => `<li><a href="${u}">${n}</a><span>${c.ultima?.[k] ? "Ultima copia: " + quando(c.ultima[k]) : "Parte quando lo apri"}</span></li>`).join("")}</ul>
+        <ul class="conto-app">${NOMI.map(([k, n, u, i]) => `<li><a href="${u}"><img src="/assets/icone/${i}.svg" alt="" width="28" height="28">${n}</a><span>${c.ultima?.[k] ? "Ultima copia: " + quando(c.ultima[k]) : "Parte quando lo apri"}</span></li>`).join("")}</ul>
         ${msg}
         <div class="fila"><button type="button" class="btn vuoto" data-azione="esci">Esci da questo telefono</button></div>
         <details class="altri"><summary>Elimina l'account</summary><p class="nota">Cancella dal server l'account e le copie di tutti gli strumenti. I dati su questo telefono restano.</p><button type="button" class="btn vuoto" data-azione="elimina">Elimina account e copie</button></details>`;

@@ -167,3 +167,30 @@ button[aria-busy=true]{opacity:.6;cursor:progress}
 .conto-app li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
 .conto-app a{font-weight:700}
 .conto-app span{color:var(--muted);font-size:var(--t-etichetta)}
+
+/* ---------- Strumenti: icone nei pulsanti e menu a tendina in testata (assets/prodotti.js) ---------- */
+.btn img,.conto-app img{border-radius:var(--r-icona);box-shadow:0 0 0 1px var(--line);flex:none}
+.fila.app{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px}
+.fila.app .btn{flex-direction:column;gap:8px;min-height:104px;padding:14px 6px}
+.conto-app a{display:inline-flex;align-items:center;gap:10px}
+.testata{position:relative}
+.cambia{position:relative;display:flex}
+button.marca{font:inherit;background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding-right:4px;cursor:pointer}
+button.marca .giu{width:18px;height:18px;flex:none;color:var(--muted)}
+button.marca[aria-expanded=true] .giu{transform:rotate(180deg);color:var(--ink)}
+@media (hover:hover){button.marca:hover .giu{color:var(--ink)}}
+.strumenti{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:340px;padding:6px;background:var(--bg);border:1px solid var(--edge);border-radius:var(--r);box-shadow:0 16px 40px rgb(0 0 0 / .25)}
+.strumenti ul{list-style:none;margin:0;padding:0}
+.testata .strumenti li a{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 10px;border-radius:var(--r);color:var(--ink);font-size:16px}
+.testata .strumenti li a:hover,.testata .strumenti li a[aria-current]{background:var(--card)}
+.strumenti img{border-radius:var(--r-icona);box-shadow:0 0 0 1px var(--line);flex:none}
+.strumenti b{display:block;font-size:18px;font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:.04em;line-height:1.15}
+.strumenti small{display:block;font-size:var(--t-etichetta);color:var(--muted);line-height:1.3}
+.strumenti i{margin-left:auto;font-style:normal;font-size:var(--t-etichetta);color:var(--muted);white-space:nowrap}
+.strumenti .piede-menu{display:flex;flex-wrap:wrap;gap:0 16px;margin:6px 0 0;padding:2px 10px 0;border-top:1px solid var(--line)}
+.testata .strumenti .piede-menu a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--copy)}
+.testata .strumenti .piede-menu a:hover{color:var(--ink)}
+@media (max-width:600px){.cambia{position:static}.strumenti{left:0;right:0;width:auto}}
+@media (max-width:400px){.testata:has(.accedi) .cambia .marca img{display:none}button.marca{gap:4px}}
+@media (max-width:360px){.testata:has(.cambia){gap:8px}}
+@media print{.strumenti{display:none !important}}
