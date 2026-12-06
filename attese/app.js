@@ -1,5 +1,7 @@
 /* UTOPIA · Mora (cronometro attese) — l'app. Dati nel browser (localStorage); la copia automatica, se attivata, li salva cifrati. */
 import { calcola, orarioNelGiorno, durata, FRANCHIGIA_MIN, TARIFFA_EURO, unisciViaggi } from "./calcolo.js";
+import { aggiungi, verifica } from "./impronte.js";
+import { cercaPosizione, distanzaMassima, aiutoPosizione, linkMappa } from "./posizione.js";
 import { creaSincro, montaConto, servizioPronto, leggiConto } from "../assets/conto.js";
 
 const CHIAVE = "utopia.attese.v1";
@@ -10,6 +12,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const ora = (t) => new Date(t).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
 const giorno = (t) => new Date(t).toLocaleDateString("it-IT");
 const euro = (n) => n.toLocaleString("it-IT", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " €";
+const ancora = (href, testo) => `<a href="${esc(href)}"${href.startsWith("https:") ? ' target="_blank" rel="noopener"' : ""}>${esc(testo)}</a>`;
+const metri = (m) => m < 1000 ? `${m} m` : `${(m / 1000).toLocaleString("it-IT", { maximumFractionDigits: 1 })} km`;
 const id = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
 
 /* ---------- archivio ---------- */
@@ -36,68 +40,91 @@ function risultato(v, adesso = Date.now()) {
   });
 }
 
-/* ---------- impronte ---------- */
-async function sha256(testo) {
-  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(testo));
-  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
-}
-const contenuto = (e) => JSON.stringify([e.tipo, e.evento, e.t, e.lat ?? null, e.lon ?? null, e.acc ?? null, e.motivo ?? null]);
-async function aggiungi(v, e) {
-  const prec = v.catena.length ? v.catena[v.catena.length - 1].h : "UTOPIA";
-  e.h = await sha256(prec + "|" + contenuto(e));
-  v.catena.push(e);
-}
-async function verifica(v) {
-  let prec = "UTOPIA";
-  for (const e of v.catena) {
-    if (e.h !== await sha256(prec + "|" + contenuto(e))) return false;
-    prec = e.h;
-  }
-  return true;
-}
-
-/* ---------- posizione ---------- */
-function posizione() {
-  return new Promise((ok) => {
-    if (!navigator.geolocation) return ok(null);
-    navigator.geolocation.getCurrentPosition(
-      (p) => ok({ lat: +p.coords.latitude.toFixed(6), lon: +p.coords.longitude.toFixed(6), acc: Math.round(p.coords.accuracy) }),
-      () => ok(null),
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
-    );
-  });
-}
-const mappa = (e) => e?.lat != null ? `https://www.openstreetmap.org/?mlat=${e.lat}&mlon=${e.lon}#map=17/${e.lat}/${e.lon}` : null;
+/* Impronte in ./impronte.js; ricerca della posizione e distanze in ./posizione.js. */
 
 /* ---------- timbri ---------- */
+// Senza posizione il timbro non vale: si salva solo quando il telefono dà un punto abbastanza preciso.
 let occupato = false;
+let inCorso = null; // il timbro che sta aspettando la posizione
+function statoGps(testo) {
+  const el = $("gps-stato");
+  el.textContent = testo;
+  el.className = "nota";
+}
+async function prendiPosizione(evento, cosa) {
+  occupato = true; inCorso = evento; aiutoGps(null); disegna();
+  statoGps(`${cosa}: cerco la posizione…`);
+  const esito = await cercaPosizione(navigator.geolocation, { aggiorna: (m) => statoGps(`${cosa}: cerco la posizione… (precisione ${m.acc} m)`) });
+  occupato = false; inCorso = null;
+  if (!esito.posizione) statoGps("");
+  return esito;
+}
 async function timbra(evento) {
   if (occupato) return;
-  occupato = true;
-  const v = viaggio() || nuovoViaggio();
   const t = Date.now();
-  $("gps-stato").textContent = "Salvo l'ora " + ora(t) + " e cerco la posizione…";
-  const p = await posizione();
-  const e = { tipo: "timbro", evento, t, ...(p || {}) };
+  const esito = await prendiPosizione(evento, `${NOME[evento]} alle ${ora(t)}`);
+  if (!esito.posizione) {
+    aiutoGps(esito, { nonSalvato: "Timbro non salvato", etichetta: `Riprova «${NOME[evento]}»`, azione: () => timbra(evento) });
+    disegna(); return;
+  }
+  const p = esito.posizione;
+  const v = viaggio() || nuovoViaggio();
+  const e = { tipo: "timbro", evento, t, ...p };
   await aggiungi(v, e);
   v.timbri[evento] = e;
   if (evento === "arr") { v.tariffa = tariffa(); v.franchigia = franchigia(); }
   salva();
-  $("gps-stato").textContent = p ? `Posizione salvata, precisione ${p.acc} m.` : "Posizione non disponibile: vale l'orario. Controlla che il GPS sia attivo e consentito al sito.";
-  occupato = false;
+  statoGps(`${NOME[evento]}: timbrato alle ${ora(t)}, posizione salvata (precisione ${p.acc} m).`);
   disegna();
 }
 async function correggi(evento) {
-  const v = viaggio(); const vecchio = v?.timbri[evento]; if (!vecchio) return;
-  const nuovo = prompt(`Nuovo orario per «${NOME[evento]}» (HH:MM). La correzione resta scritta nel registro.`, ora(vecchio.t).slice(0, 5));
+  const v = viaggio(); const vecchio = v?.timbri[evento]; if (!vecchio || occupato) return;
+  const nuovo = prompt(`Nuovo orario per «${NOME[evento]}» (HH:MM). La correzione resta scritta nel registro, con l'ora e il luogo in cui la fai.`, ora(vecchio.t).slice(0, 5));
   if (!nuovo) return;
   const t = orarioNelGiorno(nuovo, vecchio.t);
   if (!t) return;
   const motivo = prompt("Motivo della correzione:", "Timbro dimenticato") || "non indicato";
-  const e = { tipo: "correzione", evento, t, motivo };
+  await salvaCorrezione(v.id, evento, t, motivo);
+}
+async function salvaCorrezione(idViaggio, evento, t, motivo) {
+  const v = db.viaggi.find((x) => x.id === idViaggio); const vecchio = v?.timbri[evento]; if (!vecchio || occupato) return;
+  const esito = await prendiPosizione(evento, `Correzione di «${NOME[evento]}»`);
+  if (!esito.posizione) {
+    aiutoGps(esito, { nonSalvato: "Correzione non salvata", etichetta: "Riprova la correzione", azione: () => salvaCorrezione(idViaggio, evento, t, motivo) });
+    disegna(); return;
+  }
+  const e = { tipo: "correzione", evento, t, motivo, fatto: Date.now(), ...esito.posizione };
   await aggiungi(v, e);
   v.timbri[evento] = { ...vecchio, t, corretto: true };
-  salva(); disegna();
+  salva();
+  statoGps(`Correzione salvata: «${NOME[evento]}» alle ${ora(t)}.`);
+  disegna();
+}
+async function provaPosizione() {
+  if (occupato) return;
+  const esito = await prendiPosizione(null, "Attivo la posizione");
+  if (esito.posizione) statoGps(`Posizione attiva (precisione ${esito.posizione.acc} m): ora puoi timbrare.`);
+  else aiutoGps(esito, { etichetta: "Attiva la posizione", azione: provaPosizione });
+}
+
+/* ---------- aiuto quando manca la posizione: sulla stessa schermata, con il pulsante per riattivarla ---------- */
+const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const IN_APP = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const DOVE = IPHONE ? "iphone" : /Android/i.test(navigator.userAgent) ? "android" : "web"; // dove si apre la mappa di un timbro
+const NATIVO = "HTMLGeolocationElement" in window; // pulsante del browser che sblocca la posizione anche dopo un rifiuto (Chrome 144 e successivi)
+let sospeso = null; // { nonSalvato, etichetta, azione }: cosa ripetere quando la posizione torna
+function aiutoGps(esito, riprova = null) {
+  sospeso = esito ? riprova : null;
+  $("gps-aiuto").classList.toggle("nascosto", !esito);
+  if (!esito) return;
+  const a = aiutoPosizione(esito, { iphone: IPHONE, app: IN_APP, nativo: NATIVO, nonSalvato: riprova?.nonSalvato });
+  $("gps-aiuto-titolo").textContent = a.titolo;
+  $("gps-aiuto-testo").textContent = a.testo;
+  $("gps-aiuto-passi").innerHTML = a.passi.map((p) => `<li>${esc(p)}</li>`).join("");
+  $("gps-aiuto-passi").classList.toggle("nascosto", !a.passi.length);
+  $("gps-chiedi").classList.toggle("nascosto", !a.nativo);
+  $("gps-riprova").classList.toggle("nascosto", !a.bottone);
+  $("gps-riprova").textContent = riprova?.etichetta || "Attiva la posizione";
 }
 
 /* ---------- testo della richiesta ---------- */
@@ -122,6 +149,7 @@ function richiesta(v) {
 async function report(v) {
   const r = risultato(v); const d = v.dati; const p = profilo();
   const ok = await verifica(v);
+  const dmax = distanzaMassima(EVENTI.map(([k]) => v.timbri[k]));
   $("v-report").innerHTML = `
   <h1 class="stretto">Registro tempi di attesa</h1>
   <p>${esc(d.op || "Carico")} del ${v.timbri.arr ? giorno(v.timbri.arr.t) : giorno(v.creato)} · ${esc(d.luogo || "")}</p>
@@ -138,11 +166,13 @@ async function report(v) {
   </tbody></table>
   <h2>Timbri</h2>
   <table><thead><tr><th>Evento</th><th>Ora</th><th>Posizione</th></tr></thead><tbody>
-  ${v.catena.map((e) => `<tr><td>${e.tipo === "correzione" ? "Correzione: " : ""}${esc(NOME[e.evento])}${e.motivo ? " (" + esc(e.motivo) + ")" : ""}<br><code>${esc(e.h)}</code></td><td class="num">${giorno(e.t)} ${ora(e.t)}</td><td>${e.lat != null ? `${e.lat}, ${e.lon} (±${e.acc} m)` : "—"}</td></tr>`).join("")}
+  ${v.catena.map((e) => `<tr><td>${e.tipo === "correzione" ? "Correzione: " : ""}${esc(NOME[e.evento])}${e.motivo ? " (" + esc(e.motivo) + ")" : ""}${e.fatto ? `<br>scritta il ${giorno(e.fatto)} alle ${ora(e.fatto)}` : ""}<br><code>${esc(e.h)}</code></td><td class="num">${giorno(e.t)} ${ora(e.t)}</td><td>${e.lat != null ? `<a href="${esc(linkMappa(e))}">${e.lat}, ${e.lon}</a> (±${e.acc} m)` : "—"}</td></tr>`).join("")}
   </tbody></table>
+  ${dmax != null ? `<p>Distanza massima tra i punti dei timbri: ${metri(dmax)}.</p>` : ""}
   <p class="${ok ? "integra" : "rotta"}">${ok ? "Catena delle impronte integra: nessun timbro modificato dopo la registrazione." : "Attenzione: la catena delle impronte non torna, un timbro è stato modificato."}</p>
+  <p class="nota">Il codice sotto ogni riga è l'impronta digitale (SHA-256) di quella riga: si calcola dall'ora, dalla posizione e dall'impronta della riga prima. Se dopo si cambia anche un solo dato, da quella riga in poi le impronte non tornano più. Per una correzione, la posizione è il punto in cui è stata scritta. Le coordinate aprono il punto sulla mappa (OpenStreetMap).</p>
   <h2>Richiesta</h2><pre class="richiesta">${esc(richiesta(v))}</pre>
-  <p class="nota">Generato con Mora, un'app UTOPIA (utopia.dgrm.studio). Le impronte SHA-256 si possono ricalcolare con il codice pubblico dello strumento.</p>`;
+  <p class="nota">Generato con Mora, un'app UTOPIA (utopia.dgrm.studio). Le impronte si ricalcolano dal file di backup del viaggio con il programma di Mora, che è pubblico.</p>`;
 }
 
 /* ---------- disegno ---------- */
@@ -154,9 +184,11 @@ function disegna() {
   $("timbri").innerHTML = EVENTI.map(([k, l], i) => {
     const e = v?.timbri[k];
     const cls = e ? "fatto" : i === prossimo ? "prossimo" : "";
-    const sotto = e ? `${e.corretto ? "Corretto" : "Timbrato"} ${ora(e.t)}` : i === prossimo ? "Tocca per timbrare" : "Dopo";
-    return `<button type="button" class="timbro ${cls}" data-e="${k}" ${!e && i !== prossimo ? "disabled" : ""}>${l}<small>${sotto}</small></button>`;
+    const sotto = inCorso === k ? "Cerco la posizione…" : e ? `${e.corretto ? "Corretto" : "Timbrato"} ${ora(e.t)}` : i === prossimo ? "Tocca per timbrare" : "Dopo";
+    return `<button type="button" class="timbro ${cls}" data-e="${k}" ${!e && i !== prossimo ? "disabled" : ""}${inCorso === k ? ' aria-busy="true"' : ""}>${l}<small>${sotto}</small></button>`;
   }).join("");
+  const punti = v ? EVENTI.filter(([k]) => v.timbri[k]?.lat != null) : [];
+  $("mappe").innerHTML = punti.length ? "Vedi sulla mappa: " + punti.map(([k, l]) => ancora(linkMappa(v.timbri[k], { dove: DOVE, etichetta: l }), l)).join(" · ") : "";
   $("attesa").textContent = durata(r.attesaMin);
   $("euro").textContent = euro(r.importo);
   const f = fr ? Math.min(1, r.attesaMin / fr) : 1;
@@ -210,7 +242,7 @@ async function copia(testo, dove = esito) {
   try { await navigator.clipboard.writeText(testo); dove("Copiato."); } catch { dove("Copia non riuscita: seleziona il testo a mano."); }
 }
 let premuto;
-$("timbri").addEventListener("pointerdown", (ev) => { const b = ev.target.closest("[data-e]"); if (b && viaggio()?.timbri[b.dataset.e]) premuto = setTimeout(() => { premuto = "lungo"; correggi(b.dataset.e); }, 700); });
+$("timbri").addEventListener("pointerdown", (ev) => { clearTimeout(premuto); premuto = null; const b = ev.target.closest("[data-e]"); if (b && viaggio()?.timbri[b.dataset.e]) premuto = setTimeout(() => { premuto = "lungo"; correggi(b.dataset.e); }, 700); });
 $("timbri").addEventListener("pointerup", () => { if (premuto !== "lungo") clearTimeout(premuto); });
 $("timbri").addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-e]"); if (!b || b.disabled) return;
@@ -223,6 +255,16 @@ $("viaggio").addEventListener("input", (ev) => {
   if (ev.target.name) v.dati[ev.target.name] = ev.target.value;
   salva(); disegna();
 });
+$("gps-riprova").addEventListener("click", () => (sospeso ? sospeso.azione() : provaPosizione()));
+$("gps-chiedi").addEventListener("location", (ev) => {
+  const g = ev.currentTarget;
+  if (g.position) { const s = sospeso; aiutoGps(null); if (s) s.azione(); else statoGps("Posizione attiva: ora puoi timbrare."); }
+  else if (g.error) aiutoGps({ errore: g.error.code === 1 ? "negata" : "non trovata" }, sospeso);
+});
+// Posizione già bloccata quando si apre Mora: lo si dice subito, prima di arrivare al cancello.
+navigator.permissions?.query({ name: "geolocation" }).then((st) => {
+  if (st.state === "denied" && !occupato && !sospeso) aiutoGps({ errore: "negata" }, { etichetta: "Attiva la posizione", azione: provaPosizione });
+}).catch(() => {});
 $("benvenuto-dopo").addEventListener("click", () => { db.benvenutoVisto = true; salva(); disegna(); });
 $("profilo").addEventListener("input", (ev) => { db.profilo = { ...profilo(), [ev.target.name]: ev.target.value }; salva(); });
 $("copia").addEventListener("click", () => copia($("richiesta").textContent));
@@ -237,7 +279,7 @@ $("nuovo").addEventListener("click", () => {
   const v = viaggio();
   if (v && v.timbri.arr && !confirm("Chiudere questo viaggio? Resta nello storico.")) return;
   if (v && !v.timbri.arr) db.viaggi = db.viaggi.filter((x) => x !== v);
-  db.corrente = null; salva(); $("gps-stato").textContent = ""; disegna(); scrollTo(0, 0);
+  db.corrente = null; salva(); statoGps(""); disegna(); scrollTo(0, 0);
 });
 $("elenco").addEventListener("click", async (ev) => {
   const b = ev.target.closest("button"); if (!b) return;

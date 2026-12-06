@@ -32,13 +32,15 @@ nelle classi `.p-mora`, `.p-georgica`, `.p-augia` di `assets/base.css` (contrast
 Dal 2025 chi aspetta più di 90 minuti al carico o allo scarico ha diritto a 100 € per ogni ora o frazione
 (art. 6-bis D.Lgs. 286/2005, modificato dall'art. 4 D.L. 73/2025, L. 105/2025). L'app:
 
-- registra quattro timbri (arrivo, inizio e fine operazioni, partenza) con ora e posizione GPS;
+- registra quattro timbri (arrivo, inizio e fine operazioni, partenza) con ora e posizione GPS: la posizione è obbligatoria e il timbro si salva solo con una precisione entro 200 m;
+- se la posizione è bloccata, spenta o vaga, lo dice sulla stessa schermata con i passi per quel telefono e un pulsante per riprovare; su Chrome 144 e successivi mostra il pulsante del browser (`<geolocation>`) che riattiva la posizione anche dopo un rifiuto;
+- apre ogni timbro sulla mappa con un tocco: nell'app delle mappe del telefono, e su OpenStreetMap dal registro stampato;
 - calcola l'indennizzo in diretta, anche oltre i tempi pattuiti per le operazioni;
-- lega ogni timbro al precedente con un'impronta SHA-256: una modifica successiva si vede;
+- lega ogni timbro al precedente con un'impronta SHA-256: una modifica successiva si vede; le correzioni restano scritte con motivo, ora e luogo in cui sono state fatte;
 - prepara il testo della richiesta, il registro stampabile in PDF, lo storico per committente, l'export CSV e il backup;
 - funziona offline e si installa sul telefono come un'app.
 
-Il calcolo è in `attese/calcolo.js`, con i test in `tests/`. Il conteggio dall'orario di appuntamento in caso di arrivo
+Il calcolo è in `attese/calcolo.js`, la ricerca della posizione in `attese/posizione.js` e le impronte in `attese/impronte.js`, con i test in `tests/`. Il conteggio dall'orario di appuntamento in caso di arrivo
 anticipato è un'interpretazione da verificare.
 
 ### Georgica · quaderno di campagna digitale

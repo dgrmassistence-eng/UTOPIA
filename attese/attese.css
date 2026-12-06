@@ -43,3 +43,11 @@
   .schede,.testata span,.piede,section:not(#v-report){display:none !important}
   #v-report{display:block !important}
 }
+/* Aiuto quando manca la posizione: sotto i timbri, con il pulsante per riattivarla */
+#gps-aiuto{margin-top:12px}
+#gps-aiuto b{display:block;font-size:17px;color:var(--ink)}
+#gps-aiuto p{margin:6px 0 0}
+#gps-aiuto .passi{margin:8px 0 0;padding-left:22px}
+#gps-aiuto .fila{margin-top:12px}
+/* Link alla mappa dei timbri: abbastanza grandi da toccare con il pollice */
+#mappe a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:700}

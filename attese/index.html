@@ -41,7 +41,7 @@
 <section id="v-viaggio">
 <div class="card benvenuto nascosto" id="benvenuto">
 <b>Benvenuto in Mora.</b>
-<p>Prima di partire scrivi il tuo nome e la targa: servono per firmare la richiesta di indennizzo. Basta una volta. I dati restano su questo telefono.</p>
+<p>Prima di partire scrivi il tuo nome e la targa: servono per firmare la richiesta di indennizzo. Basta una volta. I dati restano su questo telefono. A ogni timbro Mora salva anche la posizione: quando il telefono la chiede, tocca «Consenti».</p>
 <div class="fila"><a class="btn oro" href="#profilo">Inserisci i miei dati</a><button class="btn vuoto" type="button" id="benvenuto-dopo">Lo faccio dopo</button></div>
 </div>
 <h1 class="stretto">Viaggio</h1>
@@ -60,8 +60,15 @@
 </div>
 
 <div class="timbri" id="timbri"></div>
-<p class="nota" id="gps-stato"></p>
-<p class="nota">Orario sbagliato? Tieni premuto il timbro per correggerlo: la correzione resta scritta nel registro.</p>
+<p class="nota" id="gps-stato" role="status" aria-live="polite"></p>
+<div class="avviso err nascosto" id="gps-aiuto" role="alert">
+<b id="gps-aiuto-titolo"></b>
+<p id="gps-aiuto-testo"></p>
+<ol class="passi" id="gps-aiuto-passi"></ol>
+<div class="fila"><geolocation id="gps-chiedi" accuracymode="precise" class="nascosto"></geolocation><button type="button" class="btn oro" id="gps-riprova">Attiva la posizione</button></div>
+</div>
+<p class="nota" id="mappe"></p>
+<p class="nota">Senza posizione il timbro non vale: tieni acceso il GPS. Orario sbagliato? Tieni premuto il timbro per correggerlo: la correzione resta scritta nel registro, con l'ora e il luogo in cui la fai.</p>
 
 <h2>Dati del viaggio</h2>
 <form class="griglia" id="viaggio" autocomplete="on">
@@ -135,13 +142,13 @@
 <h1 class="stretto">Come funziona</h1>
 <p>Dal 2025 chi aspetta più di 90 minuti al carico o allo scarico ha diritto a 100 € per ogni ora o frazione in più. Pagano committente e caricatore insieme. Non è dovuto se il ritardo dipende dal vettore.</p>
 <ol class="passi">
-<li>Al cancello tocca <b>Arrivato</b>: l'app salva ora e posizione.</li>
+<li>Al cancello tocca <b>Arrivato</b>: l'app salva ora e posizione. Senza posizione il timbro non vale, quindi tieni acceso il GPS.</li>
 <li>Tocca <b>Inizio operazioni</b> quando cominciano a caricare o scaricare.</li>
 <li>Poi <b>Fine operazioni</b> e <b>Partito</b>.</li>
 <li>Se hai superato i 90 minuti, la richiesta è già scritta: copiala, mandala per PEC o stampala.</li>
 </ol>
 <h2>Perché è una prova seria</h2>
-<p>Ogni timbro porta un'impronta digitale (SHA-256) calcolata anche sul timbro precedente. Se qualcuno cambia un orario dopo, la catena non torna e l'app lo segnala. Le correzioni si possono fare, ma restano scritte.</p>
+<p>Ogni timbro ha l'ora e il punto in cui è stato preso: senza posizione non si timbra. Ogni timbro porta anche un'impronta digitale (SHA-256) calcolata sul timbro precedente: se qualcuno cambia un orario dopo, la catena non torna e l'app lo segnala. Le correzioni si possono fare, ma restano scritte con il giorno, l'ora e il luogo in cui sono state fatte.</p>
 <h2>Riferimenti</h2>
 <p class="nota">Art. 6-bis del D.Lgs. 286/2005, modificato dall'art. 4 del D.L. 73/2025 convertito dalla L. 105/2025; nota del Ministero delle infrastrutture e dei trasporti del 4 novembre 2025. Il conteggio dall'orario di appuntamento in caso di arrivo anticipato è un'interpretazione: verifica con la tua associazione di categoria.</p>
 <p class="nota">Questo strumento aiuta a documentare e calcolare, ma non è una consulenza legale.</p>
