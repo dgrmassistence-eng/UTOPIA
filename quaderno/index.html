@@ -136,6 +136,13 @@
 <button class="btn vuoto" type="button" id="scarica-json">Altro formato (JSON)</button>
 </div>
 <p class="nota" id="esporta-esito" role="status"></p>
+<h2>Anni passati e registro cartaceo</h2>
+<p>Hai i trattamenti degli anni scorsi su carta o in Excel? Scarica il modello, compilalo (una riga per trattamento) e caricalo: si aggiungono al registro senza doppioni. Puoi caricare anche un file Excel tuo salvato come CSV, se ha almeno le colonne Data e Prodotto. Per pochi trattamenti basta «Nuovo» con la data di allora.</p>
+<div class="fila">
+<button class="btn vuoto" type="button" id="storico-modello">Scarica il modello</button>
+<label class="btn vuoto file">Carica il file<input type="file" id="storico-file" accept=".csv,text/csv,text/plain"></label>
+</div>
+<div id="storico-anteprima" class="card nascosto" role="status"></div>
 </section>
 
 <!-- APPEZZAMENTI -->

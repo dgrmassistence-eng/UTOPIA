@@ -321,3 +321,122 @@ export async function unisciRemoto(db, remoto, adesso = Date.now()) {
   }
   return { nuovi, aggiornati, appezzamenti: nuoviA.length };
 }
+
+/* ---------- storico: trattamenti degli anni passati da un file Excel/CSV ---------- */
+
+/** Le colonne del modello da compilare (si apre in Excel). */
+export const MODELLO_STORICO = [
+  ["Data", "data"], ["Appezzamento", "luogo"], ["Superficie (ha)", "superficie"], ["Coltura", "coltura"],
+  ["Prodotto", "prodotto.nome"], ["N. registrazione", "prodotto.registrazione"], ["Dose", "dose"], ["Unità", "unita"],
+  ["Avversità", "avversita"], ["Giorni di carenza", "carenza"], ["Operatore", "operatore"], ["Note", "note"]
+];
+export function modelloStorico() {
+  const righe = [MODELLO_STORICO.map(([n]) => n), ["12/04/2025", "Vigna sotto casa", "2,4", "Vite", "NOME DEL PRODOTTO", "012345", "2,5", "l/ha", "peronospora", "21", "", "esempio: cancella questa riga"]];
+  return "﻿" + righe.map((r) => r.map(csvCampo).join(";")).join("\r\n");
+}
+
+const nm = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+/* Nomi di colonna riconosciuti: il modello, l'export dell'app e i modi più comuni dei registri. */
+const SINONIMI = {
+  data: ["data", "data trattamento", "giorno", "data intervento"],
+  ora: ["ora", "ora inizio"],
+  luogo: ["appezzamento", "luogo", "campo", "appezzamento o luogo", "corpo aziendale", "particella"],
+  superficie: ["superficie", "superficie ha", "superficie trattata", "superficie trattata ha", "ettari", "ha"],
+  coltura: ["coltura", "coltura trattata", "specie"],
+  eppo: ["codice eppo", "eppo"],
+  bbch: ["bbch", "fase", "fase fenologica"],
+  "prodotto.nome": ["prodotto", "nome prodotto", "prodotto commerciale", "formulato", "fitosanitario"],
+  "prodotto.registrazione": ["n registrazione", "numero registrazione", "registrazione", "n reg", "n registrazione ministero"],
+  dose: ["dose", "dose impiegata", "dose ha"],
+  unita: ["unita", "unita dose", "unita di misura", "um"],
+  acqua: ["volume acqua l ha", "acqua", "volume acqua"],
+  quantita: ["quantita", "quantita totale", "quantita impiegata"],
+  avversita: ["avversita", "motivo", "parassita", "avversita motivo"],
+  carenza: ["carenza", "giorni di carenza", "carenza giorni", "intervallo di sicurezza"],
+  riferimento: ["riferimento catastale o fascicolo", "riferimento", "foglio particella", "catasto"],
+  operatore: ["operatore", "eseguito da", "esecutore"],
+  note: ["note", "annotazioni"]
+};
+const COLONNA = new Map(Object.entries(SINONIMI).flatMap(([k, l]) => l.map((n) => [n, k])));
+for (const [k, n] of CAMPI) COLONNA.set(nm(n), k);
+
+/** Separa le righe di un CSV (separatore ; , o tabulazione, virgolette alla Excel). */
+export function righeCSV(testo) {
+  const t = String(testo).replace(/^﻿/, "");
+  const prima = t.split(/\r?\n/, 1)[0];
+  const sep = [";", "\t", ","].map((s) => [s, prima.split(s).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const righe = []; let riga = [], campo = "", virg = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (virg) { if (c === '"') { if (t[i + 1] === '"') { campo += '"'; i++; } else virg = false; } else campo += c; }
+    else if (c === '"') virg = true;
+    else if (c === sep) { riga.push(campo); campo = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; riga.push(campo); righe.push(riga); riga = []; campo = ""; }
+    else campo += c;
+  }
+  if (campo || riga.length) { riga.push(campo); righe.push(riga); }
+  return righe.filter((r) => r.some((x) => x.trim()));
+}
+
+/** «12/04/2025», «12-4-25», «2025-04-12» → «2025-04-12». "" se non è una data valida. */
+export function dataISO(s) {
+  const x = String(s || "").trim();
+  let g, m, a;
+  let r = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(x);
+  if (r) [, a, m, g] = r;
+  else if ((r = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2}|\d{4})$/.exec(x))) [, g, m, a] = r;
+  else return "";
+  a = +a < 100 ? 2000 + +a : +a;
+  const d = new Date(Date.UTC(a, +m - 1, +g));
+  if (d.getUTCFullYear() !== a || d.getUTCMonth() !== +m - 1 || d.getUTCDate() !== +g) return "";
+  return d.toISOString().slice(0, 10);
+}
+const unitaNota = (u) => {
+  const x = nm(u).replace(/ /g, "");
+  return Object.keys(UNITA).find((k) => k.replace(/ /g, "").replace("/", "") === x.replace("/", "")) || (x === "lha" ? "l/ha" : x === "kgha" ? "kg/ha" : "");
+};
+const impronta = (t) => [t.data, nm(t.luogo), nm(t.prodotto?.nome), t.prodotto?.registrazione || "", String(t.dose || "").replace(",", ".")].join("|");
+
+/**
+ * Legge un file di trattamenti passati. Restituisce i trattamenti pronti per il registro,
+ * le righe scartate con il motivo e quelle già presenti (stessa data, luogo, prodotto e dose).
+ */
+export function leggiStorico(testo, esistenti = [], oggi = new Date().toISOString().slice(0, 10)) {
+  const righe = righeCSV(testo);
+  if (righe.length < 2) throw new Error("vuoto");
+  const intest = righe[0].map((n) => COLONNA.get(nm(n)) || null);
+  if (!intest.includes("data") || !(intest.includes("prodotto.nome") || intest.includes("prodotto.registrazione"))) throw new Error("colonne");
+  const noti = new Set(esistenti.filter((t) => t.stato === "registrato").map(impronta));
+  const trattamenti = [], scartate = [];
+  let doppi = 0;
+  righe.slice(1).forEach((r, i) => {
+    const t = { uso: "campo", prodotto: { nome: "", registrazione: "" } };
+    intest.forEach((k, j) => {
+      const v = (r[j] ?? "").trim();
+      if (!k || !v) return;
+      if (k.startsWith("prodotto.")) t.prodotto[k.slice(9)] = v; else t[k] = v;
+    });
+    const n = i + 2;
+    if (/esempio/i.test(t.note || "")) return;
+    const d = dataISO(t.data);
+    if (!d) return scartate.push({ riga: n, motivo: `data non valida («${t.data || "vuota"}»)` });
+    if (d > oggi) return scartate.push({ riga: n, motivo: "data nel futuro" });
+    if (!t.prodotto.nome && !t.prodotto.registrazione) return scartate.push({ riga: n, motivo: "manca il prodotto" });
+    t.data = d;
+    const uso = USI.find(([k, n]) => nm(k) === nm(t.uso) || nm(n) === nm(t.uso));
+    t.uso = uso ? uso[0] : "campo";
+    if (t.unita) t.unita = unitaNota(t.unita) || t.unita;
+    else if (t.dose) t.unita = "l/ha";
+    const c = COLTURE.find(([nome]) => nm(nome) === nm(t.coltura));
+    if (c && !t.eppo) t.eppo = c[1];
+    if (!t.quantita) { const q = quantitaTotale(t); if (q) { t.quantita = q.quantita; t.misura = q.misura; } }
+    if (t.carenza) t.raccoltaDal = dataMinimaRaccolta(d, t.carenza);
+    t.prodotto.nome = t.prodotto.nome.toUpperCase();
+    t.luogo = t.luogo || "";
+    const imp = impronta(t);
+    if (noti.has(imp)) { doppi++; return; }
+    noti.add(imp);
+    trattamenti.push(t);
+  });
+  return { trattamenti, scartate, doppi };
+}

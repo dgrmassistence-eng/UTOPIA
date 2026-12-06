@@ -1,7 +1,7 @@
 /* UTOPIA · Georgica (quaderno di campagna) — l'app. Dati nel browser (localStorage); la copia automatica, se attivata, li salva cifrati. */
 import {
   FORMATO, USI, UNITA, COLTURE, BBCH, quantitaTotale, dataMinimaRaccolta, mancanti, cercaProdotti, avvisiProdotto,
-  itData, contenuto, aggiungiEvento, verificaCatena, esportaCSV, esportaJSON, ordina, nuoviDaBackup, unisciRemoto
+  itData, contenuto, aggiungiEvento, verificaCatena, esportaCSV, esportaJSON, ordina, nuoviDaBackup, unisciRemoto, leggiStorico, modelloStorico
 } from "./registro.js";
 import { creaSincro, montaConto } from "../assets/conto.js";
 
@@ -392,6 +392,48 @@ $("ripristina").addEventListener("change", async (ev) => {
     mostra();
   } catch { $("backup-esito").textContent = "Il file non è una copia di sicurezza del quaderno."; }
   ev.target.value = "";
+});
+
+/* storico: trattamenti degli anni passati da file */
+let storico = null;
+$("storico-modello").addEventListener("click", () => scarica("modello-storico-trattamenti.csv", modelloStorico(), "text/csv"));
+$("storico-file").addEventListener("change", async (ev) => {
+  const file = ev.target.files[0]; ev.target.value = ""; if (!file) return;
+  const box = $("storico-anteprima"); box.classList.remove("nascosto");
+  try {
+    storico = leggiStorico(await file.text(), db.trattamenti, oggi());
+    const { trattamenti: l, scartate, doppi } = storico;
+    const date = l.map((t) => t.data).sort();
+    const anni = [...new Set(date.map((d) => d.slice(0, 4)))];
+    box.innerHTML = `<p><b>${l.length} ${l.length === 1 ? "trattamento" : "trattamenti"} da aggiungere</b>${l.length ? ` (${anni.join(", ")}, dal ${itData(date[0])} al ${itData(date.at(-1))})` : ""}.</p>`
+      + (doppi ? `<p class="nota">${doppi} già presenti nel registro: saltati.</p>` : "")
+      + (scartate.length ? `<p class="nota">Righe non lette: ${scartate.slice(0, 8).map((x) => `riga ${x.riga}, ${esc(x.motivo)}`).join("; ")}${scartate.length > 8 ? "…" : ""}.</p>` : "")
+      + `<div class="fila">${l.length ? `<button class="btn oro" type="button" id="storico-conferma">Aggiungi al registro</button>` : ""}<button class="btn vuoto" type="button" id="storico-annulla">Annulla</button></div>`;
+  } catch (e) {
+    storico = null;
+    box.innerHTML = `<p>${e.message === "colonne" ? "Nel file non trovo le colonne «Data» e «Prodotto» nella prima riga. Usa il modello o rinomina le colonne." : "Non riesco a leggere il file: salvalo da Excel come «CSV (delimitato dal separatore di elenco)» e riprova."}</p><div class="fila"><button class="btn vuoto" type="button" id="storico-annulla">Chiudi</button></div>`;
+  }
+});
+$("storico-anteprima").addEventListener("click", async (ev) => {
+  const box = $("storico-anteprima");
+  if (ev.target.id === "storico-annulla") { storico = null; box.classList.add("nascosto"); return; }
+  if (ev.target.id !== "storico-conferma" || !storico) return;
+  ev.target.disabled = true;
+  const adesso = Date.now();
+  const luoghi = new Set(db.appezzamenti.map((a) => a.nome.toLowerCase()));
+  for (const dati of storico.trattamenti) {
+    const t = { id: nuovoId(), stato: "registrato", creato: adesso, registrato: adesso, origine: "storico", ...dati };
+    db.trattamenti.push(t);
+    await aggiungiEvento(db.catena, { tipo: "importazione", id: t.id, t: adesso, dati: contenuto(t), motivo: "trascrizione di trattamenti passati da file" });
+    if (t.luogo && !luoghi.has(t.luogo.toLowerCase())) {
+      luoghi.add(t.luogo.toLowerCase());
+      db.appezzamenti.push({ id: nuovoId(), nome: t.luogo, superficie: t.superficie || "", coltura: t.coltura || "", eppo: t.eppo || "" });
+    }
+  }
+  db.appezzamenti.sort((x, y) => x.nome.localeCompare(y.nome, "it"));
+  const n = storico.trattamenti.length; storico = null;
+  salva(); $("anno").value = "tutti"; disegnaRegistro();
+  box.innerHTML = `<p><b>Aggiunti ${n} trattamenti al registro.</b> Li trovi scegliendo l'anno qui sopra.</p>`;
 });
 
 /* copia automatica cifrata (facoltativa) */

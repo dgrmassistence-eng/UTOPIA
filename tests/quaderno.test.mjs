@@ -170,3 +170,45 @@ test("l'elenco dei prodotti incluso nell'app è valido", async () => {
   assert.ok(d.prodotti.length > 1000);
   for (const r of d.prodotti.slice(0, 50)) { assert.equal(r.length, 8); assert.match(r[0], /^\d+$/); }
 });
+
+import { leggiStorico, modelloStorico, dataISO, righeCSV } from "../quaderno/registro.js";
+
+test("storico: date italiane e ISO, date impossibili scartate", () => {
+  assert.equal(dataISO("12/04/2025"), "2025-04-12");
+  assert.equal(dataISO("3-5-24"), "2024-05-03");
+  assert.equal(dataISO("2024-06-01"), "2024-06-01");
+  assert.equal(dataISO("31/02/2024"), "");
+  assert.equal(dataISO("aprile"), "");
+});
+
+test("storico: CSV di Excel con ; o , e virgolette", () => {
+  assert.deepEqual(righeCSV('﻿Data;Prodotto\r\n01/02/2024;"RAME; 20%"\r\n'), [["Data", "Prodotto"], ["01/02/2024", "RAME; 20%"]]);
+  assert.deepEqual(righeCSV("Data,Prodotto\n01/02/2024,\"Zolfo \"\"ventilato\"\"\"\n\n"), [["Data", "Prodotto"], ["01/02/2024", 'Zolfo "ventilato"']]);
+});
+
+test("storico: il modello si rilegge, la riga d'esempio si salta, doppioni e righe sbagliate a parte", () => {
+  const testo = modelloStorico() + "\r\n03/05/24;Oliveto;1,5;Olivo;Rame;1234;3;kg/ha;occhio di pavone;;;\r\n31/02/24;X;;;Y;;;;;;;\r\n2024-06-01;Vigna;2;vite;zolfo;;5;KG/HA;oidio;5;Mario;\r\n03/05/2024;Oliveto;1,5;Olivo;Rame;1234;3;kg/ha;;;;\r\n01/01/2099;Vigna;;;Rame;;;;;;;";
+  const r = leggiStorico(testo, [], "2026-12-06");
+  assert.equal(r.trattamenti.length, 2);
+  assert.equal(r.doppi, 1);
+  assert.deepEqual(r.scartate.map((x) => x.motivo), ["data non valida («31/02/24»)", "data nel futuro"]);
+  const [olio, vigna] = r.trattamenti;
+  assert.equal(olio.data, "2024-05-03");
+  assert.equal(olio.eppo, "OLVEU");
+  assert.equal(olio.quantita, 4.5);
+  assert.equal(vigna.unita, "kg/ha");
+  assert.equal(vigna.raccoltaDal, "2024-06-06");
+  // già nel registro: non si ripete
+  const di_nuovo = leggiStorico(testo, r.trattamenti.map((t) => ({ ...t, stato: "registrato" })), "2026-12-06");
+  assert.equal(di_nuovo.trattamenti.length, 0);
+});
+
+test("storico: senza colonne Data e Prodotto il file è rifiutato; l'export dell'app si rilegge", () => {
+  assert.throws(() => leggiStorico("Nome;Cognome\nA;B"), /colonne/);
+  const csv = esportaCSV([{ ...completo(), id: "x" }]);
+  const r = leggiStorico(csv, [], "2030-01-01");
+  assert.equal(r.trattamenti.length, 1);
+  assert.equal(r.trattamenti[0].prodotto.registrazione, "012345");
+  assert.equal(r.trattamenti[0].luogo, "Vigna sotto casa");
+  assert.equal(r.trattamenti[0].uso, "campo");
+});
