@@ -1,20 +1,71 @@
-/* Pagine prodotto (Mora, Georgica, Augia) · design system v1: stessa struttura, accento del prodotto. */
-.eroe{padding:var(--s6) 0 var(--s2);display:grid;gap:var(--s3)}
-.eroe img{border-radius:var(--r-icona)}
-.eroe .occhiello{font-size:var(--t-etichetta);font-weight:700;color:var(--orot);margin:0}
-.eroe h1{font-size:clamp(64px,18vw,112px);line-height:.88;margin:0;color:var(--ink)}
-.payoff{font-size:clamp(20px,4.5vw,26px);line-height:1.25;color:var(--ink);font-weight:600;margin:0;max-width:24ch}
-.eroe .fila{margin-top:var(--s1)}
-.grande{border-top:2px solid var(--oro);margin-top:var(--s6);padding-top:var(--s3)}
-.grande strong{display:block;font-stretch:75%;font-weight:800;font-size:var(--t-cifra);line-height:.95;color:var(--orot);font-variant-numeric:tabular-nums}
-.grande span{color:var(--copy)}
-.mito{margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--s4) 0}
-.mito p{font-size:18px;font-style:normal}
-.mito cite{display:block;font-style:normal;font-size:var(--t-etichetta);color:var(--muted)}
-.elenco-punti{padding-left:20px;color:var(--copy)}
-.elenco-punti li{margin-bottom:var(--s2)}
-.garanzie-mini{list-style:none;padding:0;margin:var(--s5) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
-.garanzie-mini li{border-top:1px solid var(--edge);padding-top:var(--s2);font-size:var(--t-etichetta);color:var(--copy)}
-.garanzie-mini b{display:block;color:var(--ink);font-size:20px;font-stretch:75%;font-weight:800;text-transform:uppercase}
-.chiusura{margin-top:var(--s6);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s5)}
-.chiusura h2{margin-top:0}
+/* Pagine prodotto (Mora, Georgica, Augia) · v3 «filo d'oro» (6 dicembre 2026)
+   Computer (da 960 px): copertina in due colonne con la tavola e i riquadri di dati, la cifra che conta
+   in fondo alla copertina, poi sezioni con il titolo a sinistra e il testo a destra.
+   Telefono: la tavola apre la pagina, il nome ci sale sopra; i pulsanti stanno in una barra fissa in basso,
+   sempre sotto il pollice; sezioni una sotto l'altra. */
+.eroe .occhiello{display:flex;align-items:center;gap:var(--s3);font-size:15px;font-weight:700;color:var(--orot);margin:0}
+.eroe .occhiello img{border-radius:var(--r-icona);box-shadow:0 0 0 1px var(--line);flex:none}
+.eroe h1{margin:var(--s4) 0 var(--s4);line-height:.84;letter-spacing:0;color:var(--ink)}
+.payoff{line-height:1.25;color:var(--ink);font-weight:600;margin:0;max-width:24ch}
+.eroe .fila{margin-top:var(--s6);gap:var(--s3)}
+.grande{border-top:1px solid var(--line)}
+.grande strong{display:block;font-stretch:75%;font-weight:800;line-height:.9;color:var(--orot);font-variant-numeric:tabular-nums;white-space:nowrap}
+.grande p{margin:0;color:var(--copy);max-width:40ch}
+.grande .mono{display:block;font-size:var(--t-etichetta);color:var(--muted);margin-top:var(--s2)}
+/* riquadri sulle tavole: posizioni prese dalle linee di richiamo disegnate nelle immagini */
+.p-mora .tavola .r1{left:26.7%;top:32%}.p-mora .tavola .r2{left:64.4%;top:51.9%}.p-mora .tavola .r3{left:35.8%;top:62.4%}.p-mora .tavola .r4{left:72%;top:70.1%}
+.p-georgica .tavola .r1{left:59.5%;top:31.8%}.p-georgica .tavola .r2{left:62.7%;top:47.9%}.p-georgica .tavola .r3{left:77.3%;top:71.3%}
+.p-augia .tavola .r1{left:33.1%;top:74.6%}.p-augia .tavola .r2{left:58.8%;top:58.4%}.p-augia .tavola .r3{left:69.8%;top:82%}
+.sezione h2{margin:0;line-height:1}
+.sezione .anelli li{font-size:18px}
+.sezione .letture{margin-top:var(--s5)}
+.mito{margin:0}
+.mito p{font-size:20px;line-height:1.5;color:var(--ink);max-width:56ch}
+.mito cite{display:block;font:500 var(--t-etichetta)/1.4 var(--mono);color:var(--muted);margin-top:var(--s4)}
+.passi-installa{display:grid;gap:var(--s5);margin-bottom:var(--s5)}
+.passi-installa h3{font-size:18px;margin:0 0 var(--s2)}
+.passi-installa ol{margin:0;padding-left:1.3em;color:var(--copy)}
+.passi-installa li{margin-bottom:var(--s2)}
+.passi-installa li::marker{font:500 15px var(--mono);color:var(--orot)}
+
+/* =================== Computer =================== */
+@media (min-width:960px){
+  .copertina .testata{padding-top:var(--s4)}
+  .eroe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6);align-items:center;padding-block:0 var(--s5)}
+  .eroe h1{font-size:clamp(104px,10.5vw,160px)}
+  .p-georgica .eroe h1{font-size:clamp(84px,8.4vw,124px)}
+  .payoff{font-size:26px}
+  .tavola{width:min(100%,600px);justify-self:end}
+  .tavola img{-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 12%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+  .grande{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s7);align-items:center;padding:var(--s6) 0 var(--s8)}
+  .grande strong{font-size:clamp(96px,9vw,136px);grid-row:span 2}
+  .grande p{font-size:20px;align-self:end}
+  .grande .mono{align-self:start}
+  .sezione{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s7);padding-block:var(--s8);border-top:1px solid var(--line)}
+  .sezione:first-child{border-top:0;padding-top:var(--s9)}
+  .sezione h2{font-size:clamp(32px,3vw,44px)}
+  .passi-installa{grid-template-columns:1fr 1fr}
+  .piede{margin-top:var(--s5);padding-bottom:var(--s7)}}
+
+/* =================== Telefono =================== */
+@media (max-width:959px){
+  .eroe{display:flex;flex-direction:column}
+  .tavola{order:-1;aspect-ratio:1/1;margin:0 calc(-1 * var(--margine))}
+  .tavola::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(to bottom,transparent,var(--spazio))}
+  .tavola .riquadro{display:none}
+  .eroe-testo{position:relative;z-index:1;margin-top:-88px}
+  .eroe h1{font-size:clamp(76px,23vw,128px)}
+  .p-georgica .eroe h1{font-size:clamp(56px,16vw,92px)}
+  .payoff{font-size:21px}
+  .eroe .fila{display:none}
+  .grande{margin-top:var(--s6);padding:var(--s5) 0 var(--s7)}
+  .grande strong{font-size:clamp(64px,21vw,104px);margin-bottom:var(--s3)}
+  .grande p{font-size:18px}
+  .sezione{padding-block:var(--s7) 0}
+  .sezione h2{font-size:30px;margin-bottom:var(--s4)}
+  .letture{flex-direction:column}
+  .letture .riquadro{min-height:44px;width:100%}
+  .letture .riquadro b{min-width:8ch}
+  .chiusura .btn{display:none}
+  .piede{margin-top:var(--s8)}}
+@media (min-width:600px) and (max-width:959px){.tavola{aspect-ratio:16/10}.eroe-testo{max-width:620px}}

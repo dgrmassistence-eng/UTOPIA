@@ -1,11 +1,13 @@
 /* UTOPIA · service worker: tiene in memoria i file degli strumenti per usarli senza rete.
    Cambia VERSIONE a ogni rilascio, così i telefoni scaricano i file nuovi. */
-const VERSIONE = "utopia-2026-12-06-15";
+const VERSIONE = "utopia-2026-12-06-16";
 const FILE = [
   "/", "/index.html", "/home.css", "/registra-sw.js", "/manifest.webmanifest", "/app.webmanifest",
   "/idee/", "/idee/index.html", "/idee/idee.css", "/idee/idee.js", "/privacy/", "/privacy/index.html",
   "/mora/", "/mora/index.html", "/georgica/", "/georgica/index.html", "/augia/", "/augia/index.html", "/assets/prodotto.css",
-  "/assets/base.css", "/assets/conto.js", "/assets/tema.js", "/assets/accedi.js", "/assets/prodotti.js", "/accesso/", "/accesso/index.html", "/accesso/accesso.js", "/assets/conta.js", "/assets/fonts/archivo.woff2", "/assets/icona.svg", "/assets/icona-192.png",
+  "/assets/base.css", "/assets/conto.js", "/assets/tema.js", "/assets/accedi.js", "/assets/prodotti.js", "/accesso/", "/accesso/index.html", "/accesso/accesso.js", "/assets/conta.js", "/assets/fonts/archivo.woff2", "/assets/fonts/plexmono-500.woff2",
+  "/assets/copertine/utopia-720.webp", "/assets/copertine/utopia-1080.webp", "/assets/copertine/mora-720.webp", "/assets/copertine/mora-1080.webp",
+  "/assets/copertine/georgica-720.webp", "/assets/copertine/georgica-1080.webp", "/assets/copertine/augia-720.webp", "/assets/copertine/augia-1080.webp", "/assets/icona.svg", "/assets/icona-192.png",
   "/assets/icone/attese.svg", "/assets/icone/quaderno.svg", "/assets/icone/rifiuti.svg",
   "/assets/icone/attese-192.png", "/assets/icone/quaderno-192.png", "/assets/icone/rifiuti-192.png",
   "/attese/", "/attese/index.html", "/attese/attese.css", "/attese/app.js", "/attese/calcolo.js",

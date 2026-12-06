@@ -16,67 +16,84 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030303" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#030303" media="(prefers-color-scheme: light)">
 <link rel="manifest" href="/app.webmanifest">
 <link rel="icon" href="/assets/icona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icona-192.png">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/copertine/utopia-1080.webp" as="image" type="image/webp" media="(min-width:960px)">
 <link rel="stylesheet" href="/assets/base.css">
 <script src="/assets/conta.js" defer></script>
 <link rel="stylesheet" href="/home.css">
 </head>
 <body>
-<div class="wrap largo">
-<header class="testata"><a href="/" class="marchio" aria-label="UTOPIA, tutti gli strumenti"><img src="/assets/icona.svg" alt="" width="32" height="32"><b class="stretto">UTOPIA</b></a><nav class="menu" aria-label="Sezioni"><a href="#strumenti">Strumenti</a><a href="/idee/">Proponi un'idea</a></nav></header>
-
-<main>
-<section class="apertura">
+<div class="copertina">
+<div class="sito"><header class="testata"><a href="/" class="marchio" aria-label="UTOPIA, tutti gli strumenti"><img src="/assets/icona.svg" alt="" width="32" height="32"><b class="stretto">UTOPIA</b></a><nav class="menu" aria-label="Sezioni"><a href="#strumenti">Strumenti</a><a href="/idee/">Proponi un'idea</a></nav></header></div>
+<section class="apertura sito">
+<div class="apertura-testo">
 <p class="occhiello">Un progetto di DGRM Studio</p>
-<h1 class="stretto">Strumenti gratuiti<br>per chi lavora</h1>
+<h1 class="stretto">Strumenti gratuiti per chi lavora</h1>
 <p class="lead">App gratuite per rispettare un obbligo o far valere un diritto sul lavoro, senza perderci tempo. Aperte a tutti, senza account, con il codice pubblico.</p>
-<ul class="garanzie">
-<li><b>0 €</b><span>niente abbonamenti né pubblicità</span></li>
-<li><b>0 account</b><span>apri e usi, senza registrarti</span></li>
-<li><b>Offline</b><span>funziona senza rete, i dati restano sul telefono</span></li>
+<div class="fila"><a class="btn oro" href="#strumenti">Vedi gli strumenti</a><a class="btn vuoto" href="/idee/">Proponi un'idea</a></div>
+<ul class="letture" aria-label="Garanzie">
+<li class="riquadro"><b>0 €</b>gratis</li>
+<li class="riquadro"><b>0</b>account</li>
+<li class="riquadro"><b>offline</b>dati sul telefono</li>
 </ul>
+</div>
+<figure class="tavola">
+<img src="/assets/copertine/utopia-1080.webp" srcset="/assets/copertine/utopia-720.webp 720w, /assets/copertine/utopia-1080.webp 1080w" sizes="(min-width:960px) 660px, 100vw" alt="" width="1080" height="1350" fetchpriority="high">
+<span class="riquadro r1" aria-hidden="true">quaderno</span>
+<span class="riquadro r2 sx" aria-hidden="true">registro rifiuti</span>
+<span class="riquadro r3" aria-hidden="true">indennizzo attese</span>
+<span class="riquadro r4 sx" aria-hidden="true">la tua idea</span>
+</figure>
 </section>
+</div>
 
-<h2 id="strumenti" class="stretto">Gli strumenti</h2>
-<div class="catalogo">
-<a class="prodotto p-mora" href="/mora/">
-<span class="capo"><img src="/assets/icone/attese.svg" alt="" width="56" height="56"><span><span class="stato">Disponibile · per camionisti</span><b>Mora</b><span class="tipo">Cronometro attese</span></span></span>
+<main class="sito">
+<section class="catalogo-sez" id="strumenti">
+<div class="titolo-sez"><h2 class="stretto">Gli strumenti</h2></div>
+<ul class="catalogo">
+<li><a class="prodotto p-mora" href="/mora/">
+<span class="foto"><img src="/assets/copertine/mora-720.webp" alt="" width="720" height="900" loading="lazy" decoding="async"></span>
+<span class="corpo">
+<span class="capo"><img src="/assets/icone/attese.svg" alt="" width="44" height="44"><span><b>Mora</b><span class="tipo">Cronometro attese · per camionisti</span></span></span>
 <span class="dato"><strong>100 €</strong><small>per ogni ora oltre i 90 minuti di attesa al carico o allo scarico</small></span>
 <span class="testo">Timbra arrivo e partenza con ora e posizione: l'app calcola l'indennizzo e scrive la richiesta al committente.</span>
 <span class="apri">Scopri Mora</span>
-</a>
-<a class="prodotto p-georgica" href="/georgica/">
-<span class="capo"><img src="/assets/icone/quaderno.svg" alt="" width="56" height="56"><span><span class="stato">Disponibile · per agricoltori</span><b>Georgica</b><span class="tipo">Quaderno di campagna</span></span></span>
+</span></a></li>
+<li><a class="prodotto p-georgica" href="/georgica/">
+<span class="foto"><img src="/assets/copertine/georgica-720.webp" alt="" width="720" height="900" loading="lazy" decoding="async"></span>
+<span class="corpo">
+<span class="capo"><img src="/assets/icone/quaderno.svg" alt="" width="44" height="44"><span><b>Georgica</b><span class="tipo">Quaderno di campagna · per agricoltori</span></span></span>
 <span class="dato"><strong>1·1·2027</strong><small>da questa data il registro dei trattamenti si tiene solo in digitale</small></span>
 <span class="testo">Un trattamento registrato dal campo in meno di un minuto, anche senza rete, con i prodotti del Ministero della Salute già dentro.</span>
 <span class="apri">Scopri Georgica</span>
-</a>
-<a class="prodotto p-augia" href="/augia/">
-<span class="capo"><img src="/assets/icone/rifiuti.svg" alt="" width="56" height="56"><span><span class="stato">Disponibile · per imprese e artigiani</span><b>Augia</b><span class="tipo">Assistente rifiuti RENTRI</span></span></span>
+</span></a></li>
+<li><a class="prodotto p-augia" href="/augia/">
+<span class="foto"><img src="/assets/copertine/augia-720.webp" alt="" width="720" height="900" loading="lazy" decoding="async"></span>
+<span class="corpo">
+<span class="capo"><img src="/assets/icone/rifiuti.svg" alt="" width="44" height="44"><span><b>Augia</b><span class="tipo">Assistente rifiuti RENTRI · per imprese e artigiani</span></span></span>
 <span class="dato"><strong>10 giorni</strong><small>lavorativi per annotare ogni carico e scarico nel registro</small></span>
 <span class="testo">Trovi il codice EER descrivendo il rifiuto a parole e sai campo per campo cosa scrivere su RENTRI, e entro quando.</span>
 <span class="apri">Scopri Augia</span>
-</a>
-</div>
-
+</span></a></li>
+</ul>
+</section>
 
 <section class="invito">
 <h2 class="stretto">Il prossimo strumento lo scegli tu</h2>
-<p>C'è un obbligo, una pratica o un diritto che ti fa perdere tempo e nessuno l'ha ancora reso semplice? Raccontalo in due righe: le proposte si vedono tutte, con il loro stato.</p>
-<a class="btn oro" href="/idee/">Proponi un'idea</a>
+<div><p>C'è un obbligo, una pratica o un diritto che ti fa perdere tempo e nessuno l'ha ancora reso semplice? Raccontalo in due righe: le proposte si vedono tutte, con il loro stato.</p>
+<div class="fila"><a class="btn oro" href="/idee/">Proponi un'idea</a><span class="mono nota">idee@dgrm.studio</span></div></div>
 </section>
 </main>
 
-<footer class="piede">
+<footer class="piede sito">
 <nav aria-label="Link utili"><a href="/">Tutti gli strumenti</a><a href="/idee/">Proponi un'idea</a><a href="/privacy/">Privacy e note legali</a><a href="https://github.com/dgrmassistence-eng/UTOPIA">Codice sorgente</a></nav>
 <p>UTOPIA è un progetto di <a href="https://dgrm.studio">DGRM Studio</a>. Gratis e open source, licenza EUPL 1.2. I dati restano sul tuo dispositivo. Aiuta a documentare e calcolare, ma non sostituisce un consulente.</p>
 </footer>
-</div>
 <script src="/registra-sw.js"></script>
 <script src="/assets/accedi.js" defer></script>
 <script src="/assets/tema.js" defer></script>
