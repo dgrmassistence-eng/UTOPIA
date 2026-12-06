@@ -39,12 +39,7 @@
 <p>UTOPIA èun progetto di <a href="https://dgrm.studio">DGRM Studio</a>. Gratis e open source, licenza EUPL 1.2. I dati restano sul tuo dispositivo. Aiuta a documentare e calcolare, ma non sostituisce un consulente.</p>
 </footer>
 </div>
-<script type="module">
-import { montaConto, servizioPronto, leggiConto } from "/assets/conto.js";
-const el = document.getElementById("conto");
-montaConto(el, null, { frase: "Scrivi la tua email per entrare o per creare l'account. Lo stesso account vale per Mora, Georgica e Augia." });
-if (!leggiConto()) servizioPronto().then((ok) => { if (!ok) { el.classList.add("nascosto"); document.getElementById("spento").classList.remove("nascosto"); } });
-</script>
+<script type="module" src="/accesso/accesso.js"></script>
 <script src="/assets/accedi.js" defer></script>
 <script src="/assets/tema.js" defer></script>
 <script src="/registra-sw.js"></script>
