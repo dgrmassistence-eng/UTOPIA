@@ -112,6 +112,28 @@ textarea{min-height:104px;resize:vertical}
 .piede nav a{color:var(--copy);font-weight:600;min-height:var(--tocco);display:inline-flex;align-items:center}
 .piede p{font-size:var(--t-etichetta);color:var(--muted)}
 
+/* ---------- v2 (6 dicembre 2026): un'unica famiglia ---------- */
+/* Testata unica: UTOPIA, poi il prodotto con la sua icona, poi menu o pulsante tema */
+.testata{justify-content:flex-start}
+.testata .menu,.testata>.tema{margin-left:auto}
+.testata .menu+.tema{margin-left:0}
+.marca{display:inline-flex;align-items:center;gap:8px;min-height:var(--tocco);padding-left:12px;margin-left:2px;border-left:1px solid var(--line);text-decoration:none;font-size:18px !important;color:var(--ink) !important}
+.marca img{border-radius:var(--r-icona);box-shadow:0 0 0 1px var(--line);flex:none}
+.marca span{font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+/* Menu della testata uguale su tutte le pagine */
+.menu{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.testata .menu a{font-weight:600;font-size:15px;text-decoration:none;color:var(--copy);padding:10px;min-height:var(--tocco);display:inline-flex;align-items:center}
+.testata .menu a:hover{color:var(--orot)}
+/* Pagina prodotto: l'azione principale più grande */
+.eroe .btn.oro{min-height:56px;font-size:18px;padding-inline:24px}
+/* Icone prodotto sempre come piastra riconoscibile, anche sul nero */
+.capo img,.eroe img{box-shadow:0 0 0 1px var(--line)}
+/* Nelle app i titoli di schermata hanno tutti la stessa misura */
+body:has(.schede) h1{font-size:clamp(28px,7.5vw,36px);margin:var(--s4) 0 var(--s3)}
+/* Controlli nativi nello stile di casa */
+select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px}
+input[type=checkbox],input[type=radio]{accent-color:var(--oro);width:22px;height:22px;min-height:22px;flex:none}
+
 /* ---------- Utilità ---------- */
 .salta{position:absolute;left:-999px}.salta:focus{left:16px;top:8px;background:var(--oro);color:var(--suoro);padding:10px;z-index:9}
 .nascosto{display:none !important}

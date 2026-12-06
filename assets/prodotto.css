@@ -14,7 +14,7 @@
 .elenco-punti{padding-left:20px;color:var(--copy)}
 .elenco-punti li{margin-bottom:var(--s2)}
 .garanzie-mini{list-style:none;padding:0;margin:var(--s5) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
-.garanzie-mini li{border-top:2px solid var(--oro);padding-top:var(--s2);font-size:var(--t-etichetta);color:var(--copy)}
+.garanzie-mini li{border-top:1px solid var(--edge);padding-top:var(--s2);font-size:var(--t-etichetta);color:var(--copy)}
 .garanzie-mini b{display:block;color:var(--ink);font-size:20px;font-stretch:75%;font-weight:800;text-transform:uppercase}
-.chiusura{margin-top:var(--s6);background:var(--card);border:2px solid var(--bordo-oro);border-radius:var(--r);padding:var(--s5)}
+.chiusura{margin-top:var(--s6);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s5)}
 .chiusura h2{margin-top:0}
