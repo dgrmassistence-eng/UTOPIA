@@ -65,6 +65,10 @@ export async function gestisci(req, env, { invia = inviaConResend, adesso = Date
   const via = url.pathname.replace(/^\/api\/conto/, "").replace(/\/+$/, "") || "/";
   const metodo = req.method;
 
+  if (via === "/stato" && metodo === "GET") {
+    return json({ pronto: Boolean(env.RESEND_API_KEY && env.PEPE) });
+  }
+
   if (via === "/accesso" && metodo === "POST") {
     const b = await corpo(req);
     const email = normalizza(b?.email);

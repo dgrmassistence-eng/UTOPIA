@@ -98,6 +98,10 @@ async function api(metodo, via, corpo) {
   return dati;
 }
 
+/** true se il servizio è attivo (il server sa mandare le email). */
+export async function servizioPronto() {
+  try { const r = await fetch(BASE + "/stato/"); return r.ok && (await r.json()).pronto === true; } catch { return false; }
+}
 export const richiediCodice = (email) => api("POST", "/accesso", { email });
 export async function entra(email, codice) {
   const r = await api("POST", "/verifica", { email, codice });

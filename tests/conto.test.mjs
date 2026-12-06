@@ -60,6 +60,13 @@ test("server: il codice arriva per email e dà un accesso", async () => {
   assert.equal((await a.chiama("POST", "/verifica", { email: "anna@example.org", codice: a.posta[0].codice })).stato, 400);
 });
 
+test("server: /stato dice se le email sono pronte", async () => {
+  const a = await ambiente();
+  assert.deepEqual((await a.chiama("GET", "/stato")).dati, { pronto: false });
+  a.env.RESEND_API_KEY = "re_prova";
+  assert.deepEqual((await a.chiama("GET", "/stato")).dati, { pronto: true });
+});
+
 test("server: email sbagliata, codice sbagliato, troppi tentativi, codice scaduto", async () => {
   const a = await ambiente();
   assert.equal((await a.chiama("POST", "/accesso", { email: "non-è-una-email" })).stato, 400);

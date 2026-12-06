@@ -3,7 +3,7 @@ import {
   FORMATO, USI, UNITA, COLTURE, BBCH, quantitaTotale, dataMinimaRaccolta, mancanti, cercaProdotti, avvisiProdotto,
   itData, contenuto, aggiungiEvento, verificaCatena, esportaCSV, esportaJSON, ordina, nuoviDaBackup, unisciRemoto, leggiStorico, modelloStorico
 } from "./registro.js";
-import { creaSincro, montaConto } from "../assets/conto.js";
+import { creaSincro, montaConto, servizioPronto, leggiConto } from "../assets/conto.js";
 
 const CHIAVE = "utopia.quaderno.v1";
 const $ = (id) => document.getElementById(id);
@@ -447,6 +447,8 @@ sincro = creaSincro({
   }
 });
 montaConto($("conto"), sincro);
+if (leggiConto()) $("conto-sezione").classList.remove("nascosto");
+else servizioPronto().then((ok) => $("conto-sezione").classList.toggle("nascosto", !ok));
 sincro.sincronizza();
 
 addEventListener("hashchange", mostra);
