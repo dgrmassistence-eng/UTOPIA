@@ -94,7 +94,7 @@ textarea{min-height:104px;resize:vertical}
 @media (max-width:719px){
   .schede{position:fixed;z-index:5;left:0;right:0;bottom:0;margin:0;background:var(--bg);border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
   body:has(.schede) .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
-@media (min-width:720px){.schede a{flex-direction:row;gap:8px;font-size:15px;border-top:0;border-bottom:3px solid transparent}.schede a[aria-current=page]{border-bottom-color:var(--oro)}}
+@media (min-width:720px){.schede a{flex:1 1 auto;padding:6px 10px;flex-direction:row;gap:8px;font-size:15px;border-top:0;border-bottom:3px solid transparent}.schede a[aria-current=page]{border-bottom-color:var(--oro)}}
 
 /* ---------- Avvisi e bolli ---------- */
 .avviso{border:1px solid var(--line);border-left:4px solid var(--oro);padding:10px 12px;background:var(--card);border-radius:var(--r);font-size:15px;color:var(--copy)}

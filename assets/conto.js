@@ -196,12 +196,15 @@ export function creaSincro({ app, esporta, unisci, ritardo = 4000 }) {
   function pianifica() {
     if (!leggiConto()?.chiave) return;
     clearTimeout(timer);
-    timer = setTimeout(sincronizza, ritardo);
+    timer = setTimeout(() => { timer = null; sincronizza(); }, ritardo);
   }
 
   if (typeof document !== "undefined") {
     addEventListener("online", () => sincronizza());
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sincronizza(); });
+    // Se si chiude o si cambia app con una copia in attesa, la si manda subito invece di aspettare.
+    const svuota = () => { if (timer) { clearTimeout(timer); timer = null; sincronizza(); } };
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sincronizza(); else svuota(); });
+    addEventListener("pagehide", svuota);
   }
   return { app, stato, sincronizza, pianifica };
 }

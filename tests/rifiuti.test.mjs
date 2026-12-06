@@ -224,3 +224,8 @@ test("unisciRemoto: unisce rifiuti e movimenti senza perdere annotazioni", () =>
   assert.deepEqual(db.profilo, { ragione: "Ditta", cf: "123" });
   assert.throws(() => unisciRemoto(db, {}));
 });
+
+import { numeriDoppi } from "../rifiuti/norme.js";
+test("numeriDoppi: segnala lo stesso numero usato due volte, ignora gli annullati", () => {
+  assert.deepEqual(numeriDoppi([{ numero: 1, anno: 2026 }, { numero: 1, anno: 2026 }, { numero: 2, anno: 2026 }, { numero: 2, anno: 2026, annullato: true }, { numero: 1, anno: 2025 }]), ["1/2026"]);
+});

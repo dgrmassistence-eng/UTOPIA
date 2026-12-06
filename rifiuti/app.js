@@ -1,7 +1,7 @@
 /* UTOPIA · Augia (assistente rifiuti RENTRI) — l'app. Dati nel browser (localStorage); la copia automatica, se attivata, li salva cifrati. Nessun invio a RENTRI. */
 import {
   FORMATO, STATI, HP, PROVENIENZE, DESTINAZIONI, cercaEER, voceSpecchio, capitolo, normalizzaCodice, indice,
-  scadenzaAnnotazione, giorniTra, prossimoNumero, giacenze, carichiAperti, scadenzaDeposito, obblighi, campiRegistro, itData, esportaCSV, unisciRemoto
+  scadenzaAnnotazione, giorniTra, prossimoNumero, giacenze, carichiAperti, scadenzaDeposito, obblighi, campiRegistro, itData, esportaCSV, unisciRemoto, numeriDoppi
 } from "./norme.js";
 import { creaSincro, montaConto, servizioPronto, leggiConto } from "../assets/conto.js";
 
@@ -132,6 +132,9 @@ function disegnaRegistro() {
   const annoOra = new Date().getFullYear();
   if (!anni.includes(annoOra)) anni.unshift(annoOra);
   const sel = Number($("anno").value) || annoOra;
+  const doppi = numeriDoppi(db.movimenti);
+  $("doppi-avviso").classList.toggle("nascosto", !doppi.length);
+  $("doppi-avviso").textContent = doppi.length ? `Attenzione: il numero ${doppi.join(", ")} è usato da più movimenti, forse registrati su due telefoni senza rete. Annulla quello sbagliato e annotalo di nuovo: prenderà un numero nuovo.` : "";
   $("anno").innerHTML = anni.map((a) => `<option ${a === sel ? "selected" : ""}>${a}</option>`).join("");
   const g = giacenze(db.movimenti);
   $("giacenze").innerHTML = db.rifiuti.filter((r) => g[r.id]?.quantita > 0).map((r) => {

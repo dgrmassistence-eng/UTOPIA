@@ -188,7 +188,7 @@ function disegnaStorico() {
   $("elenco").innerHTML = conArrivo.length ? conArrivo.map((v) => {
     const r = risultato(v);
     return `<li><span><b>${esc(v.dati.committente || "Senza committente")}</b> · ${esc(v.dati.op || "")}</span><span class="importo">${euro(r.importo)}</span>
-    <span class="riga2">${giorno(v.timbri.arr.t)} · ${esc(v.dati.luogo || "")} · attesa ${durata(r.attesaMin)}${v.id === db.corrente ? " · in corso" : ""}</span>
+    <span class="riga2">${[giorno(v.timbri.arr.t), esc(v.dati.luogo || ""), "attesa " + durata(r.attesaMin), v.id === db.corrente ? "in corso" : ""].filter(Boolean).join(" · ")}</span>
     <span class="riga2"><button type="button" data-apri="${v.id}">Apri</button> · <button type="button" data-report="${v.id}">Stampa registro</button> · <button type="button" data-elimina="${v.id}">Elimina</button></span></li>`;
   }).join("") + `<li><span class="riga2">Per committente: ${Object.entries(perCliente).map(([c, e]) => esc(c) + " " + euro(e)).join(" · ")}</span></li>` : `<li><span class="riga2">Ancora nessun viaggio registrato.</span></li>`;
 }

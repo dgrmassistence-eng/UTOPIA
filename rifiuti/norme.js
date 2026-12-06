@@ -415,3 +415,10 @@ export function unisciRemoto(db, remoto) {
   db.profilo = { ...db.profilo, ...pieni(remoto.profilo), ...pieni(db.profilo) };
   return conta;
 }
+
+/** Numeri usati da più movimenti validi nello stesso anno (può succedere con due telefoni senza rete). */
+export function numeriDoppi(movimenti) {
+  const visti = new Map();
+  for (const m of movimenti) if (!m.annullato) { const k = `${m.numero}/${m.anno}`; visti.set(k, (visti.get(k) || 0) + 1); }
+  return [...visti].filter(([, n]) => n > 1).map(([k]) => k);
+}

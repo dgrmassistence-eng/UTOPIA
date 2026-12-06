@@ -140,6 +140,9 @@ function disegnaForm() {
 
 function aggiornaDaForm(ev) {
   const el = ev.target; const b = bozza();
+  // I campi di testo si aggiornano già a ogni tasto: il «change» all'uscita dal campo ridisegnerebbe
+  // il modulo proprio mentre si tocca un risultato o un appezzamento, e il tocco andrebbe perso.
+  if (ev.type === "change" && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !["checkbox", "radio", "date", "time"].includes(el.type)))) return;
   if (el.id === "cerca") return cerca();
   if (el.name === "pnome" || el.name === "preg") {
     const f = $("tratt");
@@ -213,7 +216,7 @@ function disegnaRegistro() {
   $("totali").innerHTML = `<div><span class="etichetta">Trattamenti</span><b>${lista.length}</b></div><div><span class="etichetta">Ettari trattati</span><b>${fmt(Math.round(ettari * 100) / 100)}</b></div><div><span class="etichetta">Prodotti diversi</span><b>${new Set(lista.map((t) => t.prodotto.registrazione)).size}</b></div>`;
   $("elenco").innerHTML = lista.length ? lista.map((t) => `<li>
     <span><b>${esc(t.prodotto.nome)}</b> · ${esc(t.luogo)}</span><span class="destra">${esc(t.dose)} ${esc(t.unita)}</span>
-    <span class="riga2">${itData(t.data)}${t.ora ? " " + esc(t.ora) : ""} · ${esc([t.coltura, t.bbch && "BBCH " + t.bbch, t.avversita].filter(Boolean).join(" · "))}${t.quantita ? ` · totale ${fmt(num(t.quantita))} ${esc(t.misura)}` : ""}</span>
+    <span class="riga2">${esc([itData(t.data) + (t.ora ? " " + t.ora : ""), t.coltura, t.bbch && "BBCH " + t.bbch, t.avversita, t.quantita && `totale ${fmt(num(t.quantita))} ${t.misura}`].filter(Boolean).join(" · "))}</span>
     ${t.raccoltaDal ? `<span class="riga2">Raccolta non prima del ${itData(t.raccoltaDal)}</span>` : ""}
     <span class="riga2">${t.storia?.length ? `<span class="corretto">Corretto ${t.storia.length} ${t.storia.length === 1 ? "volta" : "volte"} · </span>` : ""}<button type="button" data-correggi="${t.id}">Correggi</button> · <button type="button" data-elimina="${t.id}">Elimina</button></span>
   </li>`).join("") : `<li><span class="riga2">Nessun trattamento registrato${sel !== "tutti" ? " nel " + esc(sel) : ""}.</span></li>`;
