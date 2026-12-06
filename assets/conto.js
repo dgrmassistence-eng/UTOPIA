@@ -219,7 +219,7 @@ const quando = (t) => {
 };
 
 /** Disegna nel contenitore il pannello «Copia automatica»: email → codice → codice di recupero → attiva. */
-export function montaConto(el, sincro, { cosa = "Il quaderno" } = {}) {
+export function montaConto(el, sincro, { cosa = "Il quaderno", frase = "" } = {}) {
   let fase = null, email = "", codiceNuovo = "", nota = "";
   const imposta = (f, n = "") => { fase = f; nota = n; disegna(); };
   const occupato = (b, si) => { if (b) { b.disabled = si; b.setAttribute("aria-busy", si ? "true" : "false"); } };
@@ -237,7 +237,7 @@ export function montaConto(el, sincro, { cosa = "Il quaderno" } = {}) {
     const f = faseAttuale(), c = leggiConto();
     const msg = nota ? `<p class="nota conto-nota" role="status">${esc(nota)}</p>` : `<p class="nota conto-nota" role="status"></p>`;
     if (f === "email" || f === "rientra") {
-      el.innerHTML = `<p>${f === "rientra" ? "L'accesso su questo telefono è scaduto. Entra di nuovo per riprendere la copia." : `Facoltativa. ${cosa} viene cifrato su questo telefono e salvato sul nostro server in Europa: se cambi o perdi il telefono lo ritrovi. Nessuno, nemmeno noi, può leggerlo. Un solo account vale per tutti gli strumenti UTOPIA.`}</p>
+      el.innerHTML = `<p>${f === "rientra" ? "L'accesso su questo telefono è scaduto. Entra di nuovo per riprendere la copia." : frase || `Facoltativa. ${cosa} viene cifrato su questo telefono e salvato sul nostro server in Europa: se cambi o perdi il telefono lo ritrovi. Nessuno, nemmeno noi, può leggerlo. Un solo account vale per tutti gli strumenti UTOPIA.`}</p>
         <form class="conto-form" data-azione="email" novalidate><label>La tua email<input type="email" name="email" autocomplete="email" inputmode="email" required value="${esc(email || c?.email || "")}"></label>
         <button class="btn" type="submit">Ricevi il codice</button></form>${msg}`;
     } else if (f === "codice") {
@@ -257,6 +257,15 @@ export function montaConto(el, sincro, { cosa = "Il quaderno" } = {}) {
         <form class="conto-form" data-azione="recupero" novalidate><label>Codice di recupero<input name="codice" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" required></label>
         <button class="btn" type="submit">Apri la copia</button></form>
         <p class="nota"><button type="button" class="link" data-azione="esci">Esci</button></p>${msg}`;
+    } else if (!sincro) {
+      // Pagina dell'account: nessuno strumento aperto, si mostra lo stato di tutti.
+      const NOMI = [["mora", "Mora", "/attese/"], ["georgica", "Georgica", "/quaderno/"], ["augia", "Augia", "/rifiuti/"]];
+      el.innerHTML = `<p class="conto-attivo"><span class="pallino" aria-hidden="true"></span><span>Sei dentro come <b>${esc(c.email)}</b></span></p>
+        <p>La copia automatica è attiva in tutti gli strumenti: parte da sola ogni volta che li apri e quando salvi qualcosa.</p>
+        <ul class="conto-app">${NOMI.map(([k, n, u]) => `<li><a href="${u}">${n}</a><span>${c.ultima?.[k] ? "Ultima copia: " + quando(c.ultima[k]) : "Parte quando lo apri"}</span></li>`).join("")}</ul>
+        ${msg}
+        <div class="fila"><button type="button" class="btn vuoto" data-azione="esci">Esci da questo telefono</button></div>
+        <details class="altri"><summary>Elimina l'account</summary><p class="nota">Cancella dal server l'account e le copie di tutti gli strumenti. I dati su questo telefono restano.</p><button type="button" class="btn vuoto" data-azione="elimina">Elimina account e copie</button></details>`;
     } else {
       const ultima = c?.ultima?.[sincro.app];
       const s = sincro.stato;
@@ -281,19 +290,19 @@ export function montaConto(el, sincro, { cosa = "Il quaderno" } = {}) {
       } else if (azione === "codice") {
         await entra(email, form.codice.value);
         fase = null;
-        if (leggiConto()?.chiave) { imposta(null, "Bentornato: copia ripresa."); sincro.sincronizza(); }
+        if (leggiConto()?.chiave) { imposta(null, "Bentornato: copia ripresa."); sincro?.sincronizza(); }
         else imposta(null);
       } else if (azione === "attiva") {
         if (!form.ok.checked) return imposta("nuova", "Prima salva il codice di recupero.");
         await creaChiave(codiceNuovo);
         codiceNuovo = "";
         imposta(null, "Copia automatica attiva.");
-        await sincro.sincronizza();
+        await sincro?.sincronizza();
       } else if (azione === "recupero") {
         if (!codiceValido(form.codice.value)) return imposta("recupero", "Il codice ha 20 caratteri, lettere e numeri.");
         if (!(await apriChiave(form.codice.value))) return imposta("recupero", "Codice di recupero sbagliato.");
-        imposta(null, "Copia aperta: unisco i dati.");
-        await sincro.sincronizza();
+        imposta(null, sincro ? "Copia aperta: unisco i dati." : "Copia aperta: apri uno strumento e i tuoi dati arrivano da soli.");
+        await sincro?.sincronizza();
       }
     } catch (e) {
       if (azione === "attiva" && e.stato === 409) return imposta(null, "Questo account ha già una chiave: inserisci il tuo codice di recupero.");
@@ -308,7 +317,7 @@ export function montaConto(el, sincro, { cosa = "Il quaderno" } = {}) {
       if (azione === "indietro") imposta("email");
       else if (azione === "reinvia") { occupato(b, true); await richiediCodice(email); imposta("codice", "Codice inviato di nuovo."); }
       else if (azione === "copia") { await navigator.clipboard.writeText(codiceNuovo); imposta("nuova", "Codice copiato."); }
-      else if (azione === "ora") { nota = ""; await sincro.sincronizza(); }
+      else if (azione === "ora") { nota = ""; await sincro?.sincronizza(); }
       else if (azione === "esci") {
         if (!confirm("Uscire su questo telefono? I dati restano qui; la copia automatica si ferma.")) return;
         await esci(); imposta(null, "Sei uscito. I dati restano su questo telefono.");

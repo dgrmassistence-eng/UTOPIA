@@ -152,3 +152,18 @@ button.link{font:inherit;font-weight:600;background:none;border:0;padding:6px 0;
 .pallino.fermo{background:var(--err)}
 button[aria-busy=true]{opacity:.6;cursor:progress}
 @media print{.tema{display:none !important}}
+/* pulsante Accedi nella testata */
+.testata a.accedi{display:inline-flex;align-items:center;gap:6px;height:var(--tocco);padding:0 12px;border:1px solid var(--edge);border-radius:var(--r);color:var(--ink);font-size:15px;font-weight:700;flex:none;position:relative;white-space:nowrap}
+.testata a.accedi svg{width:20px;height:20px}
+.testata a.accedi .pallino{width:8px;height:8px}
+.testata a.accedi:hover{border-color:var(--ink)}
+.testata>.accedi{margin-left:auto}.testata>.menu+.accedi,.testata>.accedi+.tema{margin-left:0}
+/* Sui telefoni stretti «Accedi» resta scritto: si toglie la scritta UTOPIA accanto al logo (il logo resta). */
+@media (max-width:440px){.testata:has(.accedi):has(.marca) .marchio b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.testata a.accedi{padding:0 10px}.testata:has(.accedi) .menu{display:none}.testata>.menu+.accedi{margin-left:auto}.testata a.accedi.dentro{padding:0;width:var(--tocco);justify-content:center}.testata a.accedi.dentro span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.testata a.accedi.dentro .pallino{position:absolute;top:7px;right:7px}}
+@media (max-width:340px){.testata a.accedi{padding:0;width:var(--tocco);justify-content:center}.testata a.accedi span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.testata a.accedi .pallino{position:absolute;top:7px;right:7px}}
+.conto-attivo b{overflow-wrap:anywhere}
+@media print{.accedi{display:none !important}}
+.conto-app{list-style:none;padding:0;margin:12px 0;border-top:1px solid var(--line)}
+.conto-app li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.conto-app a{font-weight:700}
+.conto-app span{color:var(--muted);font-size:var(--t-etichetta)}

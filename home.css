@@ -34,3 +34,5 @@
 .invito h2{margin-top:0}
 @media (max-width:520px){.garanzie{grid-template-columns:1fr}.garanzie li{flex-direction:row;align-items:baseline;gap:10px}}
 @media (max-width:420px){.menu a[href="#strumenti"]{display:none}}
+.testata>.menu{margin-left:auto}
+@media (max-width:440px){.testata .menu{display:none}}

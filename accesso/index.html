@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Accedi · UTOPIA</title>
+<meta name="description" content="Un solo account, facoltativo, per tutti gli strumenti UTOPIA: i tuoi dati cifrati sul telefono e copiati in Europa. Si entra con l'email e un codice, senza password.">
+<link rel="canonical" href="https://utopia.dgrm.studio/accesso/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icona-192.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+</head>
+<body>
+<div class="wrap">
+<header class="testata"><a href="/" class="marchio" aria-label="UTOPIA, tutti gli strumenti"><img src="/assets/icona.svg" alt="" width="32" height="32"><b class="stretto">UTOPIA</b></a><nav class="menu" aria-label="Sezioni"><a href="/#strumenti">Strumenti</a></nav></header>
+
+<main>
+<h1 class="stretto">Il tuo account</h1>
+<p>Facoltativo e gratuito. Gli strumenti funzionano anche senza: l'account serve a non perdere i dati se cambi o perdi il telefono, e a usarli su più dispositivi.</p>
+<div class="card" id="conto"><p class="nota">Carico…</p></div>
+<p class="nota nascosto" id="spento">Il servizio di accesso in questo momento non risponde. Gli strumenti funzionano lo stesso: i dati restano sul telefono. Riprova più tardi.</p>
+
+<h2>Come funziona</h2>
+<ol class="passi">
+<li>Scrivi la tua email: ti mandiamo un codice di 6 cifre. Niente password.</li>
+<li>La prima volta ricevi un <b>codice di recupero</b>: scrivilo su carta. Con quello apri i tuoi dati su un altro telefono.</li>
+<li>Da lì in poi Mora, Georgica e Augia fanno la copia da soli, cifrata sul telefono prima di partire. Nessuno, nemmeno noi, può leggerla.</li>
+</ol>
+<p class="nota">I server sono in Europa. Dettagli in <a href="/privacy/">Privacy e note legali</a>.</p>
+<div class="fila"><a class="btn vuoto" href="/attese/">Mora</a><a class="btn vuoto" href="/quaderno/">Georgica</a><a class="btn vuoto" href="/rifiuti/">Augia</a></div>
+</main>
+
+<footer class="piede">
+<nav aria-label="Link utili"><a href="/">Tutti gli strumenti</a><a href="/idee/">Proponi un'idea</a><a href="/privacy/">Privacy e note legali</a><a href="https://github.com/dgrmassistence-eng/UTOPIA">Codice sorgente</a></nav>
+<p>UTOPIA èun progetto di <a href="https://dgrm.studio">DGRM Studio</a>. Gratis e open source, licenza EUPL 1.2. I dati restano sul tuo dispositivo. Aiuta a documentare e calcolare, ma non sostituisce un consulente.</p>
+</footer>
+</div>
+<script type="module">
+import { montaConto, servizioPronto, leggiConto } from "/assets/conto.js";
+const el = document.getElementById("conto");
+montaConto(el, null, { frase: "Scrivi la tua email per entrare o per creare l'account. Lo stesso account vale per Mora, Georgica e Augia." });
+if (!leggiConto()) servizioPronto().then((ok) => { if (!ok) { el.classList.add("nascosto"); document.getElementById("spento").classList.remove("nascosto"); } });
+</script>
+<script src="/assets/accedi.js" defer></script>
+<script src="/assets/tema.js" defer></script>
+<script src="/registra-sw.js"></script>
+</body>
+</html>
