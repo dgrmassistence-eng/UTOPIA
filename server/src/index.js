@@ -9,6 +9,9 @@ const DURATA_SESSIONE = 90 * GIORNO;
 const CODICI_PER_ORA = 5;          // per indirizzo
 const TENTATIVI = 5;               // per codice
 const MAX_DATI = 1_900_000;        // una riga D1 sta sotto i 2 MB
+const EVENTI = new Set(["visita", "visita-app", "primo-uso", "installata", "codice"]);
+const PAGINE = new Set(["home", "mora", "georgica", "augia", "pagina-mora", "pagina-georgica", "pagina-augia", "idee", "privacy", "accesso", "altro"]);
+const REPO = "dgrmassistence-eng/UTOPIA";
 const EMAIL_OK = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
 const json = (dati, stato = 200) => new Response(JSON.stringify(dati), {
@@ -60,7 +63,7 @@ async function utenteDaToken(req, env, adesso) {
   return { id: s.utente, email: s.email, impronta: imp };
 }
 
-export async function gestisci(req, env, { invia = inviaConResend, adesso = Date.now() } = {}) {
+export async function gestisci(req, env, { invia = inviaConResend, adesso = Date.now(), prendi = fetch } = {}) {
   const url = new URL(req.url);
   const via = url.pathname.replace(/^\/(api\/conto|sincro)/, "").replace(/\/+$/, "") || "/";
   const metodo = req.method;
@@ -112,6 +115,19 @@ export async function gestisci(req, env, { invia = inviaConResend, adesso = Date
     return json({ token, profilo: p || null });
   }
 
+  // Statistiche anonime: un totale per giorno, evento, pagina e provenienza. Nient'altro viene salvato.
+  if (via === "/conta" && metodo === "POST") {
+    const b = await corpo(req);
+    const evento = String(b?.e || ""), pagina = String(b?.p || "");
+    if (!EVENTI.has(evento) || !PAGINE.has(pagina)) return new Response(null, { status: 204 });
+    const f = String(b?.f || "").toLowerCase().replace(/^www\./, "");
+    const fonte = /^[a-z0-9][a-z0-9._-]{0,39}$/.test(f) ? f : "diretto";
+    const giorno = new Date(adesso).toISOString().slice(0, 10);
+    await env.DB.prepare("INSERT INTO conteggi (giorno, evento, pagina, fonte, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(giorno, evento, pagina, fonte) DO UPDATE SET n = n + 1")
+      .bind(giorno, evento, pagina, fonte).run();
+    return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+  }
+
   // Da qui in poi serve un accesso valido.
   const u = await utenteDaToken(req, env, adesso);
   if (!u) return errore(401, "Accesso scaduto: entra di nuovo.");
@@ -147,6 +163,11 @@ export async function gestisci(req, env, { invia = inviaConResend, adesso = Date
     return json({ ok: true });
   }
 
+  if (via === "/statistiche" && metodo === "GET") {
+    if (!env.STATISTICHE_EMAIL || u.email !== normalizza(env.STATISTICHE_EMAIL)) return errore(403, "Questa pagina è riservata.");
+    return json(await statistiche(env, adesso, u.id, { prendi }));
+  }
+
   const m = /^\/archivio\/([a-z]+)$/.exec(via);
   if (m) {
     const app = m[1];
@@ -172,6 +193,39 @@ export async function gestisci(req, env, { invia = inviaConResend, adesso = Date
   }
 
   return errore(404, "Indirizzo sconosciuto.");
+}
+
+/** Numeri per la pagina riservata: solo totali, nessun dato delle persone. */
+export async function statistiche(env, adesso, admin, { prendi = fetch } = {}) {
+  const da = new Date(adesso - 90 * GIORNO).toISOString().slice(0, 10);
+  const conta = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).first()).n;
+  const { results: eventi } = await env.DB.prepare("SELECT giorno, evento, pagina, fonte, n FROM conteggi WHERE giorno >= ? ORDER BY giorno").bind(da).all();
+  const { results: perApp } = await env.DB.prepare("SELECT app, COUNT(*) AS n FROM archivi WHERE utente != ? GROUP BY app").bind(admin).all();
+  const account = {
+    totale: await conta("SELECT COUNT(*) AS n FROM utenti WHERE id != ?", admin),
+    con_copia: await conta("SELECT COUNT(*) AS n FROM profili WHERE utente != ?", admin),
+    nuovi_7: await conta("SELECT COUNT(*) AS n FROM utenti WHERE id != ? AND creato > ?", admin, adesso - 7 * GIORNO),
+    nuovi_30: await conta("SELECT COUNT(*) AS n FROM utenti WHERE id != ? AND creato > ?", admin, adesso - 30 * GIORNO),
+    attivi_30: await conta("SELECT COUNT(*) AS n FROM utenti WHERE id != ? AND ultimo_accesso > ?", admin, adesso - 30 * GIORNO),
+    per_app: Object.fromEntries(perApp.map((r) => [r.app, r.n]))
+  };
+  const github = {};
+  const gh = async (via) => {
+    const h = { "user-agent": "utopia-statistiche", accept: "application/vnd.github+json", ...(env.GITHUB_TOKEN ? { authorization: `Bearer ${env.GITHUB_TOKEN}` } : {}) };
+    const r = await prendi(`https://api.github.com/repos/${REPO}${via}`, { headers: h });
+    return r.ok ? r.json() : null;
+  };
+  try {
+    const r = await gh("");
+    if (r) Object.assign(github, { stelle: r.stargazers_count, fork: r.forks_count, osservatori: r.subscribers_count });
+    if (env.GITHUB_TOKEN) {
+      const [c, v] = await Promise.all([gh("/traffic/clones"), gh("/traffic/views")]);
+      if (c) Object.assign(github, { download_14: c.count, download_unici_14: c.uniques });
+      if (v) Object.assign(github, { visite_14: v.count, visitatori_unici_14: v.uniques });
+    }
+  } catch { /* GitHub non raggiungibile: si mostra il resto */ }
+  github.traffico = Boolean(env.GITHUB_TOKEN);
+  return { aggiornato: adesso, eventi, account, github };
 }
 
 /** Pulizia notturna: codici e sessioni scaduti. */

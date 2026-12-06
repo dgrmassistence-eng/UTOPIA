@@ -16,5 +16,7 @@ crons = ["17 3 * * *"]
 [vars]
 MITTENTE = "UTOPIA <accesso@dgrm.studio>"
 EMAIL_AL_GIORNO = "90"
+# Unico indirizzo che può aprire /statistiche
+STATISTICHE_EMAIL = "idee@dgrm.studio"
 
-# Segreti (wrangler secret put): RESEND_API_KEY, PEPE
+# Segreti (wrangler secret put): RESEND_API_KEY, PEPE; facoltativo GITHUB_TOKEN (sola lettura, per visite e download del codice)

@@ -36,3 +36,12 @@ CREATE TABLE IF NOT EXISTS archivi (
   aggiornato INTEGER NOT NULL,
   PRIMARY KEY (utente, app)
 );
+-- Statistiche anonime: solo totali per giorno. Nessun indirizzo IP, nessun identificativo, nessun cookie.
+CREATE TABLE IF NOT EXISTS conteggi (
+  giorno TEXT NOT NULL,
+  evento TEXT NOT NULL,
+  pagina TEXT NOT NULL,
+  fonte TEXT NOT NULL,
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (giorno, evento, pagina, fonte)
+);

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Statistiche · UTOPIA</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/icona.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/statistiche/statistiche.css">
+</head>
+<body>
+<div class="wrap">
+<header class="testata"><a href="/" class="marchio" aria-label="UTOPIA, tutti gli strumenti"><img src="/assets/icona.svg" alt="" width="32" height="32"><b class="stretto">UTOPIA</b></a><nav class="menu" aria-label="Sezioni"><a href="/#strumenti">Strumenti</a></nav></header>
+<main>
+<h1 class="stretto">Statistiche</h1>
+<p class="nota">Pagina riservata. Numeri anonimi: totali per giorno, senza cookie e senza dati delle persone.</p>
+
+<div class="card nascosto" id="entra">
+<form class="conto-form" id="f-email"><label>Email<input type="email" name="email" autocomplete="email" required></label><button class="btn" type="submit">Ricevi il codice</button></form>
+<form class="conto-form nascosto" id="f-codice"><label>Codice di 6 cifre<input name="codice" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label><button class="btn" type="submit">Entra</button></form>
+<p class="nota" id="entra-nota" role="status"></p>
+</div>
+
+<div id="dati" class="nascosto">
+<div class="fila"><label class="filtro">Periodo<select id="periodo"><option value="7">Ultimi 7 giorni</option><option value="30" selected>Ultimi 30 giorni</option><option value="90">Ultimi 90 giorni</option></select></label>
+<button class="btn vuoto" type="button" id="aggiorna">Aggiorna</button></div>
+<div class="totali" id="riepilogo"></div>
+<h2>Visite al giorno</h2>
+<div class="barre" id="barre" role="img" aria-label="Visite al giorno"></div>
+<h2>Per strumento</h2>
+<div class="tabella"><table id="per-app"></table></div>
+<h2>Da dove arrivano</h2>
+<p class="nota">Il sito da cui si arriva, oppure la campagna scritta nel link (aggiungi <code>?da=nome</code> o <code>?utm_source=nome</code> ai link che pubblichi).</p>
+<div class="tabella"><table id="fonti"></table></div>
+<h2>Account</h2>
+<div class="totali" id="account"></div>
+<h2>Codice sorgente su GitHub</h2>
+<div class="totali" id="github"></div>
+<p class="nota" id="github-nota"></p>
+<p class="nota" id="aggiornato"></p>
+<div class="fila"><button class="btn vuoto" type="button" id="esci">Esci</button></div>
+</div>
+</main>
+</div>
+<script type="module" src="/statistiche/statistiche.js"></script>
+<script src="/assets/tema.js" defer></script>
+</body>
+</html>

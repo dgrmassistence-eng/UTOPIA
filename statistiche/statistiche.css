@@ -1,0 +1,12 @@
+.barre{display:flex;align-items:flex-end;gap:2px;height:160px;padding:8px 0;border-bottom:1px solid var(--line)}
+.barre span{flex:1 1 0;min-width:2px;background:var(--oro);border-radius:2px 2px 0 0;position:relative}
+.barre span.zero{background:var(--line);height:2px}
+.tabella{overflow-x:auto}
+.tabella table{width:100%;border-collapse:collapse;font-size:15px}
+.tabella th,.tabella td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tabella td.num,.tabella th.num{text-align:right;font-variant-numeric:tabular-nums}
+.totali{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 16px}
+.totali div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.totali .etichetta{display:block;font-size:var(--t-etichetta);color:var(--muted)}
+.totali b{display:block;font-size:28px;font-stretch:75%;font-weight:800;font-variant-numeric:tabular-nums}
+.totali small{display:block;color:var(--muted);font-size:13px;line-height:1.3}

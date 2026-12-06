@@ -290,3 +290,30 @@ test("due telefoni: attiva su uno, apri col codice di recupero sull'altro, i dat
   assert.equal(leggiConto(), null);
   assert.equal((await a.env.DB.prepare("SELECT COUNT(*) AS n FROM archivi").first()).n, 0);
 });
+
+test("server: statistiche anonime e pagina riservata", async () => {
+  const a = await ambiente();
+  a.env.STATISTICHE_EMAIL = "idee@example.org";
+  const conta = (corpo) => gestisci(new Request("https://x.test/sincro/conta/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corpo) }), a.env, { adesso: a.adesso });
+  assert.equal((await conta({ e: "visita", p: "home", f: "instagram.com" })).status, 204);
+  await conta({ e: "visita", p: "home", f: "www.Instagram.com" });
+  await conta({ e: "primo-uso", p: "mora", f: "<script>" });
+  await conta({ e: "inventato", p: "home" });
+  await conta({ e: "visita", p: "/etc/passwd" });
+  // un utente normale non vede le statistiche
+  const anna = await accedi(a);
+  assert.equal((await a.chiama("GET", "/statistiche", undefined, anna.token)).stato, 403);
+  // l'amministratore sì, e non viene contato tra gli account
+  const io = await accedi(a, "idee@example.org");
+  const prendi = async (u) => ({ ok: true, json: async () => (u.endsWith("UTOPIA") ? { stargazers_count: 3, forks_count: 1, subscribers_count: 2 } : {}) });
+  const r = await gestisci(new Request("https://x.test/api/conto/statistiche", { headers: { authorization: "Bearer " + io.token } }), a.env, { adesso: a.adesso, prendi });
+  const d = await r.json();
+  assert.equal(r.status, 200);
+  assert.equal(d.account.totale, 1);
+  assert.equal(d.github.stelle, 3);
+  assert.equal(d.github.traffico, false);
+  const visite = d.eventi.filter((x) => x.evento === "visita");
+  assert.deepEqual(visite.map((x) => [x.pagina, x.fonte, x.n]), [["home", "instagram.com", 2]]);
+  assert.deepEqual(d.eventi.filter((x) => x.evento === "primo-uso").map((x) => x.fonte), ["diretto"]);
+  assert.equal(d.eventi.length, 2);
+});
