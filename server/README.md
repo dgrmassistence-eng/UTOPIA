@@ -4,7 +4,7 @@ Il piccolo server degli account facoltativi: un Worker Cloudflare con un databas
 Riceve solo archivi già cifrati sul telefono (AES-GCM 256, chiave derivata dal codice di recupero con PBKDF2):
 non può leggerli. Accesso con un codice di 6 cifre via email (Resend), niente password.
 
-Il sito lo raggiunge su `/api/conto/…` grazie a una rewrite in `vercel.json`, quindi il browser parla solo con utopia.dgrm.studio.
+Il sito lo raggiunge su `/sincro/…` grazie a una rewrite in `vercel.json`, quindi il browser parla solo con utopia.dgrm.studio.
 
 ## Endpoint
 

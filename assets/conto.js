@@ -2,7 +2,7 @@
    I dati si cifrano sul telefono con una chiave che nasce da un codice di recupero: il server
    (Cloudflare, Unione Europea) riceve e conserva solo testo cifrato e non può leggerlo. */
 
-const BASE = "/api/conto";
+const BASE = "/sincro";
 const CHIAVE_LOCALE = "utopia.conto.v1";
 const ITERAZIONI = 600_000;
 const ALFABETO = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"; // Crockford: niente I, L, O, U

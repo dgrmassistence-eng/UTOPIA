@@ -62,7 +62,7 @@ async function utenteDaToken(req, env, adesso) {
 
 export async function gestisci(req, env, { invia = inviaConResend, adesso = Date.now() } = {}) {
   const url = new URL(req.url);
-  const via = url.pathname.replace(/^\/api\/conto/, "").replace(/\/+$/, "") || "/";
+  const via = url.pathname.replace(/^\/(api\/conto|sincro)/, "").replace(/\/+$/, "") || "/";
   const metodo = req.method;
 
   if (via === "/stato" && metodo === "GET") {

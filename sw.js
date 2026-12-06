@@ -1,6 +1,6 @@
 /* UTOPIA · service worker: tiene in memoria i file degli strumenti per usarli senza rete.
    Cambia VERSIONE a ogni rilascio, così i telefoni scaricano i file nuovi. */
-const VERSIONE = "utopia-2026-12-06-5";
+const VERSIONE = "utopia-2026-12-06-6";
 const FILE = [
   "/", "/index.html", "/home.css", "/registra-sw.js", "/manifest.webmanifest", "/app.webmanifest",
   "/idee/", "/idee/index.html", "/idee/idee.css", "/idee/idee.js", "/privacy/", "/privacy/index.html",
@@ -26,7 +26,7 @@ self.addEventListener("activate", (e) => {
 /* Prima la rete (così si vede sempre l'ultima versione), poi la copia salvata se la rete manca. */
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
-  if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/")) return;
+  if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/sincro/")) return;
   e.respondWith(
     fetch(e.request).then((r) => {
       if (r.ok) { const copia = r.clone(); caches.open(VERSIONE).then((c) => c.put(e.request, copia)); }
