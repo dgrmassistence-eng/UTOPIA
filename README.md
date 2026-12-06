@@ -5,7 +5,7 @@ Un progetto di [DGRM Studio](https://dgrm.studio). Online su **utopia.dgrm.studi
 
 ## Pagine del sito
 
-- `/` home a catalogo; `/idee/` proponi un'idea ed elenco delle proposte con il loro stato (da aggiornare a mano in `idee/index.html`); `/privacy/` privacy e note legali; `404.html`.
+- `/` home a catalogo; `/idee/` proponi un'idea ed elenco delle proposte con il loro stato (da aggiornare a mano in `idee/index.html`); `/privacy/` privacy e note legali; `/mappa/` mappa dei timbri (non indicizzata); `404.html`.
 - Simbolo in `assets/icona.svg`, icone degli strumenti in `assets/icone/`, anteprime social 1200×630 in `assets/social/`.
 
 ## Identità dei prodotti
@@ -34,7 +34,7 @@ Dal 2025 chi aspetta più di 90 minuti al carico o allo scarico ha diritto a 100
 
 - registra quattro timbri (arrivo, inizio e fine operazioni, partenza) con ora e posizione GPS: la posizione è obbligatoria e il timbro si salva solo con una precisione entro 200 m;
 - se la posizione è bloccata, spenta o vaga, lo dice sulla stessa schermata con i passi per quel telefono e un pulsante per riprovare; su Chrome 144 e successivi mostra il pulsante del browser (`<geolocation>`) che riattiva la posizione anche dopo un rifiuto;
-- apre ogni timbro sulla mappa con un tocco: nell'app delle mappe del telefono, e su OpenStreetMap dal registro stampato;
+- mostra i timbri sulla mappa di UTOPIA (`/mappa/`), servita da noi senza servizi esterni: dati © OpenStreetMap tramite Protomaps, archivio su Cloudflare R2 in UE (`server/mappa/`), disegno con MapLibre GL JS; anche le coordinate del registro stampato aprono questa mappa;
 - calcola l'indennizzo in diretta, anche oltre i tempi pattuiti per le operazioni;
 - lega ogni timbro al precedente con un'impronta SHA-256: una modifica successiva si vede; le correzioni restano scritte con motivo, ora e luogo in cui sono state fatte;
 - prepara il testo della richiesta, il registro stampabile in PDF, lo storico per committente, l'export CSV e il backup;
@@ -84,7 +84,7 @@ rigenera dai testi ufficiali dell'UE con `node strumenti/aggiorna-eer.mjs`.
 
 - **Gratis**, senza pubblicità.
 - **Dati sul dispositivo**: nessun server raccoglie i dati degli utenti.
-- **Nessuna dipendenza esterna**: HTML, CSS e JavaScript serviti dal sito stesso. Il carattere è Archivo (licenza OFL, `assets/fonts/OFL.txt`).
+- **Nessuna dipendenza esterna**: HTML, CSS e JavaScript serviti dal sito stesso. Il carattere è Archivo (licenza OFL, `assets/fonts/OFL.txt`). La mappa usa MapLibre GL JS (BSD-3), gli stili e i simboli di Protomaps («grayscale» per il tema Giorno, con le icone dei luoghi dello stile «light», e «dark» per il tema Notte) e i caratteri Noto Sans (OFL), tutti in `assets/mappa/`. Sulla mappa i luoghi più utili a chi guida (carburante, parcheggi, bagni, ospedali, farmacie, polizia, stazioni, porti, aeroporti) hanno icona e nome; gli altri sono piccoli punti: si toccano per leggerne il nome (`mappa/luoghi.js`).
 
 ## Sviluppo
 

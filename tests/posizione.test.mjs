@@ -113,13 +113,15 @@ test("aiuto: posizione vaga, spenta o assente", () => {
   assert.equal(aiutoPosizione({ errore: "assente" }).bottone, false);
 });
 
-import { linkMappa } from "../attese/posizione.js";
+import { urlMappa } from "../attese/posizione.js";
+import { leggiPunti } from "../mappa/punti.js";
 
-test("mappa: il punto si apre nell'app del telefono o su OpenStreetMap", () => {
-  const p = { lat: 45.4642, lon: 9.19 };
-  assert.equal(linkMappa(p, { dove: "android", etichetta: "Inizio operazioni" }), "geo:45.4642,9.19?q=45.4642,9.19(Inizio%20operazioni)");
-  assert.equal(linkMappa(p, { dove: "iphone", etichetta: "Arrivato" }), "https://maps.apple.com/?ll=45.4642,9.19&q=Arrivato");
-  assert.equal(linkMappa(p), "https://www.openstreetmap.org/?mlat=45.4642&mlon=9.19#map=18/45.4642/9.19");
-  assert.equal(linkMappa({ t: 1 }), null);
-  assert.equal(linkMappa(undefined), null);
+test("mappa: i timbri si aprono sulla mappa di UTOPIA, senza servizi esterni", () => {
+  const punti = [{ lat: 45.4642, lon: 9.19, acc: 15, nome: "Arrivato" }, { lat: 45.4652, lon: 9.19, acc: 8, nome: "Inizio operazioni, porta 3" }, { t: 1 }];
+  const u = urlMappa(punti);
+  assert.ok(u.startsWith("/mappa/?p="), u);
+  assert.deepEqual(leggiPunti(new URL(u, "https://utopia.dgrm.studio").search), punti.slice(0, 2));
+  assert.ok(urlMappa(punti.slice(0, 1), "https://utopia.dgrm.studio").startsWith("https://utopia.dgrm.studio/mappa/?p=45.4642%2C9.19%2C15%2CArrivato"));
+  assert.equal(urlMappa([{ t: 1 }]), null);
+  assert.equal(urlMappa(undefined), null);
 });

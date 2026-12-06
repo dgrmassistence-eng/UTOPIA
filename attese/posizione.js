@@ -103,14 +103,13 @@ export function aiutoPosizione(esito, { iphone = false, app = false, nativo = fa
 }
 
 /**
- * Link per vedere un punto sulla mappa con un tocco. dove: "android" (app delle mappe del telefono),
- * "iphone" (Mappe di Apple) oppure "web" (OpenStreetMap, anche nel registro stampato). null se manca il punto.
+ * Indirizzo della mappa di UTOPIA (/mappa/) con i punti indicati: [{ lat, lon, acc, nome }].
+ * La mappa è servita da UTOPIA stessa: nessun servizio esterno riceve le coordinate.
+ * base: "" per un link dentro il sito, "https://utopia.dgrm.studio" per il registro stampato. null se nessun punto ha la posizione.
  */
-export function linkMappa(punto, { dove = "web", etichetta = "" } = {}) {
-  if (!punto || punto.lat == null || punto.lon == null) return null;
-  const { lat, lon } = punto;
-  const nome = encodeURIComponent(etichetta || "Timbro");
-  if (dove === "android") return `geo:${lat},${lon}?q=${lat},${lon}(${nome})`;
-  if (dove === "iphone") return `https://maps.apple.com/?ll=${lat},${lon}&q=${nome}`;
-  return `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon}`;
+export function urlMappa(punti, base = "") {
+  const q = new URLSearchParams();
+  for (const p of punti || []) if (p && p.lat != null && p.lon != null) q.append("p", [p.lat, p.lon, p.acc ?? 0, p.nome || "Timbro"].join(","));
+  const s = q.toString();
+  return s ? `${base}/mappa/?${s}` : null;
 }

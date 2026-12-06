@@ -1,0 +1,18 @@
+# UTOPIA · mappa — Worker Cloudflare che serve la mappa dell'Italia (Protomaps, dati OpenStreetMap) da R2 in UE.
+name = "utopia-mappa"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "utopia-mappa"
+jurisdiction = "eu"
+
+[vars]
+NOME = "italia"
+# italia.pmtiles (Protomaps del 6/12/2026, zona Italia, livelli 0-15) è diviso in pezzi da 256 MiB
+PEZZO_BYTE = "268435456"
+TOTALE_BYTE = "3283539100"
+CACHE_CONTROL = "public, max-age=86400, s-maxage=604800"

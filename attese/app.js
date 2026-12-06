@@ -1,7 +1,7 @@
 /* UTOPIA · Mora (cronometro attese) — l'app. Dati nel browser (localStorage); la copia automatica, se attivata, li salva cifrati. */
 import { calcola, orarioNelGiorno, durata, FRANCHIGIA_MIN, TARIFFA_EURO, unisciViaggi } from "./calcolo.js";
 import { aggiungi, verifica } from "./impronte.js";
-import { cercaPosizione, distanzaMassima, aiutoPosizione, linkMappa } from "./posizione.js";
+import { cercaPosizione, distanzaMassima, aiutoPosizione, urlMappa } from "./posizione.js";
 import { creaSincro, montaConto, servizioPronto, leggiConto } from "../assets/conto.js";
 
 const CHIAVE = "utopia.attese.v1";
@@ -110,7 +110,6 @@ async function provaPosizione() {
 /* ---------- aiuto quando manca la posizione: sulla stessa schermata, con il pulsante per riattivarla ---------- */
 const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const IN_APP = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-const DOVE = IPHONE ? "iphone" : /Android/i.test(navigator.userAgent) ? "android" : "web"; // dove si apre la mappa di un timbro
 const NATIVO = "HTMLGeolocationElement" in window; // pulsante del browser che sblocca la posizione anche dopo un rifiuto (Chrome 144 e successivi)
 let sospeso = null; // { nonSalvato, etichetta, azione }: cosa ripetere quando la posizione torna
 function aiutoGps(esito, riprova = null) {
@@ -166,11 +165,11 @@ async function report(v) {
   </tbody></table>
   <h2>Timbri</h2>
   <table><thead><tr><th>Evento</th><th>Ora</th><th>Posizione</th></tr></thead><tbody>
-  ${v.catena.map((e) => `<tr><td>${e.tipo === "correzione" ? "Correzione: " : ""}${esc(NOME[e.evento])}${e.motivo ? " (" + esc(e.motivo) + ")" : ""}${e.fatto ? `<br>scritta il ${giorno(e.fatto)} alle ${ora(e.fatto)}` : ""}<br><code>${esc(e.h)}</code></td><td class="num">${giorno(e.t)} ${ora(e.t)}</td><td>${e.lat != null ? `<a href="${esc(linkMappa(e))}">${e.lat}, ${e.lon}</a> (±${e.acc} m)` : "—"}</td></tr>`).join("")}
+  ${v.catena.map((e) => `<tr><td>${e.tipo === "correzione" ? "Correzione: " : ""}${esc(NOME[e.evento])}${e.motivo ? " (" + esc(e.motivo) + ")" : ""}${e.fatto ? `<br>scritta il ${giorno(e.fatto)} alle ${ora(e.fatto)}` : ""}<br><code>${esc(e.h)}</code></td><td class="num">${giorno(e.t)} ${ora(e.t)}</td><td>${e.lat != null ? `<a href="${esc(urlMappa([{ ...e, nome: (e.tipo === "correzione" ? "Correzione: " : "") + NOME[e.evento] }], "https://utopia.dgrm.studio"))}">${e.lat}, ${e.lon}</a> (±${e.acc} m)` : "—"}</td></tr>`).join("")}
   </tbody></table>
   ${dmax != null ? `<p>Distanza massima tra i punti dei timbri: ${metri(dmax)}.</p>` : ""}
   <p class="${ok ? "integra" : "rotta"}">${ok ? "Catena delle impronte integra: nessun timbro modificato dopo la registrazione." : "Attenzione: la catena delle impronte non torna, un timbro è stato modificato."}</p>
-  <p class="nota">Il codice sotto ogni riga è l'impronta digitale (SHA-256) di quella riga: si calcola dall'ora, dalla posizione e dall'impronta della riga prima. Se dopo si cambia anche un solo dato, da quella riga in poi le impronte non tornano più. Per una correzione, la posizione è il punto in cui è stata scritta. Le coordinate aprono il punto sulla mappa (OpenStreetMap).</p>
+  <p class="nota">Il codice sotto ogni riga è l'impronta digitale (SHA-256) di quella riga: si calcola dall'ora, dalla posizione e dall'impronta della riga prima. Se dopo si cambia anche un solo dato, da quella riga in poi le impronte non tornano più. Per una correzione, la posizione è il punto in cui è stata scritta. Le coordinate aprono il punto sulla mappa di UTOPIA.</p>
   <h2>Richiesta</h2><pre class="richiesta">${esc(richiesta(v))}</pre>
   <p class="nota">Generato con Mora, un'app UTOPIA (utopia.dgrm.studio). Le impronte si ricalcolano dal file di backup del viaggio con il programma di Mora, che è pubblico.</p>`;
 }
@@ -187,8 +186,8 @@ function disegna() {
     const sotto = inCorso === k ? "Cerco la posizione…" : e ? `${e.corretto ? "Corretto" : "Timbrato"} ${ora(e.t)}` : i === prossimo ? "Tocca per timbrare" : "Dopo";
     return `<button type="button" class="timbro ${cls}" data-e="${k}" ${!e && i !== prossimo ? "disabled" : ""}${inCorso === k ? ' aria-busy="true"' : ""}>${l}<small>${sotto}</small></button>`;
   }).join("");
-  const punti = v ? EVENTI.filter(([k]) => v.timbri[k]?.lat != null) : [];
-  $("mappe").innerHTML = punti.length ? "Vedi sulla mappa: " + punti.map(([k, l]) => ancora(linkMappa(v.timbri[k], { dove: DOVE, etichetta: l }), l)).join(" · ") : "";
+  const punti = v ? EVENTI.filter(([k]) => v.timbri[k]?.lat != null).map(([k, l]) => ({ ...v.timbri[k], nome: l })) : [];
+  $("mappe").innerHTML = punti.length ? ancora(urlMappa(punti), punti.length > 1 ? "Vedi i timbri sulla mappa" : "Vedi il timbro sulla mappa") : "";
   $("attesa").textContent = durata(r.attesaMin);
   $("euro").textContent = euro(r.importo);
   const f = fr ? Math.min(1, r.attesaMin / fr) : 1;

@@ -1,0 +1,15 @@
+/* UTOPIA · mappa a tutta pagina */
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100%}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 14px;padding-top:max(4px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--bg)}
+.barra a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700;text-decoration:none}
+.barra span{color:var(--muted);font-size:15px;text-align:right}
+#mappa{flex:1;min-height:320px;position:relative}
+.avviso-mappa{position:fixed;left:12px;right:12px;bottom:44px;z-index:5;margin:0;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--err);border-radius:var(--r);background:var(--card);color:var(--ink)}
+.punto{display:flex;align-items:center;gap:6px;cursor:default}
+.punto i{width:16px;height:16px;flex:none;border-radius:50%;background:#d98c4a;border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0 / .45)}
+.punto b{font:700 13px/1.2 Archivo,system-ui,sans-serif;color:#0A0A0A;background:#fff;padding:3px 6px;border-radius:6px;box-shadow:0 1px 3px rgb(0 0 0 / .35);white-space:nowrap}
+.maplibregl-ctrl-attrib a{color:#0A0A0A}
+.maplibregl-popup-content{font:400 14px/1.35 Archivo,system-ui,sans-serif;color:#0A0A0A;padding:8px 12px;border-radius:6px}
+.maplibregl-popup-content b{display:block;font-weight:700}
+.maplibregl-popup-content span{display:block;color:#555;font-size:13px}
