@@ -214,3 +214,13 @@ test("generatore dell'elenco: asterisco su riga a sé e sostituzione delle batte
   assert.ok(!elenco.some((x) => x[0] === "16 06 05"));
   assert.ok(elenco.some((x) => x[0] === "16 06 07"));
 });
+
+import { unisciRemoto } from "../rifiuti/norme.js";
+test("unisciRemoto: unisce rifiuti e movimenti senza perdere annotazioni", () => {
+  const db = { rifiuti: [{ id: "r1" }], movimenti: [{ id: "m1" }], profilo: { ragione: "Ditta" } };
+  const c = unisciRemoto(db, { rifiuti: [{ id: "r1" }, { id: "r2" }], movimenti: [{ id: "m1", annotato: "2026-01-02" }, { id: "m2" }], profilo: { ragione: "X", cf: "123" } });
+  assert.deepEqual(c, { rifiuti: 1, movimenti: 2 });
+  assert.equal(db.movimenti[0].annotato, "2026-01-02");
+  assert.deepEqual(db.profilo, { ragione: "Ditta", cf: "123" });
+  assert.throws(() => unisciRemoto(db, {}));
+});

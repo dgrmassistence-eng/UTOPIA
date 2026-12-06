@@ -75,3 +75,25 @@ export function durata(min) {
   const h = Math.floor(min / 60), m = min % 60;
   return h ? `${h} h ${String(m).padStart(2, "0")} min` : `${m} min`;
 }
+
+/* ---------- copia automatica fra dispositivi ---------- */
+
+/** Un viaggio «vale di più» se ha più eventi nella sua catena (timbri e correzioni). */
+const peso = (v) => (v?.catena?.length || 0) * 1e13 + Math.max(0, ...Object.values(v?.timbri || {}).map((t) => t?.t || 0));
+
+/** Unisce i viaggi arrivati da un altro dispositivo: aggiunge quelli nuovi, tiene la versione con più timbri. */
+export function unisciViaggi(db, remoto) {
+  if (!remoto || !Array.isArray(remoto.viaggi)) throw new Error("formato");
+  const posto = new Map(db.viaggi.map((v, i) => [v.id, i]));
+  let nuovi = 0, aggiornati = 0;
+  for (const r of remoto.viaggi) {
+    if (!r?.id || !r.timbri || !Array.isArray(r.catena)) continue;
+    const i = posto.get(r.id);
+    if (i === undefined) { db.viaggi.push(r); posto.set(r.id, db.viaggi.length - 1); nuovi++; }
+    else if (peso(r) > peso(db.viaggi[i])) { db.viaggi[i] = r; aggiornati++; }
+  }
+  db.viaggi.sort((a, b) => (b.creato || 0) - (a.creato || 0));
+  const pieni = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v !== "" && v != null));
+  db.profilo = { ...pieni(remoto.profilo), ...pieni(db.profilo) };
+  return { nuovi, aggiornati };
+}

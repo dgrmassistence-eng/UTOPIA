@@ -89,3 +89,18 @@ test("durata leggibile", () => {
   assert.equal(durata(125), "2 h 05 min");
   assert.equal(durata(35), "35 min");
 });
+
+import { unisciViaggi } from "../attese/calcolo.js";
+test("unisciViaggi: aggiunge i nuovi, tiene il più completo, riempie il profilo", () => {
+  const db = { viaggi: [{ id: "a", creato: 1, timbri: { arrivo: 1 }, catena: [1] }], profilo: { nome: "Io", targa: "" } };
+  const r = unisciViaggi(db, { viaggi: [
+    { id: "a", creato: 1, timbri: { arrivo: 1, fine: 2 }, catena: [1, 2] },
+    { id: "b", creato: 5, timbri: { arrivo: 5 }, catena: [1] },
+    { id: "x" }
+  ], profilo: { nome: "Altro", targa: "AB123CD" } });
+  assert.deepEqual(r, { nuovi: 1, aggiornati: 1 });
+  assert.equal(db.viaggi[0].id, "b");
+  assert.equal(db.viaggi[1].catena.length, 2);
+  assert.deepEqual(db.profilo, { nome: "Io", targa: "AB123CD" });
+  assert.deepEqual(unisciViaggi(db, { viaggi: db.viaggi }), { nuovi: 0, aggiornati: 0 });
+});

@@ -1,5 +1,6 @@
-/* UTOPIA · Mora (cronometro attese) — l'app. Dati solo nel browser (localStorage), nessun server. */
-import { calcola, orarioNelGiorno, durata, FRANCHIGIA_MIN, TARIFFA_EURO } from "./calcolo.js";
+/* UTOPIA · Mora (cronometro attese) — l'app. Dati nel browser (localStorage); la copia automatica, se attivata, li salva cifrati. */
+import { calcola, orarioNelGiorno, durata, FRANCHIGIA_MIN, TARIFFA_EURO, unisciViaggi } from "./calcolo.js";
+import { creaSincro, montaConto, servizioPronto, leggiConto } from "../assets/conto.js";
 
 const CHIAVE = "utopia.attese.v1";
 const EVENTI = [["arr", "Arrivato"], ["ini", "Inizio operazioni"], ["fin", "Fine operazioni"], ["par", "Partito"]];
@@ -14,7 +15,8 @@ const id = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) +
 /* ---------- archivio ---------- */
 let db = { viaggi: [], corrente: null, profilo: {} };
 try { db = { ...db, ...JSON.parse(localStorage.getItem(CHIAVE) || "{}") }; } catch { /* nuovo archivio */ }
-const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(db)); } catch { esito("Memoria del browser piena o bloccata: i dati non sono stati salvati."); } };
+let sincro = null;
+const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(db)); sincro?.pianifica(); } catch { esito("Memoria del browser piena o bloccata: i dati non sono stati salvati."); } };
 const viaggio = () => db.viaggi.find((v) => v.id === db.corrente);
 function nuovoViaggio() {
   const v = { id: id(), creato: Date.now(), dati: { op: "Carico" }, timbri: {}, catena: [] };
@@ -269,6 +271,17 @@ $("importa").addEventListener("click", () => {
     $("importa-esito").textContent = `Ripristinati ${nuovi.length} viaggi.`;
   } catch { $("importa-esito").textContent = "Il testo non è un backup valido."; }
 });
+
+/* copia automatica cifrata (facoltativa) */
+sincro = creaSincro({
+  app: "mora",
+  esporta: () => ({ formato: "utopia.attese.v1", viaggi: db.viaggi, profilo: profilo() }),
+  unisci: async (remoto) => { const r = unisciViaggi(db, remoto); salva(); if (r.nuovi || r.aggiornati) { disegna(); disegnaStorico(); } }
+});
+montaConto($("conto"), sincro, { cosa: "L'elenco dei viaggi" });
+if (leggiConto()) $("conto-sezione").classList.remove("nascosto");
+else servizioPronto().then((ok) => $("conto-sezione").classList.toggle("nascosto", !ok));
+sincro.sincronizza();
 
 addEventListener("hashchange", mostra);
 mostra(); disegna();

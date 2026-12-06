@@ -390,3 +390,28 @@ export function esportaCSV(movimenti, rifiuti) {
   }
   return "﻿" + righe.map((r) => r.map(csvCampo).join(";")).join("\r\n");
 }
+
+/* ---------- copia automatica fra dispositivi ---------- */
+
+/** Unisce rifiuti e movimenti arrivati da un altro dispositivo, senza doppioni (stesso codice interno). */
+export function unisciRemoto(db, remoto) {
+  if (!remoto || !Array.isArray(remoto.movimenti) || !Array.isArray(remoto.rifiuti)) throw new Error("formato");
+  const conta = { rifiuti: 0, movimenti: 0 };
+  for (const k of ["rifiuti", "movimenti"]) {
+    const posto = new Map(db[k].map((x, i) => [x.id, i]));
+    for (const r of remoto[k]) {
+      if (!r?.id) continue;
+      const i = posto.get(r.id);
+      if (i === undefined) { db[k].push(r); posto.set(r.id, db[k].length - 1); conta[k]++; }
+      else if (k === "movimenti") {
+        const l = db[k][i], agg = {};
+        if (r.annotato && !l.annotato) agg.annotato = r.annotato;
+        if (r.annullato && !l.annullato) agg.annullato = r.annullato;
+        if (Object.keys(agg).length) { db[k][i] = { ...l, ...agg }; conta[k]++; }
+      }
+    }
+  }
+  const pieni = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v !== "" && v != null));
+  db.profilo = { ...db.profilo, ...pieni(remoto.profilo), ...pieni(db.profilo) };
+  return conta;
+}

@@ -216,7 +216,7 @@ const quando = (t) => {
 };
 
 /** Disegna nel contenitore il pannello «Copia automatica»: email → codice → codice di recupero → attiva. */
-export function montaConto(el, sincro) {
+export function montaConto(el, sincro, { cosa = "Il quaderno" } = {}) {
   let fase = null, email = "", codiceNuovo = "", nota = "";
   const imposta = (f, n = "") => { fase = f; nota = n; disegna(); };
   const occupato = (b, si) => { if (b) { b.disabled = si; b.setAttribute("aria-busy", si ? "true" : "false"); } };
@@ -234,7 +234,7 @@ export function montaConto(el, sincro) {
     const f = faseAttuale(), c = leggiConto();
     const msg = nota ? `<p class="nota conto-nota" role="status">${esc(nota)}</p>` : `<p class="nota conto-nota" role="status"></p>`;
     if (f === "email" || f === "rientra") {
-      el.innerHTML = `<p>${f === "rientra" ? "L'accesso su questo telefono è scaduto. Entra di nuovo per riprendere la copia." : "Facoltativa. Il quaderno viene cifrato su questo telefono e salvato sul nostro server in Europa: se cambi o perdi il telefono lo ritrovi. Nessuno, nemmeno noi, può leggerlo."}</p>
+      el.innerHTML = `<p>${f === "rientra" ? "L'accesso su questo telefono è scaduto. Entra di nuovo per riprendere la copia." : `Facoltativa. ${cosa} viene cifrato su questo telefono e salvato sul nostro server in Europa: se cambi o perdi il telefono lo ritrovi. Nessuno, nemmeno noi, può leggerlo. Un solo account vale per tutti gli strumenti UTOPIA.`}</p>
         <form class="conto-form" data-azione="email" novalidate><label>La tua email<input type="email" name="email" autocomplete="email" inputmode="email" required value="${esc(email || c?.email || "")}"></label>
         <button class="btn" type="submit">Ricevi il codice</button></form>${msg}`;
     } else if (f === "codice") {
@@ -244,7 +244,7 @@ export function montaConto(el, sincro) {
         <p class="nota"><button type="button" class="link" data-azione="indietro">Cambia email</button> · <button type="button" class="link" data-azione="reinvia">Invia di nuovo</button></p>${msg}`;
     } else if (f === "nuova") {
       codiceNuovo ||= generaCodice();
-      el.innerHTML = `<p><b>Il tuo codice di recupero.</b> Scrivilo su carta o salvalo dove tieni le cose importanti: serve per aprire il quaderno su un altro telefono. Se lo perdi, nessuno può recuperare la copia (i dati su questo telefono restano).</p>
+      el.innerHTML = `<p><b>Il tuo codice di recupero.</b> Scrivilo su carta o salvalo dove tieni le cose importanti: serve per aprire i tuoi dati su un altro telefono, in tutti gli strumenti UTOPIA. Se lo perdi, nessuno può recuperare la copia (i dati su questo telefono restano).</p>
         <p class="conto-codice" translate="no">${esc(codiceNuovo)}</p>
         <div class="fila"><button type="button" class="btn vuoto" data-azione="copia">Copia il codice</button></div>
         <form class="conto-form" data-azione="attiva"><label class="spunta"><input type="checkbox" name="ok" required> L'ho scritto in un posto sicuro</label>

@@ -1,8 +1,9 @@
-/* UTOPIA · Augia (assistente rifiuti RENTRI) — l'app. Dati solo nel browser (localStorage), nessun server, nessun invio a RENTRI. */
+/* UTOPIA · Augia (assistente rifiuti RENTRI) — l'app. Dati nel browser (localStorage); la copia automatica, se attivata, li salva cifrati. Nessun invio a RENTRI. */
 import {
   FORMATO, STATI, HP, PROVENIENZE, DESTINAZIONI, cercaEER, voceSpecchio, capitolo, normalizzaCodice, indice,
-  scadenzaAnnotazione, giorniTra, prossimoNumero, giacenze, carichiAperti, scadenzaDeposito, obblighi, campiRegistro, itData, esportaCSV
+  scadenzaAnnotazione, giorniTra, prossimoNumero, giacenze, carichiAperti, scadenzaDeposito, obblighi, campiRegistro, itData, esportaCSV, unisciRemoto
 } from "./norme.js";
+import { creaSincro, montaConto, servizioPronto, leggiConto } from "../assets/conto.js";
 
 const CHIAVE = "utopia.rifiuti.v1";
 const $ = (id) => document.getElementById(id);
@@ -16,8 +17,9 @@ const opzioni = (lista, vuota) => (vuota ? `<option value="">${vuota}</option>` 
 /* ---------- archivio ---------- */
 let db = { profilo: { attivita: "artigianale", criterio: "temporale" }, rifiuti: [], movimenti: [] };
 try { const s = JSON.parse(localStorage.getItem(CHIAVE) || "{}"); db = { ...db, ...s, profilo: { ...db.profilo, ...(s.profilo || {}) } }; } catch { /* archivio nuovo */ }
+let sincro = null;
 function salva() {
-  try { localStorage.setItem(CHIAVE, JSON.stringify(db)); return true; }
+  try { localStorage.setItem(CHIAVE, JSON.stringify(db)); sincro?.pianifica(); return true; }
   catch { alert("Memoria del browser piena o bloccata: i dati non sono stati salvati."); return false; }
 }
 if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
@@ -332,6 +334,17 @@ $("ripristina").addEventListener("change", async (ev) => {
 });
 $("criterio").addEventListener("change", (ev) => { db.profilo.criterio = ev.target.value; salva(); disegnaScadenze(); });
 $("calendario").addEventListener("click", calendario);
+
+/* copia automatica cifrata (facoltativa) */
+sincro = creaSincro({
+  app: "augia",
+  esporta: () => ({ formato: FORMATO + ".backup", ...db }),
+  unisci: async (remoto) => { const r = unisciRemoto(db, remoto); salva(); if (r.rifiuti || r.movimenti) mostra(); }
+});
+montaConto($("conto"), sincro, { cosa: "Il registro dei rifiuti" });
+if (leggiConto()) $("conto-sezione").classList.remove("nascosto");
+else servizioPronto().then((ok) => $("conto-sezione").classList.toggle("nascosto", !ok));
+sincro.sincronizza();
 
 addEventListener("hashchange", mostra);
 pronto.then(mostra);
